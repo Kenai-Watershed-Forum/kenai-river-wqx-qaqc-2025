@@ -1,0 +1,120 @@
+---
+filters:
+  - reference/docx-frontmatter.lua
+execute:
+  echo: false
+date: today
+format:
+  html:
+    code-fold: true
+    code-tools: true
+    code-summary: "Show the code"
+    title: "Preface"
+---
+
+```{r fm-setup, include=FALSE}
+source("functions/prelim_helpers.R")
+fm_cfg <- yaml::read_yaml("config.yml")
+pr <- fm_cfg$prelim_report
+fm_docx <- identical(knitr::pandoc_to(), "docx")
+```
+
+```{r fm-top}
+#| output: asis
+#| eval: !expr fm_docx
+docx_raw(docx_par(before = 1440))
+```
+
+```{r fm-logo}
+#| output: asis
+#| eval: !expr fm_docx && file.exists(pr$logo)
+cat("::: {custom-style=\"CoverImage\"}\n![](", pr$logo, "){width=2in}\n:::\n", sep = "")
+```
+
+```{r fm-title}
+#| output: asis
+#| eval: !expr fm_docx
+docx_raw(
+  docx_par("Kenai River Baseline Water Quality Monitoring", size = 52, bold = TRUE, before = 240, after = 120),
+  docx_par(paste(fm_cfg$year, "Field Season Summary"), size = 40, bold = TRUE, after = 360),
+  docx_par("PRELIMINARY", size = 24, bold = TRUE, italic = TRUE, color = "C0392B", before = 240, after = 80),
+  docx_par("Results subject to change pending QA/QC review and EPA WQX submission",
+           size = 20, italic = TRUE, color = "C0392B"),
+  docx_par(before = 2160),
+  docx_par("Prepared by:", size = 22, after = 80),
+  docx_par(pr$organization, size = 24, bold = TRUE, after = 80),
+  docx_par(pr$address, size = 20, after = 60),
+  docx_par(pr$website, size = 20, after = 60),
+  docx_par(pr$contact_name, size = 20, before = 120),
+  docx_par(paste("Phone:", pr$contact_phone), size = 20),
+  docx_par(pr$contact_email, size = 20, after = 60),
+  docx_par(format(Sys.Date(), "%B %Y"), size = 22, before = 120),
+  if (isTRUE(fm_cfg$example_output)) docx_par("Example output from the template repository: demonstration data only (see the Preface).", size = 18, italic = TRUE, before = 240),
+  "<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>"
+)
+```
+
+```{r fm-photo}
+#| eval: !expr fm_docx && file.exists(pr$fieldwork_image)
+#| fig-align: center
+#| out-width: 50%
+#| fig-cap: !expr pr$fieldwork_caption
+knitr::include_graphics(pr$fieldwork_image)
+```
+
+```{r fm-toc}
+#| output: asis
+#| eval: !expr fm_docx
+if (!is.null(pr$ai_disclosure) && nzchar(pr$ai_disclosure)) {
+  docx_raw(docx_par(paste("AI disclosure:", pr$ai_disclosure), size = 16, italic = TRUE, before = 480))
+}
+# A TOC field: Word fills it in when the user accepts the prompt to update fields
+docx_raw(
+  "<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>",
+  "<w:p><w:pPr><w:pStyle w:val=\"TOCHeading\"/></w:pPr><w:r><w:t>Contents</w:t></w:r></w:p>",
+  paste0("<w:p><w:r><w:fldChar w:fldCharType=\"begin\" w:dirty=\"true\"/></w:r>",
+         "<w:r><w:instrText xml:space=\"preserve\"> TOC \\o \"1-2\" \\h \\z \\u </w:instrText></w:r>",
+         "<w:r><w:fldChar w:fldCharType=\"separate\"/></w:r>",
+         "<w:r><w:t>Right-click here and choose Update Field to build the table of contents.</w:t></w:r>",
+         "<w:r><w:fldChar w:fldCharType=\"end\"/></w:r></w:p>"),
+  "<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>"
+)
+```
+
+# Preface {#preface .unnumbered}
+
+::: {.content-visible when-format="html"}
+This document is an annual template for preparation of data that is used in the comprehensive report, [`r pr$comprehensive_report_title`](%60r%20pr$comprehensive_report_url%60).
+
+*Github*
+
+All project files and source code are hosted in a public GitHub repository, which is accessible by clicking the GitHub cat symbol in the upper left corner of this page.
+
+*Downloads*
+
+This report can also be downloaded as an Microsoft Word document by clicking the 'W' symbol next to the GitHub cat symbol in the upper left corner. If PDF format is preferred, save the Word document as a PDF using Word, Google Docs, or LibreOffice .
+
+***This online report is not optimized for use on mobile devices, and is best accessed on a desktop or laptop computer.***
+
+*AI disclosure: This document was developed with assistance from Posit Assistant, an AI tool by Posit PBC. Posit Assistant was used to help draft data processing code and web deployment. All analytical decisions, data quality judgments, and factual content were developed by the author.*
+
+<br>
+:::
+
+```{r docx-note}
+#| output: asis
+#| eval: !expr fm_docx
+repo <- pr$github_repo
+org <- pr$github_org
+if (!is.null(repo) && !is.na(repo) && nzchar(repo)) {
+  cat("This document is a summary of the preliminary field data for the ", fm_cfg$year, " sampling year. ",
+      "It omits the detailed documentation of data management, the full QA/QC checklist and the EPA ",
+      "upload procedures. The complete, detailed report is published with the project repository: ",
+      "https://github.com/", org, "/", repo, " (published book: https://", tolower(org), ".github.io/", repo, "/).\n", sep = "")
+} else {
+  cat("This document is a summary of the preliminary field data. The complete, detailed report, ",
+      "including the full QA/QC checklist and data management procedures, is published with the project repository.\n")
+}
+```
+
+\newpage

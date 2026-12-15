@@ -1,0 +1,22 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+/.quarto/
+.posit/assistant
+**/*.quarto_ipynb
+archive_restore/
+archive_staging/
+
+# Large WQP download cache (about 545 MB); raw lab files in data/<year>/ stay tracked
+data/wqx_downloads/
+
+# Render caches and purl scratch
+*_cache/
+*_files/
+!year_files/
+qaqc_run_tmp.R
+
+# Backup folder created by render_example.R while the example is swapped in
+.render_example_backup/
