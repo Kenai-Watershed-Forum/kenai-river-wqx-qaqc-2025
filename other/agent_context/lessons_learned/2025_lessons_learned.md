@@ -148,11 +148,34 @@ Rows that matched the QAPP in 2025 (dissolved As, Cd, Cr, Cu, Pb, Zn by 200.8; f
 
 **Status in template:** open
 
+### L2025-06: Linking to output files from report prose (`gh_link()`), and a draft title flag
+
+| Field          | Value                                                                                   |
+|----------------|-----------------------------------------------------------------------------------------|
+| Stage          | Report text and website publishing                                                      |
+| Type           | Template gap                                                                            |
+| Scope          | general                                                                                 |
+| Severity       | minor                                                                                   |
+| Files affected | `functions/gh_link.R` (new), `chapters/qaqc.qmd`, `config.yml`, `chapters/prelim_report/set_metadata.R` |
+
+**What happened:** A MANUAL answer named a file under `output/qaqc/` that readers should be able to open. A relative link does not work on the published site, because GitHub Pages serves only `output/report/` and the CSV is outside it. Listing each file under `resources:` in `_quarto.yml` would copy files into the site one by one. Because `output/` is tracked in git, a link to the file on GitHub works instead.
+
+**Workaround used this year:** new helper `gh_link(path, label = NULL, raw = FALSE, branch = "main")` in `functions/gh_link.R`, sourced in `chapters/qaqc.qmd` after `show_table.R`. In prose, write inline R: `` `r gh_link("output/qaqc/q01.1-methods-notes.csv")` ``. It builds the URL from `prelim_report$github_org` and `github_repo` in `config.yml`, so it follows each year's repo. The file must be committed and pushed to `main`, or the link 404s.
+
+Related in the same session: the draft report was published with a marked title. `config.yml` gained `draft: true`, and `set_metadata.R` appends ` [DRAFT IN PROGRESS]` to the book title (and so to the Word file name and download link) when it is set. Editing the title in `_quarto.yml` by hand does not work because `set_metadata.R` rewrites that line on every render. Set `draft: false` (or delete the line) for the final render. Publishing uses `quarto publish gh-pages --no-render` (hyphen, not a space).
+
+**Requested template change:** add `functions/gh_link.R` and its `source()` line; add the `draft` field to `config.yml` (commented, default blank or FALSE) and the title suffix to `set_metadata.R`; optionally have `check_config()` validate `draft` as logical; mention `gh_link()` in the MANUAL prompt guidance.
+
+**Evidence:** `functions/gh_link.R`; `chapters/qaqc.qmd` line sourcing it and the Q1 answer using it; `chapters/prelim_report/set_metadata.R`.
+
+**Status in template:** open
+
 ## Reference data and config changes
 
 | File | Change | Why |
 |----|----|----|
 | `config.yml` | `example_output: false`, `github_repo: "kenai-river-wqx-qaqc-2025"` | Real year, not a demonstration |
+| `config.yml` | `draft: true` (new field) | Marks the unfinished draft in the book title; set to false for the final render |
 
 ## Open questions for the QAPP or for agencies
 

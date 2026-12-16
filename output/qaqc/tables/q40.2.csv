@@ -18,7 +18,7 @@ Specific conductance,uS/cm,45,TRUE,TRUE
 Toluene,ug/L,8,TRUE,FALSE
 Total suspended solids,mg/L,46,TRUE,FALSE
 Total xylenes,ug/L,8,TRUE,FALSE
-Turbidity,NTU,45,TRUE,TRUE
+Turbidity,NTU,46,TRUE,TRUE
 Zinc,ug/L,64,TRUE,FALSE
 "m,p-Xylene",ug/L,8,TRUE,FALSE
 o-Xylene,ug/L,8,TRUE,FALSE

@@ -77,6 +77,7 @@ cfg <- list(
 for (out_dir in c("output/intermediate", "output/qaqc", "output/cdx", "output/qaqc/tables")) dir.create(here(out_dir), recursive = TRUE, showWarnings = FALSE)
 
 source(here("functions", "show_table.R"))
+source(here("functions", "gh_link.R"))
 # Data frames left visible by a chunk render as flextables and are saved to output/qaqc/tables/
 register_table_printing(
   max_rows   = config$report$docx_max_rows,
@@ -174,7 +175,7 @@ The table above is empty when every QAPP parameter has at least one result.
 
 MANUAL: yes or no, were the appropriate methods used for all parameters? For every `differs from QAPP` or `not in QAPP table` row give the reason (for example, a lab's current equivalent method or a method change approved by the QAPP addendum), and note any change of laboratory or method during the season (not yet written for this year).
 
-- **See `output/qaqc/q01.1-methods-notes.csv` for row-by-row responses to each instance listed above where method names described in the QAPP differ from those employed. For 2025, we find no instances where data should be reconsidered or questioned as a result of method or method name deviance.**
+- **See `r gh_link("output/qaqc/q01.1-methods-notes.csv")` for row-by-row responses to each instance listed above where method names described in the QAPP differ from those employed. For 2025, we find no instances where data should be reconsidered or questioned as a result of method or method name deviance.**
 
 <br>
 
@@ -212,7 +213,7 @@ MANUAL: deviations the data cannot show, such as schedule changes, sites moved o
 
 - **In spring 2025, crews were unable to reach to following sites**
 
-  - **10000005 ("Kenai River - Cunningham Park") - Crews determined that approaching the water was unsafe due to very sticky mud, even when using a long sample pole**
+  - **10000005 ("Kenai River - Cunningham Park") - Crews determined that approaching the water was unsafe due to very deep and sticky mud, even when using a long sample pole**
 
   - **10000016 ("Kenai River - River Mile 10.1") - Crews attempted to reach this site by crossing Beaver Creek near Foster's Cabins and proceeding on foot, but found that the creek crossing could not be performed safely even with a packraft due to steep, incised, and icy slopes**
 
@@ -329,11 +330,25 @@ audit_site_labels(dat, q04_sites_ref, q04_in_situ)
 
 MANUAL: yes or no, do the laboratory reports provide results for all sites and parameters? For every partial or missing result give the reason and say whether the laboratory was asked to resend or rerun the sample. Confirm that each `label_rm_agrees = FALSE` row is a labeling difference and not a wrong site (not yet written for this year).
 
+- **Spring 2025 - the two sites described in Question 2 were not accessed due to challenging conditions. As a result the following parameters are differ in planned vs. received values:**
+  - Turbidity - two observations, one per site, missing
+  - Fecal coliform - two observations, one per site, missing
+  - In-situ parameters - Some results are missing in addition to the non-accewssible sites at RM 6.5 and RM 10.1. At (RM 50), no YSI was brought to the site. DO is also absent at RM 70, RM 74 and RM 79.5, where the recorded values (22.5 to 33.2 mg/L) were implausible and were excluded. Temperature, specific conductance and pH were retained at those three sites.
+  - Dissolved metals - two samples, six parameters each (arsenic, cadmium, chromium, copper, lead, and zinc), missing
+  - Nutrients - two samples, two parameters each (N and P), missing
+  - Total metals
+    - Total Ca and Mg were received for 19 of the 22 planned sites, and for 19 of 20 sites actually visited.
+    - Total Cu and Zn were planned at the 12 sites at and downstream of RM 30, and Cu and Zn were received for 11 of them.
+    - RM 82 was not sampled for total metals because the bottle order placed with SGS was one bottle short.
+    - Total Fe, Cu and Zn were also received at one site outside the planned range (RM 30), where Cu and Zn were reported although the plan stops at RM 30. Total Fe was reported at 19 sites against the 12 planned.
+
 <br>
 
 **5.) Is a copy of the Chain of Custody included with the laboratory reports? \[MANUAL\]**
 
 MANUAL: yes or no, is a copy of the chain of custody included with the laboratory reports for every sampling event and every laboratory? Name the file for each event and laboratory (stored beside the lab reports in `data/<year>/`), and for any event or laboratory without one, say why and whether a copy was requested.
+
+- **All chain of custody documents are included in the Github repo within the `data/2025` directory**
 
 <br>
 
@@ -358,7 +373,9 @@ Samples as the laboratory reported them, including field duplicates and blanks. 
 coc_samples_table(dat, q06_in_situ)
 ```
 
-MANUAL: yes or no, do the laboratory reports match the CoC and the requested methods throughout? For each mismatch give the sample or method, what the CoC says, and how it was resolved (lab reissue, CoC correction, or accepted as is). Note any CoC entry that was illegible and how it was read (not yet written for this year).
+MANUAL: yes or no, do the laboratory reports match the CoC and the requested methods throughout? For each mismatch give the sample or method, what the CoC says, and how it was resolved (lab reissue, CoC correction, or accepted as is). Note any CoC entry that was illegible and how it was read.
+
+- **A visual inspection of the chain of custody documents confirm that for all the samples sent to labs the tests requested, results match what we received**
 
 <br>
 

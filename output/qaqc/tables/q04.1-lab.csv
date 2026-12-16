@@ -1,6 +1,6 @@
 source_type,source,season,analyte_group,sample_type,planned,received,pct_received,status
 Field instrument,Hach,spring,Turbidity,Field Duplicate,2,2,100,complete
-Field instrument,Hach,spring,Turbidity,Primary,22,19,86.4,partial
+Field instrument,Hach,spring,Turbidity,Primary,22,20,90.9,partial
 Field instrument,Hach,summer,Turbidity,Field Duplicate,2,2,100,complete
 Field instrument,Hach,summer,Turbidity,Primary,22,22,100,complete
 Laboratory,SGS,spring,Dissolved metals,Field Blank,12,12,100,complete
