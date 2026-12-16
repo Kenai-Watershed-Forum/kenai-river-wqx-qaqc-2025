@@ -15,11 +15,13 @@ if (length(i) != 1) stop("_quarto.yml: expected one book title line")
 # While config.yml example_output is true the book is the template itself, so its title says so;
 # a year repo (example_output: false) gets the year instead
 title_suffix <- if (isTRUE(cfg$example_output)) "Example Template" else as.character(year)
+# config.yml draft: true appends a draft marker to the book title (and so to the Word file name)
+if (isTRUE(cfg$draft)) title_suffix <- paste(title_suffix, "[DRAFT IN PROGRESS]")
 q[i] <- paste0("  title: \"Kenai River Baseline Water Quality Project Data QA/QC ", title_suffix, "\"")
 con <- file("_quarto.yml", "wb"); writeLines(q, con, sep = "\n"); close(con)
 
 # Word download link in the HTML book header: the docx file name is the slugged book title
 j <- grep("^        href: Kenai-River-Baseline-Water-Quality-Project-Data-QA-QC-", q)
 if (length(j) != 1) stop("_quarto.yml: expected one Word download href line")
-q[j] <- paste0("        href: Kenai-River-Baseline-Water-Quality-Project-Data-QA-QC-", gsub("[^A-Za-z0-9]+", "-", title_suffix), ".docx")
+q[j] <- paste0("        href: Kenai-River-Baseline-Water-Quality-Project-Data-QA-QC-", gsub("^-|-$", "", gsub("[^A-Za-z0-9]+", "-", title_suffix)), ".docx")
 con <- file("_quarto.yml", "wb"); writeLines(q, con, sep = "\n"); close(con)

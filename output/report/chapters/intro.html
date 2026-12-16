@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1&nbsp; Introduction – Kenai River Baseline Water Quality Project Data QA/QC Example Template</title>
+<title>1&nbsp; Introduction – Kenai River Baseline Water Quality Project Data QA/QC 2025 [DRAFT IN PROGRESS]</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -137,9 +137,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Kenai River Baseline Water Quality Project Data QA/QC Example Template</a> 
+      <a href="../">Kenai River Baseline Water Quality Project Data QA/QC 2025 [DRAFT IN PROGRESS]</a> 
         <div class="sidebar-tools-main">
-    <a href="../Kenai-River-Baseline-Water-Quality-Project-Data-QA-QC-Example-Template.docx" title="Download Word summary" class="quarto-navigation-tool px-1" aria-label="Download Word summary"><i class="bi bi-file-earmark-word"></i></a>
+    <a href="../Kenai-River-Baseline-Water-Quality-Project-Data-QA-QC-2025-DRAFT-IN-PROGRESS.docx" title="Download Word summary" class="quarto-navigation-tool px-1" aria-label="Download Word summary"><i class="bi bi-file-earmark-word"></i></a>
     <a href="https://github.com/Kenai-Watershed-Forum/kenai-river-wqx-qaqc" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
 </div>
     </div>
@@ -273,10 +273,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="pipeline-steps" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="pipeline-steps"><span class="header-section-number">1.2</span> Pipeline steps</h2>
 <ol type="1">
-<li><strong>Part A: ingestion.</strong> Lab files (SGS metals, nutrients and BTEX; SWWTP fecal coliform and TSS; field YSI and turbidity) are read and combined into one data frame, <code>dat</code>. Lab QC rows are written to <code>output/intermediate/lab_qaqc_data/</code> and excluded.</li>
-<li><strong>Part B: WQX formatting.</strong> <code>functions/format_wqx.R</code> joins site coordinates, sample fraction, preservative and container information, and builds Activity IDs.</li>
-<li><strong>Part C: QA/QC checklist.</strong> A 42-question checklist based on ADEC guidance, with data flags applied from <code>reference/wqx_templates/&lt;year&gt;_data_flag_decisions.csv</code>.</li>
-<li><strong>Part D: CDX export.</strong> <code>functions/generate_cdx_export.R</code> writes the upload files (<code>results_activities.csv</code>, <code>project.csv</code>, <code>station.csv</code>) to <code>output/cdx/</code>. <code>project.csv</code> comes from <code>config.yml</code> (<code>cdx:</code>) and <code>station.csv</code> from the committed snapshot <code>reference/wqx_station_snapshot.csv</code>, so no per-year download is needed.</li>
+<li><strong>Ingestion.</strong> Lab files (SGS metals, nutrients and BTEX; SWWTP fecal coliform and TSS; field YSI and turbidity) are read and combined into one data frame, <code>dat</code>. Lab QC rows are assessed separately (<code>output/qaqc/lab_qc_assessed.csv</code>) and excluded from <code>dat</code>.</li>
+<li><strong>WQX formatting.</strong> <code>functions/format_wqx.R</code> joins site coordinates, sample fraction, preservative and container information, and builds Activity IDs.</li>
+<li><strong>QA/QC checklist.</strong> A 42-question checklist based on ADEC guidance, with data flags applied from <code>reference/wqx_templates/&lt;year&gt;_data_flag_decisions.csv</code>.</li>
+<li><strong>CDX export.</strong> <code>functions/generate_cdx_export.R</code> writes the upload files (<code>results_activities.csv</code>, <code>project.csv</code>, <code>station.csv</code>) to <code>output/cdx/</code>. <code>project.csv</code> comes from <code>config.yml</code> (<code>cdx:</code>) and <code>station.csv</code> from the committed snapshot <code>reference/wqx_station_snapshot.csv</code>, so no per-year download is needed.</li>
 </ol>
 <p>Lookup tables (site names, analysis codes, analyte abbreviations, holding times) are in <code>reference/wqx_templates/</code>.</p>
 
@@ -759,10 +759,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pipeline steps</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Part A: ingestion.** Lab files (SGS metals, nutrients and BTEX; SWWTP fecal coliform and TSS; field YSI and turbidity) are read and combined into one data frame, <span class="in">`dat`</span>. Lab QC rows are written to <span class="in">`output/intermediate/lab_qaqc_data/`</span> and excluded.</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Part B: WQX formatting.** <span class="in">`functions/format_wqx.R`</span> joins site coordinates, sample fraction, preservative and container information, and builds Activity IDs.</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Part C: QA/QC checklist.** A 42-question checklist based on ADEC guidance, with data flags applied from <span class="in">`reference/wqx_templates/&lt;year&gt;_data_flag_decisions.csv`</span>.</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Part D: CDX export.** <span class="in">`functions/generate_cdx_export.R`</span> writes the upload files (<span class="in">`results_activities.csv`</span>, <span class="in">`project.csv`</span>, <span class="in">`station.csv`</span>) to <span class="in">`output/cdx/`</span>. <span class="in">`project.csv`</span> comes from <span class="in">`config.yml`</span> (<span class="in">`cdx:`</span>) and <span class="in">`station.csv`</span> from the committed snapshot <span class="in">`reference/wqx_station_snapshot.csv`</span>, so no per-year download is needed.</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Ingestion.** Lab files (SGS metals, nutrients and BTEX; SWWTP fecal coliform and TSS; field YSI and turbidity) are read and combined into one data frame, <span class="in">`dat`</span>. Lab QC rows are assessed separately (<span class="in">`output/qaqc/lab_qc_assessed.csv`</span>) and excluded from <span class="in">`dat`</span>.</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**WQX formatting.** <span class="in">`functions/format_wqx.R`</span> joins site coordinates, sample fraction, preservative and container information, and builds Activity IDs.</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**QA/QC checklist.** A 42-question checklist based on ADEC guidance, with data flags applied from <span class="in">`reference/wqx_templates/&lt;year&gt;_data_flag_decisions.csv`</span>.</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**CDX export.** <span class="in">`functions/generate_cdx_export.R`</span> writes the upload files (<span class="in">`results_activities.csv`</span>, <span class="in">`project.csv`</span>, <span class="in">`station.csv`</span>) to <span class="in">`output/cdx/`</span>. <span class="in">`project.csv`</span> comes from <span class="in">`config.yml`</span> (<span class="in">`cdx:`</span>) and <span class="in">`station.csv`</span> from the committed snapshot <span class="in">`reference/wqx_station_snapshot.csv`</span>, so no per-year download is needed.</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Lookup tables (site names, analysis codes, analyte abbreviations, holding times) are in <span class="in">`reference/wqx_templates/`</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>

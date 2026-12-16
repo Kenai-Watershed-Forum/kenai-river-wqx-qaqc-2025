@@ -92,7 +92,7 @@ All project files and source code are hosted in a public GitHub repository, whic
 
 *Downloads*
 
-This report can also be downloaded as an Microsoft Word document by clicking the 'W' symbol next to the GitHub cat symbol in the upper left corner. If PDF format is preferred, save the Word document as a PDF using Word, Google Docs, or LibreOffice .
+A report can also be downloaded as an Microsoft Word document by clicking the 'W' symbol next to the GitHub cat symbol in the upper left corner. If PDF format is preferred, save the Word document as a PDF using Word, Google Docs, or LibreOffice .
 
 ***This online report is not optimized for use on mobile devices, and is best accessed on a desktop or laptop computer.***
 

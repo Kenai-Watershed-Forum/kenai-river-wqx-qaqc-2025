@@ -26,7 +26,7 @@
 ############### Miscellaneous Steps for Overall Field Results Dataframe #################
 
 ############ a.) filter out lab blanks and positive lab controls ##################
-# (Already filtered upstream in Part A -- this is a safety note only)
+# (Already filtered upstream at ingestion -- this is a safety note only)
 # dat <- dat |>
 #   filter(!sample_condition %in% c("Lab Blank","Positive Control"))
 
@@ -71,7 +71,7 @@ rm(site_codes)
 
 
 ############ c.) assign "result sample fraction" (e.g. filtered, dissolved, etc.) ############
-# If Part A already set result_sample_fraction (e.g., to distinguish dissolved from total
+# If ingestion already set result_sample_fraction (e.g., to distinguish dissolved from total
 # for EP200.8), preserve those values and use the lookup table only as a fallback.
 rsf_part_a <- dat[["result_sample_fraction"]]
 
@@ -87,12 +87,12 @@ result_sample_fraction_lkp <- read_excel(
 dat[["result_sample_fraction"]] <- NULL
 dat <- left_join(dat, result_sample_fraction_lkp)
 
-# Restore Part A values where present; fall back to lookup table otherwise
+# Restore ingestion values where present; fall back to lookup table otherwise
 dat <- dat |>
   mutate(result_sample_fraction = dplyr::coalesce(rsf_part_a, rsf_lookup)) |>
   select(-rsf_lookup)
 
-# TSS and FC overrides (applied after lookup and Part A values are reconciled):
+# TSS and FC overrides (applied after lookup and ingestion values are reconciled):
 # - TSS (SM 2540-D): "Suspended"
 # - Fecal Coliform (9222D): "None"
 dat <- dat |>

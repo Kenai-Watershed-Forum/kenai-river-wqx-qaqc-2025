@@ -24,9 +24,9 @@ if (isTRUE(cfg_ex$example_output)) {
 
 This document runs one project year's raw lab files through ingestion, QA/QC evaluation, WQX formatting and CDX export. Everything year-specific is read from `config.yml`, `year_files/` and `reference/`.
 
-The structure of Part C follows the Data Evaluation Checklist provided by the Alaska Department of Environmental Conservation (see `other\documents\wqx_documents`). Results that fail QA/QC are marked Rejected before upload to the EPA Water Quality Exchange (WQX); they remain in the public record.
+The structure of the QA/QC checklist follows the Data Evaluation Checklist provided by the Alaska Department of Environmental Conservation (see `other\documents\wqx_documents`). Results that fail QA/QC are marked Rejected before upload to the EPA Water Quality Exchange (WQX); they remain in the public record.
 
-Each question in Part C ends with a tag showing how much of its answer the pipeline can compute. MIXED: the pipeline computes part of the answer (tables, checks or figures below the question) and a `MANUAL:` prompt asks you to add what the data cannot show. MANUAL: the answer rests on records and judgment outside the data files, so the question holds only a `MANUAL:` prompt. No question responses are fully automated.
+Each question in the checklist ends with a tag showing how much of its answer the pipeline can compute. MIXED: the pipeline computes part of the answer (tables, checks or figures below the question) and a `MANUAL:` prompt asks you to add what the data cannot show. MANUAL: the answer rests on records and judgment outside the data files, so the question holds only a `MANUAL:` prompt. No question responses are fully automated.
 
 **Note on interactive tables:** scroll the horizontal and vertical arrows to view additional columns and rows.
 
@@ -148,7 +148,7 @@ write.csv(lab_qc, here("output/qaqc/lab_qc_assessed.csv"), row.names = FALSE)
 
 ------------------------------------------------------------------------
 
-## Part C: QA/QC Checklist
+## QA/QC Checklist
 
 **1.) Were the appropriate analytical methods used for all parameters? \[MIXED\]**
 
@@ -173,6 +173,8 @@ qapp_without_results(dat, qapp_ref)
 The table above is empty when every QAPP parameter has at least one result.
 
 MANUAL: yes or no, were the appropriate methods used for all parameters? For every `differs from QAPP` or `not in QAPP table` row give the reason (for example, a lab's current equivalent method or a method change approved by the QAPP addendum), and note any change of laboratory or method during the season (not yet written for this year).
+
+- **See `output/qaqc/q01.1-methods-notes.csv` for row-by-row responses to each instance listed above where method names described in the QAPP differ from those employed. For 2025, we find no instances where data should be reconsidered or questioned as a result of method or method name deviance.**
 
 <br>
 
@@ -206,7 +208,13 @@ site_cover$deviations
 
 The table above is empty when every planned site was sampled at each event and no other site was sampled.
 
-MANUAL: deviations the data cannot show, such as schedule changes, sites moved or unreachable, changes of method or equipment, and crew or access issues; if there were none, say so explicitly. Reasons for the missing results and sites above belong here or in Q23 (not yet written for this year).
+MANUAL: deviations the data cannot show, such as schedule changes, sites moved or unreachable, changes of method or equipment, and crew or access issues; if there were none, say so explicitly. Reasons for the missing results and sites above belong here or in Q23.
+
+- **In spring 2025, crews were unable to reach to following sites**
+
+  - **10000005 ("Kenai River - Cunningham Park") - Crews determined that approaching the water was unsafe due to very sticky mud, even when using a long sample pole**
+
+  - **10000016 ("Kenai River - River Mile 10.1") - Crews attempted to reach this site by crossing Beaver Creek near Foster's Cabins and proceeding on foot, but found that the creek crossing could not be performed safely even with a packraft due to steep, incised, and icy slopes**
 
 <br>
 
@@ -279,7 +287,9 @@ dat |>
   arrange(season)
 ```
 
-MANUAL: reasons for any planned QC sample not collected or taken at a different site, and, where `meets_minimum` is FALSE, how the shortfall against the QAPP minimum is explained (not yet written for this year).
+MANUAL: reasons for any planned QC sample not collected or taken at a different site, and, where `meets_minimum` is FALSE, how the shortfall against the QAPP minimum is explained.
+
+- **All field duplicates, field blanks, and trip blanks were collected according to plan. The number of planned duplicate sample sites (2) in the context of planned sites (22) structurally leads to \<10% coverage. We will interpret RPD and values appropriately and integrate \>2 duplicate sites in to future QAPP revisions.**
 
 <br>
 
@@ -1962,7 +1972,7 @@ MANUAL: discussion of any blank detection and the reasoning behind each flagging
 
 ------------------------------------------------------------------------
 
-## Part D: CDX Export
+## CDX Export
 
 ```{r cdx-file-summary, message=FALSE}
 cdx_files <- here("output/cdx", c("results_activities.csv", "project.csv", "station.csv"))
@@ -1974,7 +1984,7 @@ tibble(file = basename(cdx_files),
 
 ------------------------------------------------------------------------
 
-## Part E: Close Out the Year
+## Close Out the Year
 
 Each project year teaches something that can improve the template (a new lab format, a WQX import rule, a QC edge case). Keep one lessons file per year, in this year's repo, at `other/agent_context/lessons_learned/{year}_lessons_learned.md`. This section only checks that the file exists and has been started; it never stops the run.
 

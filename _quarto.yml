@@ -17,7 +17,7 @@ project:
     - reference/lab_docs/*
 
 book:
-  title: "Kenai River Baseline Water Quality Project Data QA/QC Example Template"
+  title: "Kenai River Baseline Water Quality Project Data QA/QC 2025 [DRAFT IN PROGRESS]"
   author: "Benjamin Meyer, Kenai Watershed Forum"
   date: today
   page-navigation: true
@@ -28,7 +28,7 @@ book:
     tools:
       - icon: file-earmark-word
         text: Download Word summary
-        href: Kenai-River-Baseline-Water-Quality-Project-Data-QA-QC-Example-Template.docx
+        href: Kenai-River-Baseline-Water-Quality-Project-Data-QA-QC-2025-DRAFT-IN-PROGRESS.docx
   search:
     location: sidebar
 

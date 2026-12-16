@@ -44,7 +44,7 @@ check_cdx_fractions <- function(results, fractions) {
                     " | method ", counts$method, " | ", counts$n_rows, " row(s)")
     stop("check_cdx_fractions: ", sum(bad), " row(s) have a missing or invalid Result Sample ",
          "Fraction. Add the method to the result_sample_fraction sheet of ",
-         "wqx_template_matching_table.xlsx or fix the Part A value:\n",
+         "wqx_template_matching_table.xlsx or fix the value set at ingestion:\n",
          paste(lines, collapse = "\n"), call. = FALSE)
   }
   invisible(results)
