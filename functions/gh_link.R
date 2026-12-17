@@ -14,7 +14,10 @@ gh_link <- function(path, label = NULL, raw = FALSE, branch = "main") {
   }
   path <- gsub("\\\\", "/", path)
   text <- if (is.null(label)) paste0("`", path, "`") else label
+  # A path with no file extension is treated as a folder (GitHub "tree" page)
+  kind <- if (raw) "raw" else if (grepl("\\.[A-Za-z0-9]+$", path)) "blob" else "tree"
   url <- sprintf("https://github.com/%s/%s/%s/%s/%s",
-                 cfg$github_org, cfg$github_repo, if (raw) "raw" else "blob", branch, path)
+                 cfg$github_org, cfg$github_repo, kind, branch,
+                 utils::URLencode(path))
   sprintf("[%s](%s)", text, url)
 }

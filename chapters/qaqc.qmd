@@ -331,16 +331,16 @@ audit_site_labels(dat, q04_sites_ref, q04_in_situ)
 MANUAL: yes or no, do the laboratory reports provide results for all sites and parameters? For every partial or missing result give the reason and say whether the laboratory was asked to resend or rerun the sample. Confirm that each `label_rm_agrees = FALSE` row is a labeling difference and not a wrong site (not yet written for this year).
 
 - **Spring 2025 - the two sites described in Question 2 were not accessed due to challenging conditions. As a result the following parameters are differ in planned vs. received values:**
-  - Turbidity - two observations, one per site, missing
-  - Fecal coliform - two observations, one per site, missing
-  - In-situ parameters - Some results are missing in addition to the non-accewssible sites at RM 6.5 and RM 10.1. At (RM 50), no YSI was brought to the site. DO is also absent at RM 70, RM 74 and RM 79.5, where the recorded values (22.5 to 33.2 mg/L) were implausible and were excluded. Temperature, specific conductance and pH were retained at those three sites.
-  - Dissolved metals - two samples, six parameters each (arsenic, cadmium, chromium, copper, lead, and zinc), missing
-  - Nutrients - two samples, two parameters each (N and P), missing
-  - Total metals
-    - Total Ca and Mg were received for 19 of the 22 planned sites, and for 19 of 20 sites actually visited.
-    - Total Cu and Zn were planned at the 12 sites at and downstream of RM 30, and Cu and Zn were received for 11 of them.
-    - RM 82 was not sampled for total metals because the bottle order placed with SGS was one bottle short.
-    - Total Fe, Cu and Zn were also received at one site outside the planned range (RM 30), where Cu and Zn were reported although the plan stops at RM 30. Total Fe was reported at 19 sites against the 12 planned.
+  - **Turbidity - two observations, one per site, missing**
+  - **Fecal coliform - two observations, one per site, missing**
+  - **In-situ parameters - Some results are missing in addition to the non-accewssible sites at RM 6.5 and RM 10.1. At (RM 50), no YSI was brought to the site. DO is also absent at RM 70, RM 74 and RM 79.5, where the recorded values (22.5 to 33.2 mg/L) were implausible and were excluded. Temperature, specific conductance and pH were retained at those three sites.**
+  - **Dissolved metals - two samples, six parameters each (arsenic, cadmium, chromium, copper, lead, and zinc), missing**
+  - **Nutrients - two samples, two parameters each (N and P), missing**
+  - **Total metals**
+    - **Total Ca and Mg were received for 19 of the 22 planned sites, and for 19 of 20 sites actually visited.**
+    - **Total Cu and Zn were planned at the 12 sites at and downstream of RM 30, and Cu and Zn were received for 11 of them.**
+    - **RM 82 was not sampled for total metals because the bottle order placed with SGS was one bottle short.**
+    - **Total Fe, Cu and Zn were also received at one site outside the planned range (RM 30), where Cu and Zn were reported although the plan stops at RM 30. Total Fe was reported at 19 sites against the 12 planned.**
 
 <br>
 
@@ -459,7 +459,7 @@ missing_collect_times(dat)
 
 MANUAL: yes or no, are the site names, dates and times correct and as expected? Give the reason for any time far from the others (for example a late site or a resample on another day), and confirm that every `label_rm_agrees = FALSE` row from Q4 was reviewed (not yet written for this year).
 
-- **Various mis-transcriptions of field site names were found throughout the lab documents, but are addressed by the scripts in this step. Final site names employed in all future analyses are stored at `r gh_link(refereence/baseline_sites.xlsx)`.**
+- **Various mis-transcriptions of field site names were found throughout the lab documents, but are addressed by the scripts in this step. Final site names employed in all future analyses are stored at `r gh_link("reference/baseline_sites.csv")`.**
 
 <br>
 
@@ -469,7 +469,7 @@ Calibration records are scanned or handwritten (field sheets, calibration forms)
 
 MANUAL: yes or no, were there any issues with instrument calibration? For each field instrument and field date, state whether a calibration or verification record was found. For any problem (failed calibration, expired standard, drift at a post-use check, missing record), give the date, the instrument, the parameter and the action taken.
 
-- **YSI ProQuatro instruments were used throughout the project. All devices received a bench calibration by TTT Environmental in Anchorage, AK in spring 2025. Calibration records at `r gh_link(data/2025/spring_2025_wqx_data/TTT)`**
+- **YSI ProQuatro instruments were used throughout the project. All devices received a bench calibration by TTT Environmental in Anchorage, AK in spring 2025. Calibration records at `r gh_link("data/2025/spring_2025_wqx_data/TTT")`**
 
 <br>
 
@@ -479,7 +479,7 @@ Instrument performance is judged from field notes, calibration and post-use chec
 
 MANUAL: yes or no, did the instruments perform as expected? Describe any malfunction, drift, unstable readings, battery or probe problems, or replacement during the season, with the date, instrument and parameter, and list the results affected.
 
-- **Not all instruments performed as expected. In spring 2025, YSI meter readings were excluded at six replicate locations because they were physically implausible. Dissolved oxygen readings were excluded at RM 70 (27.4 and 32.5 mg/L), RM 74 (22.5 and 33.2 mg/L), RM 79.5 (27.5 and 29.2 mg/L) and one Soldotna Creek replicate (167.3 mg/L). A pH reading of -2.3 at RM 82 was also excluded. Each excluded value is recorded in `r gh_link(data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx)`.**
+- **Not all instruments performed as expected. In spring 2025, YSI meter readings were excluded at six replicate locations because they were physically implausible. Dissolved oxygen readings were excluded at RM 70 (27.4 and 32.5 mg/L), RM 74 (22.5 and 33.2 mg/L), RM 79.5 (27.5 and 29.2 mg/L) and one Soldotna Creek replicate (167.3 mg/L). A pH reading of -2.3 at RM 82 was also excluded. Each excluded value is recorded in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`.**
 
 <br>
 
@@ -511,7 +511,7 @@ Calibration and verification records are kept as scanned or handwritten forms ou
 
 MANUAL: yes or no, were instrument calibration and verification logs or records kept? Name the file or form for each instrument and field date, and where it is stored. For any missing record, state why and whether a copy was requested or the gap was documented.
 
-- **All instrument calibration records from TTT Environmental are present and available at `r gh_link(data/2025/spring_2025_wqx_data/TTT)`**
+- **All instrument calibration records from TTT Environmental are present and available at `r gh_link("data/2025/spring_2025_wqx_data/TTT")`**
 
 <br>
 
@@ -527,7 +527,7 @@ MANUAL: yes or no, do the instrument data file site IDs, time stamps and file na
 
 **16.) Is any insitu field data rejected and why? \[MIXED\]**
 
-In-situ results are meter readings taken in the field (the methods listed in `reference/wqx_templates/in_situ_methods.csv`). Their final `qc_status` comes from the same `finalize_qc_status()` step as the laboratory results. Hold time does not apply to them (Q17), so an in-situ result is Rejected through a field duplicate RPD fail (Q19) or a decision recorded as Y in `year_files/{year}_data_flag_decisions.csv` (Q18, Q19). Rejected results stay in the export with a flag; they are not deleted. Laboratory results are covered under Q21.
+In-situ results are Rejected in the pipeline only for a failed field duplicate RPD (Q19) or a manual flag decision recorded as Y in `year_files/2025_data_flag_decisions.csv`. No in-situ result was Rejected this way in 2025. Some readings never entered the pipeline: DO values above the ingest limit of 20 mg/L were removed automatically, and other physically implausible readings were blanked by hand in the source workbook. The excluded values are listed in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`. Reasons for exclusion are recorded in the workbook if known.
 
 ```{r q16-summary}
 q16_dat <- export_dat |>
@@ -555,7 +555,7 @@ The table above lists every Rejected in-situ result with the reason(s); it is em
 
 MANUAL: yes or no, is any in-situ field data rejected, and why? Include any reading that should be rejected for a field-side reason the pipeline cannot see (for example a meter fault noted on the field sheet), and confirm that a flag decision for it was entered in `year_files/{year}_data_flag_decisions.csv`.
 
-- Yes, some in-situ was rejected. Several spring 2025 YSI readings were excluded before ingest because they were physically implausible and are not in the dataset or export displayed here. Spring DO was excluded at RM 70 (27.4 and 32.5 mg/L), RM 74 (22.5 and 33.2 mg/L) and RM 79.5 (27.5 and 29.2 mg/L). One Soldotna Creek DO replicate (167.3 mg/L) was excluded, and the other replicate was kept. One pH reading (-2.3) at RM 82 was excluded, and the other replicate was kept. The excluded values and reasons are in `r gh_link(data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx)`. The ingest check (DO above 20 mg/L) removed the RM 70 and RM 79.5 DO readings. The RM 74 DO, Soldotna Creek DO and RM 82 pH readings were blanked by hand in the source workbook. No cause was recorded for the readings. Because they never entered the pipeline, no flag decision was needed.
+- Yes, some in-situ was rejected. Several spring 2025 YSI readings were excluded before ingest because they were physically implausible and are not in the dataset or export displayed here. Spring DO was excluded at RM 70 (27.4 and 32.5 mg/L), RM 74 (22.5 and 33.2 mg/L) and RM 79.5 (27.5 and 29.2 mg/L). One Soldotna Creek DO replicate (167.3 mg/L) was excluded, and the other replicate was kept. One pH reading (-2.3) at RM 82 was excluded, and the other replicate was kept. The excluded values and reasons are in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`. The ingest check (DO above 20 mg/L) removed the RM 70 and RM 79.5 DO readings. The RM 74 DO, Soldotna Creek DO and RM 82 pH readings were blanked by hand in the source workbook. No cause was recorded for the readings. Because they never entered the pipeline, no flag decision was needed.
 
 <br>
 
