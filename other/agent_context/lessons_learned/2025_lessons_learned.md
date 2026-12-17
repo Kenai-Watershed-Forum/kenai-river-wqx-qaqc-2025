@@ -170,6 +170,28 @@ Related in the same session: the draft report was published with a marked title.
 
 **Status in template:** open
 
+### L2025-07: Field instrument verification not done before deployment (for the project manager)
+
+| Field          | Value                                                                 |
+|----------------|-----------------------------------------------------------------------|
+| Stage          | Field procedures (QA/QC Q13)                                          |
+| Type           | process                                                               |
+| Scope          | general                                                               |
+| Severity       | moderate                                                              |
+| Files affected | none (no code or data change)                                         |
+
+**What happened:** The Q13 answer states that instrument verifications were not performed in 2025 prior to field deployment, so no verification records exist. The QAPP (section B7 and the April 2024 addendum, which adds the YSI ProQuatro and Hach 2100P) calls for field instruments to be calibrated or verified within tolerance before use, and the addendum adds a portable field meter calibration records form (Appendix M).
+
+**Workaround used this year:** none possible after the fact. Q13 reports that no verification was done and no records exist.
+
+**Requested action for the project manager (future years):** before each field deployment (spring and summer), verify every field meter (each YSI ProQuatro and the Hach 2100P) against a known standard or reference, within the manufacturers' tolerances (YSI ProQuatro User Manual # 606962-01; Hach 2100P manual # 46500-88). Record each check on the Appendix M form (instrument ID, date, standard, result, within tolerance or not), keep the forms with the year's field sheets, and scan them so Q10 to Q14 can be answered from the records. Put verification on the pre-trip checklist, with a named person responsible. Record each meter's ID on the field data sheet so results can be matched to its verification record.
+
+**Requested template change:** none to code. Optionally, add a pre-trip reminder in the README new-year checklist.
+
+**Evidence:** Q13 manual answer in `chapters/qaqc.qmd`.
+
+**Status in template:** open
+
 ## Reference data and config changes
 
 | File | Change | Why |

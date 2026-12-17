@@ -389,6 +389,8 @@ coc_counts_table(dat, q06_in_situ)
 
 MANUAL: yes or no, are the numbers of samples on the laboratory reports the same as on the CoC? For each difference give the laboratory and date, the count on the lab report against the count on the CoC, and the explanation (a missing or extra sample, a crossed-out CoC entry, a different counting unit, or a lab report error), and whether the lab was asked to resend or correct (not yet written for this year).
 
+- **A visual inspection of the chain of custody documents confirm that the quantity of samples on the laboratory reports are the same quantities as those on the chain of custody documents.**
+
 <br>
 
 **8.) Was all supporting info provided in the laboratory report, such as reporting limits for all analyses and definitions? \[MIXED\]**
@@ -416,13 +418,15 @@ Results from laboratory files with no reporting limit or no unit (the table is e
 lab_missing_limits(dat, q06_in_situ, config$qc$project_entered_limit_labs)
 ```
 
-MANUAL: yes or no, did the laboratory reports provide reporting limits for all analyses and the definitions needed to read them? For any gap give the laboratory and analyte and say where the limit was found instead (an SOP, the QAPP, or a request to the laboratory). Confirm that the documents linked above are the current versions and that the project-entered limits match the SOPs (not yet written for this year).
+MANUAL: yes or no, did the laboratory reports provide reporting limits for all analyses and the definitions needed to read them? For any gap give the laboratory and analyte and say where the limit was found instead (an SOP, the QAPP, or a request to the laboratory). Confirm that the documents linked above are the current versions and that the project-entered limits match the SOPs.
+
+- **The documents from SWWTP, and the electronic data deliverables from SGS, contain the necessary reporting limits and definitions.**
 
 <br>
 
 **9.) Are site names, dates, and times correct and as expected? \[MIXED\]**
 
-Site names and dates are not left to a visual check alone. The pipeline enforces them at several stages, listed in the table below (click to expand); this question adds a grid of collection times and asks for a manual review.
+Site names and dates are not left to a visual check alone. The pipeline enforces them at several stages, listed in the table below (click to expand).
 
 <details>
 
@@ -447,13 +451,15 @@ source(here("functions", "check_site_times.R"))
 site_event_times(dat, q04_sites_ref)
 ```
 
-Result rows with no collection time (the table is empty when every result has one).
+Result rows with no collection time are below (the table is empty when every result has one).
 
 ```{r q09-missing-times}
 missing_collect_times(dat)
 ```
 
 MANUAL: yes or no, are the site names, dates and times correct and as expected? Give the reason for any time far from the others (for example a late site or a resample on another day), and confirm that every `label_rm_agrees = FALSE` row from Q4 was reviewed (not yet written for this year).
+
+- **Various mis-transcriptions of field site names were found throughout the lab documents, but are addressed by the scripts in this step. Final site names employed in all future analyses are stored at `r gh_link(refereence/baseline_sites.xlsx)`.**
 
 <br>
 
@@ -463,6 +469,8 @@ Calibration records are scanned or handwritten (field sheets, calibration forms)
 
 MANUAL: yes or no, were there any issues with instrument calibration? For each field instrument and field date, state whether a calibration or verification record was found. For any problem (failed calibration, expired standard, drift at a post-use check, missing record), give the date, the instrument, the parameter and the action taken.
 
+- **YSI ProQuatro instruments were used throughout the project. All devices received a bench calibration by TTT Environmental in Anchorage, AK in spring 2025. Calibration records at `r gh_link(data/2025/spring_2025_wqx_data/TTT)`**
+
 <br>
 
 **11.) Did the instruments perform as expected? \[MANUAL\]**
@@ -470,6 +478,8 @@ MANUAL: yes or no, were there any issues with instrument calibration? For each f
 Instrument performance is judged from field notes, calibration and post-use check records, and any meter display or data-file problems. None of this is in the result files, so this question is answered by hand.
 
 MANUAL: yes or no, did the instruments perform as expected? Describe any malfunction, drift, unstable readings, battery or probe problems, or replacement during the season, with the date, instrument and parameter, and list the results affected.
+
+- **Not all instruments performed as expected. In spring 2025, YSI meter readings were excluded at six replicate locations because they were physically implausible. Dissolved oxygen readings were excluded at RM 70 (27.4 and 32.5 mg/L), RM 74 (22.5 and 33.2 mg/L), RM 79.5 (27.5 and 29.2 mg/L) and one Soldotna Creek replicate (167.3 mg/L). A pH reading of -2.3 at RM 82 was also excluded. Each excluded value is recorded in `r gh_link(data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx)`.**
 
 <br>
 
@@ -479,13 +489,19 @@ The QAPP (section B7 and Appendix H) sets the calibration procedure for the fiel
 
 MANUAL: yes or no, was instrument calibration performed according to the QAPP and the instrument recommendations? Name the QAPP section and manufacturer document used for the comparison. For any departure (standards, frequency, steps, expired standards), give the date, the instrument and the reason.
 
+- **As addressed in Q1, the brand and model of handheld instrument (YSI ProQuatro) used in both spring and summer differs from that in the current QAPP, but is of equal or better precision and accuracy for all parameters of concern. All instruments received a professional bench calibration at TTT Environmental in Anchorage in spring 2025.**
+
+- **In the QAPP v3 April 2024 addendum, Table 2 specifies the instrument models and parameters (YSI ProQuatro for pH, temperature, specific conductance and DO; Hach 2100P for turbidity).**
+
 <br>
 
 **13.) Was instrument verification during the field season performed according to the QAPP and instrument recommendations? \[MANUAL\]**
 
-Verification is a check of a calibrated instrument against a known standard or reference during the field season (for example before or after a sampling day). The QAPP (section B7) calls for field instruments to be calibrated or verified within tolerance before use. Verification records are not in the result files, so this question is answered by hand.
+Verification is a check of a calibrated instrument against a known standard or reference during the field season (for example before or after a sampling day). The QAPP (section B7) calls for field instruments to be calibrated or verified within tolerance before use.
 
 MANUAL: yes or no, was instrument verification during the field season performed according to the QAPP and the instrument recommendations? Name the documents used for the comparison. For each instrument, state when verification was done and whether it was within tolerance. For any missed or out-of-tolerance check, give the date, the instrument, the parameter and the action taken.
+
+- **Instrument verifications were not performed in 2025 prior to field deployment, thus no records of these activities are noted here.**
 
 <br>
 
@@ -495,6 +511,8 @@ Calibration and verification records are kept as scanned or handwritten forms ou
 
 MANUAL: yes or no, were instrument calibration and verification logs or records kept? Name the file or form for each instrument and field date, and where it is stored. For any missing record, state why and whether a copy was requested or the gap was documented.
 
+- **All instrument calibration records from TTT Environmental are present and available at `r gh_link(data/2025/spring_2025_wqx_data/TTT)`**
+
 <br>
 
 **15.) Do the instrument data files site IDs, time stamps and file names match? \[MANUAL\]**
@@ -502,6 +520,8 @@ MANUAL: yes or no, were instrument calibration and verification logs or records 
 Instrument data files (meter downloads, logger exports or photographs of meter displays) and the field data sheets are not part of the result files, and instrument IDs are not recorded consistently on the field data sheets, so this question is answered by hand.
 
 MANUAL: yes or no, do the instrument data file site IDs, time stamps and file names match the field data sheets and the results? Name the files compared. For any mismatch (site ID, time stamp offset or file name), give the date, the site, what each source says and how it was resolved.
+
+- **No instrument data files were recorded as part of 2025 project activities, as none were planned**
 
 <br>
 
@@ -534,6 +554,8 @@ q16_dat |>
 The table above lists every Rejected in-situ result with the reason(s); it is empty when none are rejected.
 
 MANUAL: yes or no, is any in-situ field data rejected, and why? Include any reading that should be rejected for a field-side reason the pipeline cannot see (for example a meter fault noted on the field sheet), and confirm that a flag decision for it was entered in `year_files/{year}_data_flag_decisions.csv`.
+
+- Yes, some in-situ was rejected. Several spring 2025 YSI readings were excluded before ingest because they were physically implausible and are not in the dataset or export displayed here. Spring DO was excluded at RM 70 (27.4 and 32.5 mg/L), RM 74 (22.5 and 33.2 mg/L) and RM 79.5 (27.5 and 29.2 mg/L). One Soldotna Creek DO replicate (167.3 mg/L) was excluded, and the other replicate was kept. One pH reading (-2.3) at RM 82 was excluded, and the other replicate was kept. The excluded values and reasons are in `r gh_link(data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx)`. The ingest check (DO above 20 mg/L) removed the RM 70 and RM 79.5 DO readings. The RM 74 DO, Soldotna Creek DO and RM 82 pH readings were blanked by hand in the source workbook. No cause was recorded for the readings. Because they never entered the pipeline, no flag decision was needed.
 
 <br>
 
