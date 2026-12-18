@@ -433,7 +433,7 @@ Site names and dates are not left to a visual check alone. The pipeline enforces
 <summary>Review functions: where site names, dates and times are enforced</summary>
 
 | Stage | What it enforces | Where |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | Label mapping | Every sample label from a laboratory file maps to a `monitoring_location_id` through the lab's matching table (`sgs_site_names_matching_table.xlsx`) or the label mapping in `config.yml`. An unmapped label stops the run. | `functions/ingest_*.R` |
 | Data contract | IDs are bare digits and exist in `reference/baseline_sites.csv`; the site code agrees with the reference river mile and mainstem or tributary class; collection dates fall on the configured sampling dates and in the configured year; run and receipt dates are not before the collection date. Errors stop the run. | `check_dat_contract()` |
 | Label audit | A river mile written in a lab's label is compared with the mapped site (Q4). | `audit_site_labels()` |
@@ -571,7 +571,7 @@ MANUAL: yes or no, is any in-situ field data rejected, and why? Include any read
 
 **17.) Were preservation, hold time and temperature requirements met? \[MIXED\]**
 
-Hold time is the elapsed time from collection to the start of lab analysis, compared with `reference/wqx_templates/sample_holding_times.csv`. In-situ meter readings are not applicable. A missing time of day is bracketed (earliest and latest possible elapsed time); a row is not evaluable only when the answer depends on the missing value, or when the method has no limit in the table. A result that exceeds its hold time limit is Rejected in the export (reason `Hold time exceeded`). Lab receipt does not replace that calculation. It is cross-checked (collection, receipt and analysis must be in order), and the hold time from collection to receipt is reported next to it (`hours_to_receipt`). Receipt comes before analysis, so a receipt that is already past the limit Rejects the result even when the analysis start is unknown; a receipt within the limit does not by itself show that the analysis started in time.
+Hold time is the elapsed time from sample collection to the start of lab analysis, compared with `reference/wqx_templates/sample_holding_times.csv`. A missing time of day is bracketed (earliest and latest possible elapsed time); a row is not evaluable only when the answer depends on the missing value, or when the method has no limit in the table. A result that exceeds its hold time limit is Rejected in the export (reason `Hold time exceeded`). It is cross-checked (collection, receipt and analysis must be in order), and the hold time from collection to receipt is reported next to it (`hours_to_receipt`). Receipt comes before analysis, so a receipt that is already past the limit Rejects the result even when the analysis start is unknown.
 
 ```{r q17-holdtimes}
 holding_times |>
@@ -606,7 +606,7 @@ holding_times |>
   count(lab_name, receipt_check, receipt_hold_status)
 ```
 
-Neither wastewater treatment plant (SWWTP) lab file (fecal coliform and TSS) records receipt. The collection and receipt times are hand-written on the chain of custody and typed into a workbook named for each season in `config.yml` (`files$swwtp_coc`; one row per bottle, with the receipt date from its "Received date" footer). `read_swwtp_coc.R` reads it and sets each sample's receipt from it. If no workbook is named for a season, the single `rec_date` and `rec_time` on that season's `fc` and `tss` lines in `config.yml` apply to every sample. "Not recorded" above means no receipt was entered for the sample. The table below shows the hold time for every SWWTP sample, from collection to receipt and from collection to the start of analysis, against the limit for its method.
+At the local wastewater treatment plants, collection and receipt times are written by hand on the chain of custody form and later transcribed into a spreadsheet, one workbook per season, named in `config.yml` (`files$swwtp_coc`; one row per bottle, with the receipt date from its "Received date" footer). Because the times are transcribed by hand, they may contain transcription errors, and the collection times can differ slightly from those in the lab files (see the comparison below). `read_swwtp_coc.R` reads the workbook and sets each sample's receipt from it. If no workbook is named for a season, the single `rec_date` and `rec_time` on that season's `fc` and `tss` lines in `config.yml` apply to every sample. "Not recorded" above means no receipt was entered for the sample. The table below shows the hold time for every SWWTP sample, from collection to receipt and from collection to the start of analysis, against the limit for its method.
 
 ```{r q17-swwtp}
 holding_times |>
@@ -661,7 +661,15 @@ dat |>
   arrange(lab_name, epa_analysis_id)
 ```
 
-MANUAL: receipt temperature and preservation finding (not yet written for this year).
+MANUAL: receipt temperature and preservation finding.
+
+- **No hold times were exceeded in 2025**
+
+- **The SGS chain of custody documents show the following temperature blank readings:**
+
+  - **Spring 2025: 2.1 degrees C at 15:53 on 4/30/2025**
+
+  - **Summer 2025: 4.6 degrees C at 15:44 on 7/23/2025**
 
 <br>
 
