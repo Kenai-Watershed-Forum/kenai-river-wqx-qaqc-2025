@@ -115,10 +115,15 @@ files:
     spring: {path: "spring_2025_wqx_data/SGS/spring_2025_kenai_baseline_sgs_results.xlsx", sheet: "Sheet8"}
     summer: {path: "summer_2025_wqx_data/SGS/summer_2025_kenai_baseline_results_sgs.xlsx", sheet: "Sheet8"}
   # TSS run_date/run_time: copy "DATE OF ANALYSIS" and "TIME" from the lab sheet header (required).
-  # TSS receipt (rec_date, rec_time) is not in the lab file; copy from the chain of custody (optional, warns if blank).
-  # FC receipt (rec_date, rec_time) is not in the lab file; copy it from the chain of custody.
-  # Left blank, ingest_fc() warns and sets receipt to NA. Receipt times at the treatment plants are
-  # sometimes hand-written, so the operator may need to enter them. Q17 uses receipt only as a cross-check.
+  # SWWTP receipt: neither lab file has receipt dates or times. They are hand-written on the chain of
+  # custody and typed into a workbook; point `swwtp_coc` at it (one per season, same layout every year:
+  # SAMPLE ID, SAMPLE COLLECTION DATE, SAMPLE COLLECTION TIME, LAB RECEIPT TIME, ANALYSIS, and a
+  # "Received date:" footer). The ingest functions then set each sample's receipt from it, and Q17
+  # reports the hold time from collection to receipt. Leave `path` blank (~) when there is no workbook;
+  # then the single rec_date and rec_time on the fc and tss lines below (optional, warns if blank) apply to all samples.
+  swwtp_coc:
+    spring: {path: "spring_2025_wqx_data/SWWTP/Spring_2025_SWWTP_COC_1.xlsx"}
+    summer: {path: "summer_2025_wqx_data/SWWTP/Summer_2025_SWWTP_COC_1.xlsx"}
   fc:
     spring: {path: "spring_2025_wqx_data/SWWTP/KRWF Fecal 04-30-25.xls", rec_date: ~, rec_time: ~}
     summer: {path: "summer_2025_wqx_data/SWWTP/KRWF Fecal 07-23-25.xls", rec_date: ~, rec_time: ~}

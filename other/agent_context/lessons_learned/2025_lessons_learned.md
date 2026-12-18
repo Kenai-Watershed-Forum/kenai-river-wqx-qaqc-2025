@@ -65,7 +65,7 @@
 
 **What happened:** `rec_date` and `rec_time` for fecal coliform and TSS are `~` in the example config, so receipt is NA. Q17 uses receipt only as a cross-check.
 
-**Workaround used this year:** {fill from the chains of custody if available, otherwise leave blank}
+**Workaround used this year:** superseded by L2025-09: SWWTP receipt now comes per sample from the chain of custody workbook (`files$swwtp_coc`). Both seasons are now set.
 
 **Requested template change:** decide
 
@@ -192,12 +192,68 @@ Related in the same session: the draft report was published with a marked title.
 
 **Status in template:** open
 
+### L2025-08: Edits to question and prompt wording in `qaqc.qmd` must be carried to the template
+
+| Field          | Value                                                        |
+|----------------|--------------------------------------------------------------|
+| Stage          | Report text (QA/QC question prose and MANUAL prompts)        |
+| Type           | Template gap                                                 |
+| Scope          | general                                                      |
+| Severity       | minor                                                        |
+| Files affected | `chapters/qaqc.qmd` (Q16 so far; list others below as found) |
+
+**What happened:** While answering the MANUAL prompts, the project lead rewrote the explanatory text around some questions, not only the answers. The template wording was incomplete or too narrow. Standing instruction from the project lead: every edit to question or prompt text (anything outside the year-specific MANUAL answer bullets) is an intended improvement and must be copied into the template repo when this lessons file is applied.
+
+**Workaround used this year:** edited the text in place in the year repo. Nothing else was needed.
+
+**Requested template change:** when applying this file, diff `chapters/qaqc.qmd` in the year repo against the template, and port every wording change to the prose and MANUAL prompts. Make each ported edit year-agnostic: use `{year}` in file names (for example `year_files/{year}_data_flag_decisions.csv`), use `r gh_link(...)` only for files that exist in every year, and leave out the 2025 values, sites and file names, which belong only in the answer bullets. Edits so far:
+
+- **Q16 (in-situ rejection):** the intro now says an in-situ result may be Rejected in two ways: (1) in the automated pipeline, through a failed field duplicate RPD (Q19), a value outside the ingest limits (`ysi$ph_min`, `ysi$ph_max`, `ysi$do_max` in `config.yml`), or a manual flag decision recorded as Y in the year's flag decisions file; (2) by manually flagging implausible values in the source workbook, in which case the reading never enters the pipeline and is not in the export. The sentence after the table (Table 16.1) says it lists only results Rejected through a failed RPD or a manual flag decision, and is empty when none are. The template text should also mention that readings removed at ingest or blanked in the workbook are not in the table, and that the reason, if known, is in the workbook's notes column. The MANUAL prompt can ask the user to name the excluded readings and where their reasons are recorded.
+- Add further questions here as they are edited.
+
+**Evidence:** `git diff HEAD -- chapters/qaqc.qmd` in the year repo (Q16 block); `functions/finalize_qc_status.R`; `ysi:` block of `config.yml`.
+
+**Status in template:** open
+
+### L2025-09: SWWTP receipt times from the chain of custody workbook, and hold time to receipt
+
+| Field          | Value                                                                                                  |
+|----------------|--------------------------------------------------------------------------------------------------------|
+| Stage          | ingest (fecal coliform, TSS), Q17                                                                      |
+| Type           | Template gap                                                                                           |
+| Scope          | general                                                                                                |
+| Severity       | moderate                                                                                               |
+| Files affected | `functions/read_swwtp_coc.R` (new), `functions/ingest_fc.R`, `functions/ingest_tss.R`, `functions/assess_holding_times.R`, `functions/check_config.R`, `config.yml`, `chapters/qaqc.qmd` (Q17), `README.md`, `reference/dat_contract.md`, `tests/test_assess_holding_times.R`, `tests/test_read_swwtp_coc.R` (new) |
+
+**What happened:** Neither SWWTP lab file records when the bottles were received. The collection and lab receipt times are hand-written on the chain of custody and typed into a workbook (2025 spring: `data/2025/spring_2025_wqx_data/SWWTP/Spring_2025_SWWTP_COC_1.xlsx`; the handwritten original is the PDF beside it). The template only took one receipt date and time per season from `config.yml`, which was blank, so Q17 showed "Not recorded" for every SWWTP sample and reported no hold time to receipt. The project lead wants hold times calculated and reported for these samples from the workbook, and every future year will have an identically formatted workbook.
+
+**Workaround used this year:** none needed; the code now reads the workbook.
+
+**Changes made (to carry into the template):**
+
+- `functions/read_swwtp_coc.R` (new). `read_swwtp_coc(path)` finds the repeated `SAMPLE ID` header rows and reads `SAMPLE COLLECTION DATE`, `SAMPLE COLLECTION TIME`, `LAB RECEIPT TIME` and `ANALYSIS` (TSS or Fecal Coliform) by name. Excel serial dates and fraction-of-day times are converted. Rows with no collection or receipt time (sites not sampled) are dropped. The receipt date comes from the `Received date:` footer: if the workbook has one distinct date it applies to every row, otherwise each row takes the nearest footer below it, else above. Site labels (including `- DUP`) go through `resolve_rm_site()`. A repeated site, duplicate status and analysis stops the run. `apply_swwtp_coc(dat, coc, label)` fills `rec_date` and `rec_time` per result, matched on site, duplicate status and analyte, and warns about results with no workbook row and received bottles with no result. `swwtp_coc_path(config, season)` returns the path or NA.
+- `config.yml`: new `files: swwtp_coc: {spring: {path}, summer: {path}}` (relative to `data/<year>/`; `~` when there is no workbook, which keeps the old single `rec_date`/`rec_time` behavior and its warning). The comment block above `fc:` explains both routes. `check_config()` stops when a set path does not exist.
+- `ingest_fc.R` and `ingest_tss.R`: source `read_swwtp_coc.R`, skip the blank-receipt warning when a workbook is set, and call `apply_swwtp_coc()` after `dat` is built.
+- `assess_holding_times.R`: two new output columns, `receipt_elapsed_hours` (collection to receipt, exact when both times are present) and `receipt_hold_status` (Within limit at receipt, Exceeded at receipt, Not evaluable, Not recorded, Not applicable). The analysis-based hold time is unchanged. A row whose analysis-based status is Not evaluable (analysis date or time missing) becomes Fail when receipt already exceeds the limit and the receipt is in order, because receipt precedes analysis. A receipt that is out of order never rejects.
+- `qaqc.qmd` Q17: intro sentence replaced (receipt no longer "cross-check only"; the hold time to receipt is reported); `q17-holdtimes` gains `max_hours_to_receipt` and `exceeded_at_receipt`; `q17-exceptions` also lists receipts past the limit; `q17-receipt` splits by `receipt_hold_status`; the paragraph below it now describes the workbook and the config fallback; new `q17-swwtp` (every SWWTP sample: collection, receipt, hours to receipt, hours to analysis, limit, both statuses) and `q17-coc-times` (SWWTP samples whose collection time differs between the lab file and the workbook). `read_swwtp_coc` was added to `fn_files` in the pipeline chunk. Tables are kept to 10 columns for the Word report.
+- `README.md` step 3 and `reference/dat_contract.md` (`rec_date`) mention the workbook.
+- Tests: `tests/test_assess_holding_times.R` (four new cases) and `tests/test_read_swwtp_coc.R` (invented fixture workbook).
+
+**Requested template change:** port all of the above. Make the Q17 prose year-agnostic (no 2025 values). Add the commented `swwtp_coc` block to the blank template `config.yml` and to `example_2025/config.yml` (point the spring entry at a small invented or example chain of custody workbook, or leave `~`), and add a copy of the workbook as an example input if the example is to exercise the new path.
+
+**Observations for this year (not template changes):** the spring workbook gives receipt for 44 SWWTP results (22 fecal coliform, 22 TSS), all within their hold time limits at receipt. The summer workbook (`data/2025/summer_2025_wqx_data/SWWTP/Summer_2025_SWWTP_COC_1.xlsx`) was added afterward and is set in `config.yml`: all 92 SWWTP results (both seasons) have a receipt and are within their limits at receipt, with no exceptions. The `q17-coc-times` table shows 5 spring results whose collection time differs by 5 to 10 minutes between the lab file and the workbook (none in summer); the hold times use the lab file time.
+
+**Evidence:** `functions/read_swwtp_coc.R`; the Q17 tables in `chapters/qaqc.qmd`; both test files.
+
+**Status in template:** open
+
 ## Reference data and config changes
 
 | File | Change | Why |
 |----|----|----|
 | `config.yml` | `example_output: false`, `github_repo: "kenai-river-wqx-qaqc-2025"` | Real year, not a demonstration |
 | `config.yml` | `draft: true` (new field) | Marks the unfinished draft in the book title; set to false for the final render |
+| `config.yml` | `files: swwtp_coc` (new; spring and summer set) | Per-sample SWWTP receipt times from the chain of custody workbook (L2025-09) |
 
 ## Open questions for the QAPP or for agencies
 

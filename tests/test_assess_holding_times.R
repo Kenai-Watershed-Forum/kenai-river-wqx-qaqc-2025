@@ -87,3 +87,41 @@ test_that("missing columns and duplicate limits stop", {
   expect_error(assess_holding_times(mk("2540-D"), rbind(limits, limits[1, ]), in_situ),
                "duplicate")
 })
+
+test_that("receipt hold time is collection to receipt, with its own status", {
+  d <- rbind(mk("9222D", rt = "13:00", rec_d = "2025-04-30", rec_t = "11:00"),
+             mk("9222D", rt = "13:00", rec_d = "2025-04-30", rec_t = "16:00"),
+             mk("9222D"))
+  d$dat_row <- 1:3
+  out <- assess_holding_times(d, limits, in_situ)
+  expect_equal(out$receipt_elapsed_hours, c(2, 7, NA))
+  expect_equal(out$receipt_hold_status,
+               c("Within limit at receipt", "Exceeded at receipt", "Not recorded"))
+})
+
+test_that("a receipt past the limit fails a row whose analysis start is unknown", {
+  # 6 hour limit, collected 09:00, received 16:00 (7 h), no run time or date
+  d <- mk("9222D", rd = "2025-04-30", rt = NA, rec_d = "2025-04-30", rec_t = "16:00")
+  out <- assess_holding_times(d, limits, in_situ)
+  expect_equal(out$hold_status, "Fail")
+  expect_match(out$hold_note, "exceeded at lab receipt: 7.0 h > 6 h")
+  # Same row without receipt stays Not evaluable
+  d2 <- mk("9222D", rd = "2025-04-30", rt = NA)
+  expect_equal(assess_holding_times(d2, limits, in_situ)$hold_status, "Not evaluable")
+  # A receipt that is out of order (after the analysis date) is never used to reject
+  d3 <- mk("2540-D", cd = "2025-04-30", rd = "2025-05-02", rt = NA, rec_d = "2025-05-20", rec_t = "10:00")
+  d3$run_date <- as.Date(NA)
+  expect_equal(assess_holding_times(d3, limits, in_situ)$hold_status, "Not evaluable")
+})
+
+test_that("a receipt within the limit does not override a failing analysis start", {
+  d <- mk("9222D", rt = "16:00", rec_d = "2025-04-30", rec_t = "11:00")
+  out <- assess_holding_times(d, limits, in_situ)
+  expect_equal(out$hold_status, "Fail")
+  expect_equal(out$receipt_hold_status, "Within limit at receipt")
+})
+
+test_that("in-situ rows have no receipt hold status", {
+  out <- assess_holding_times(mk("150.1", rec_d = "2025-04-30", rec_t = "11:00"), limits, in_situ)
+  expect_equal(out$receipt_hold_status, "Not applicable")
+})

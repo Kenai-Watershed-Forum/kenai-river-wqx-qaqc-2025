@@ -15,7 +15,8 @@
 #   sampling$<season>_date        collection date (the lab file's date columns are not used)
 #   files$tss$<season>            path, sheet, run_date, run_time (required: copy "DATE OF
 #                                 ANALYSIS" and "TIME" from the lab sheet header),
-#                                 rec_date, rec_time (optional: chain of custody)
+#                                 rec_date, rec_time (optional: one receipt for all samples;
+#                                 files$swwtp_coc gives each sample its own, see read_swwtp_coc.R)
 #   tss$dl, tss$lod, tss$loq      detection and reporting limits, mg/L (QAPP Table 5)
 #
 # TSS is analyzed one to a few days after collection, so collect_date and run_date
@@ -24,6 +25,11 @@
 # parse_clock() and parse_clock_text() live in clock_utils.R
 if (!exists("parse_clock", mode = "function")) {
   source(here::here("functions", "clock_utils.R"), local = FALSE)
+}
+
+# read_swwtp_coc() and apply_swwtp_coc() live in read_swwtp_coc.R
+if (!exists("read_swwtp_coc", mode = "function")) {
+  source(here::here("functions", "read_swwtp_coc.R"), local = FALSE)
 }
 
 # to_numeric_strict() lives in numeric_utils.R
@@ -66,7 +72,8 @@ dl  <- suppressWarnings(as.numeric(config$tss$dl))
 
   rec_date <- if (is.null(spec$rec_date)) as.Date(NA) else as.Date(spec$rec_date)
   rec_time <- if (is.null(spec$rec_time)) as_hms(NA) else parse_clock_text(spec$rec_time)
-  if (is.na(rec_date) || is.na(rec_time)) {
+  coc_path <- swwtp_coc_path(config, season, data_dir)
+  if (is.na(coc_path) && (is.na(rec_date) || is.na(rec_time))) {
     warning("TSS ", season, ": receipt date/time not set in config.yml files$tss$", season,
             " (rec_date, rec_time). Copy them from the chain of custody. ",
             "rec_date and rec_time are NA.", call. = FALSE)
@@ -207,6 +214,11 @@ dl  <- suppressWarnings(as.numeric(config$tss$dl))
       dissolved    = NA_character_,
       result_sample_fraction = NA_character_
     )
+
+  # Receipt date/time per sample from the chain of custody workbook (config.yml files$swwtp_coc)
+  if (!is.na(coc_path)) {
+    dat <- apply_swwtp_coc(dat, read_swwtp_coc(coc_path, sites_path), paste("TSS", season))
+  }
 
   # No lab batch IDs: each lab, method and season file is one batch
   sample_batches <- dat |>

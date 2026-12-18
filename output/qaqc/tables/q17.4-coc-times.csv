@@ -1,0 +1,6 @@
+sample,analyte,collect_date,lab_file_time,coc_collect_time,minutes_difference
+RM 0,Fecal Coliform,2025-04-30,09:49:00,09:44:00,5
+RM 10,Fecal Coliform,2025-04-30,09:50:00,09:40:00,10
+RM 40,Fecal Coliform,2025-04-30,09:20:00,09:26:00,-6
+RM O,Total suspended solids,2025-04-30,09:49:00,09:44:00,5
+RM 40,Total suspended solids,2025-04-30,09:20:00,09:26:00,-6

@@ -2,9 +2,10 @@
 #
 # Q17 holding time check. Elapsed time runs from collection to the start of analysis
 # (run_date/run_time), the convention used for the limits in sample_holding_times.csv.
-# Lab receipt is not part of the calculation; it is only cross-checked, because receipt
-# times at the wastewater treatment plants are sometimes hand-written and entered by the
-# person operating the template (config.yml).
+# Lab receipt does not replace that calculation. It is cross-checked (receipt_check) and gives a
+# second, receipt-based hold time (receipt_elapsed_hours, receipt_hold_status). Receipt
+# dates and times at the treatment plants come from the chain of custody workbook
+# (config.yml files$swwtp_coc, read_swwtp_coc.R).
 #
 # A missing time of day is handled by bracketing: the earliest and latest possible elapsed
 # time are both computed, and the row is Not evaluable only when the answer depends on the
@@ -20,7 +21,11 @@
 #
 # Returns one row per dat row: hold_status (Pass, Fail, Not evaluable, Not applicable),
 # hold_note, elapsed_hours (NA when a time of day is missing), max_hold_hours, receipt_check
-# (OK, Out of order, Not recorded, Not applicable). All times are treated as one local clock;
+# (OK, Out of order, Not recorded, Not applicable), receipt_elapsed_hours (collection to receipt;
+# NA when a time is missing) and receipt_hold_status (Within limit at receipt, Exceeded at receipt,
+# Not evaluable, Not recorded, Not applicable). A row whose analysis-based status is Not evaluable
+# becomes Fail when receipt already exceeds the limit and the receipt is in order.
+# All times are treated as one local clock;
 # a daylight saving change between collection and analysis shifts elapsed time by one hour.
 
 assess_holding_times <- function(dat, limits, in_situ) {
@@ -92,6 +97,29 @@ assess_holding_times <- function(dat, limits, in_situ) {
                     ifelse(rc_hi < c_lo | rc_lo > r_hi, "Out of order", "OK"))
   receipt[is_in_situ] <- "Not applicable"
 
+  # Hold time from collection to lab receipt. Receipt comes before analysis starts, so this is a
+  # lower bound on the hold time used above: a receipt already past the limit is a certain failure
+  # even when the analysis start is unknown; a receipt within the limit proves nothing about
+  # the analysis start.
+  rcv_min_h <- (rc_lo - c_hi) / 3600
+  rcv_max_h <- (rc_hi - c_lo) / 3600
+  rcv_exact <- !is.na(dat$collect_time) & !is.na(rec_time)
+  has_rcv <- !is.na(rcv_min_h) & !is.na(rcv_max_h)
+  rcv_status <- rep("Not recorded", nrow(dat))
+  rcv_status[has_rcv] <- "Not evaluable"
+  rcv_status[has_rcv & !is.na(limit_h) & rcv_max_h >= 0 & rcv_max_h <= limit_h] <-
+    "Within limit at receipt"
+  rcv_status[has_rcv & !is.na(limit_h) & rcv_min_h > limit_h] <- "Exceeded at receipt"
+  rcv_status[is_in_situ] <- "Not applicable"
+
+  # Escalate to Fail only when the analysis-based answer is open and the receipt data are in order
+  escalate <- status == "Not evaluable" & rcv_status == "Exceeded at receipt" &
+    receipt != "Out of order"
+  status[escalate] <- "Fail"
+  note[escalate] <- sprintf("Hold time exceeded at lab receipt: %.1f h > %g h",
+                            ifelse(rcv_exact[escalate], rcv_max_h[escalate], rcv_min_h[escalate]),
+                            limit_h[escalate])
+
   data.frame(
     dat_row = dat$dat_row,
     sample = dat$sample,
@@ -102,6 +130,8 @@ assess_holding_times <- function(dat, limits, in_situ) {
     max_hold_hours = limit_h,
     hold_status = status,
     hold_note = note,
+    receipt_elapsed_hours = ifelse(rcv_exact & has_rcv, rcv_max_h, NA_real_),
+    receipt_hold_status = rcv_status,
     receipt_check = receipt,
     stringsAsFactors = FALSE
   )

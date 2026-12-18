@@ -49,7 +49,7 @@ the extra raw columns that field data does not need (`percent_recovered`,
 | 9 | `lod` | dbl | yes | yes | Limit of detection, in `units` (SGS EDD `LOD`; 0.75 x LOQ in the 2025 EDD, though SGS documents 1/2 x LOQ). NA for YSI. Not exported to WQX. |
 | 10 | `collect_date` | Date | yes | no | Sample collection date. |
 | 11 | `collect_time` | hms | yes | yes | Collection time. Unrecorded for most YSI rows in 2025 (177 of 222). |
-| 12 | `rec_date` | Date | no | yes | Lab receipt date. Used in the hold-time check (Q17). YSI sets it equal to `collect_date`. |
+| 12 | `rec_date` | Date | no | yes | Lab receipt date. Used in the hold-time check (Q17). YSI sets it equal to `collect_date`. SWWTP rows take it per sample from the chain of custody workbook (`config.yml` `files$swwtp_coc`, `functions/read_swwtp_coc.R`). |
 | 13 | `rec_time` | hms | no | yes | Lab receipt time. |
 | 14 | `run_date` | Date | yes | no | Analysis date. Maps to WQX Analysis Start Date. |
 | 15 | `run_time` | hms | yes | yes | Analysis time. |

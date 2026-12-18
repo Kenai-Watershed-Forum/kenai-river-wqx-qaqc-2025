@@ -97,7 +97,7 @@ Required order: planned-samples gate, combine_dat, assess_lab_qc, assign_qc_stat
 The planned-samples gate reads `year_files/planned_samples.xlsx` (what was planned for this year, filled in before the run) and stops the run, listing every problem, until the workbook is complete. Q23, Q25 and Q26 use the same plan.
 
 ```{r pipeline, message=FALSE, warning=FALSE}
-fn_files <- c("resolve_rm_site", "numeric_utils", "clock_utils", "check_dat_contract",
+fn_files <- c("resolve_rm_site", "numeric_utils", "clock_utils", "read_swwtp_coc", "check_dat_contract",
               "ingest_sgs", "ingest_fc", "ingest_tss", "ingest_ysi", "combine_dat",
               "assess_lab_qc", "assign_qc_status", "assess_holding_times",
               "planned_samples")
@@ -527,7 +527,13 @@ MANUAL: yes or no, do the instrument data file site IDs, time stamps and file na
 
 **16.) Is any insitu field data rejected and why? \[MIXED\]**
 
-In-situ results are Rejected in the pipeline only for a failed field duplicate RPD (Q19) or a manual flag decision recorded as Y in `year_files/2025_data_flag_decisions.csv`. No in-situ result was Rejected this way in 2025. Some readings never entered the pipeline: DO values above the ingest limit of 20 mg/L were removed automatically, and other physically implausible readings were blanked by hand in the source workbook. The excluded values are listed in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`. Reasons for exclusion are recorded in the workbook if known.
+In-situ results may be Rejected in the following manners:
+
+1.  In the automated pipeline, for a failed field duplicate RPD (Q19), values above/below ingest limits, or a manual flag decision recorded as Y in `year_files/2025_data_flag_decisions.csv`.
+
+2.  By manually flagging implausible values in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`.
+
+No in-situ result was Rejected by the automated pipeline in 2025. Some readings were flagged in the original data sheet (option #2 above) and never entered the pipeline. Reasons for excluding values are listed in a Notes column in the workbook if known.
 
 ```{r q16-summary}
 q16_dat <- export_dat |>
@@ -551,17 +557,21 @@ q16_dat |>
          result_value, result_unit, qc_fail_reason)
 ```
 
-The table above lists every Rejected in-situ result with the reason(s); it is empty when none are rejected.
+Table 16.1 lists in-situ results Rejected through a failed field duplicate RPD (Q19) or a manual flag decision at `year_files/2025_data_flag_decisions.csv`. It is empty when none are rejected in either of these ways.
 
 MANUAL: yes or no, is any in-situ field data rejected, and why? Include any reading that should be rejected for a field-side reason the pipeline cannot see (for example a meter fault noted on the field sheet), and confirm that a flag decision for it was entered in `year_files/{year}_data_flag_decisions.csv`.
 
-- Yes, some in-situ was rejected. Several spring 2025 YSI readings were excluded before ingest because they were physically implausible and are not in the dataset or export displayed here. Spring DO was excluded at RM 70 (27.4 and 32.5 mg/L), RM 74 (22.5 and 33.2 mg/L) and RM 79.5 (27.5 and 29.2 mg/L). One Soldotna Creek DO replicate (167.3 mg/L) was excluded, and the other replicate was kept. One pH reading (-2.3) at RM 82 was excluded, and the other replicate was kept. The excluded values and reasons are in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`. The ingest check (DO above 20 mg/L) removed the RM 70 and RM 79.5 DO readings. The RM 74 DO, Soldotna Creek DO and RM 82 pH readings were blanked by hand in the source workbook. No cause was recorded for the readings. Because they never entered the pipeline, no flag decision was needed.
+- **Yes, some in-situ data was rejected. Several spring 2025 YSI readings were excluded before ingest because they were physically implausible.**
+- **Spring DO was excluded at RM 70 (27.4 and 32.5 mg/L), RM 74 (22.5 and 33.2 mg/L) and RM 79.5 (27.5 and 29.2 mg/L). One Soldotna Creek DO replicate (167.3 mg/L) was excluded, and the other replicate was kept.**
+- **One pH reading (-2.3) at RM 82 was excluded, and the other replicate was kept.**
+- **The excluded values and reasons are in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`. The ingest check (DO above 20 mg/L) removed the RM 70 and RM 79.5 DO readings. The RM 74 DO, Soldotna Creek DO and RM 82 pH readings were blanked by hand in the source workbook.**
+- **Reasons for excluding values are listed in a Notes column in the workbook if known.**
 
 <br>
 
 **17.) Were preservation, hold time and temperature requirements met? \[MIXED\]**
 
-Hold time is the elapsed time from collection to the start of lab analysis, compared with `reference/wqx_templates/sample_holding_times.csv`. In-situ meter readings are not applicable. A missing time of day is bracketed (earliest and latest possible elapsed time); a row is not evaluable only when the answer depends on the missing value, or when the method has no limit in the table. A result that exceeds its hold time limit is Rejected in the export (reason `Hold time exceeded`). Lab receipt is not used in the calculation; it is cross-checked only (collection, receipt and analysis must be in order).
+Hold time is the elapsed time from collection to the start of lab analysis, compared with `reference/wqx_templates/sample_holding_times.csv`. In-situ meter readings are not applicable. A missing time of day is bracketed (earliest and latest possible elapsed time); a row is not evaluable only when the answer depends on the missing value, or when the method has no limit in the table. A result that exceeds its hold time limit is Rejected in the export (reason `Hold time exceeded`). Lab receipt does not replace that calculation. It is cross-checked (collection, receipt and analysis must be in order), and the hold time from collection to receipt is reported next to it (`hours_to_receipt`). Receipt comes before analysis, so a receipt that is already past the limit Rejects the result even when the analysis start is unknown; a receipt within the limit does not by itself show that the analysis started in time.
 
 ```{r q17-holdtimes}
 holding_times |>
@@ -570,9 +580,11 @@ holding_times |>
     results = n(),
     limit_hours = first(max_hold_hours),
     max_elapsed_hours = if (all(is.na(elapsed_hours))) NA_real_ else max(elapsed_hours, na.rm = TRUE),
+    max_hours_to_receipt = if (all(is.na(receipt_elapsed_hours))) NA_real_ else max(receipt_elapsed_hours, na.rm = TRUE),
     pass = sum(hold_status == "Pass"),
     fail = sum(hold_status == "Fail"),
     not_evaluable = sum(hold_status == "Not evaluable"),
+    exceeded_at_receipt = sum(receipt_hold_status == "Exceeded at receipt"),
     .by = c(lab_name, epa_analysis_id)
   )
 ```
@@ -580,20 +592,66 @@ holding_times |>
 ```{r q17-exceptions}
 #| empty_what: "in-situ results or receipts needing attention"
 holding_times |>
-  filter(hold_status %in% c("Fail", "Not evaluable") | receipt_check == "Out of order") |>
-  select(sample, analyte, lab_name, epa_analysis_id, elapsed_hours, max_hold_hours,
-         hold_status, hold_note, receipt_check)
+  filter(hold_status %in% c("Fail", "Not evaluable") | receipt_check == "Out of order" |
+           receipt_hold_status == "Exceeded at receipt") |>
+  select(sample, analyte, lab_name, elapsed_hours, receipt_elapsed_hours,
+         max_hold_hours, hold_status, hold_note, receipt_hold_status, receipt_check)
 ```
 
-The table above is empty when every evaluable result passed and every recorded receipt is in order.
+The table above is empty when every evaluable result passed, no receipt was past the limit and every recorded receipt is in order.
 
 ```{r q17-receipt}
 holding_times |>
   filter(receipt_check != "Not applicable") |>
-  count(lab_name, receipt_check)
+  count(lab_name, receipt_check, receipt_hold_status)
 ```
 
-Receipt times for the wastewater treatment plant samples (fecal coliform and TSS) are sometimes hand-written on the chain of custody, so they are entered by hand in `config.yml` (`rec_date`, `rec_time`). "Not recorded" above means that entry is blank. If sample temperature at receipt and preservation are not in the lab data tables; confirm them against the laboratory receipt documentation and chain of custody and record the finding in the text below.
+Neither wastewater treatment plant (SWWTP) lab file (fecal coliform and TSS) records receipt. The collection and receipt times are hand-written on the chain of custody and typed into a workbook named for each season in `config.yml` (`files$swwtp_coc`; one row per bottle, with the receipt date from its "Received date" footer). `read_swwtp_coc.R` reads it and sets each sample's receipt from it. If no workbook is named for a season, the single `rec_date` and `rec_time` on that season's `fc` and `tss` lines in `config.yml` apply to every sample. "Not recorded" above means no receipt was entered for the sample. The table below shows the hold time for every SWWTP sample, from collection to receipt and from collection to the start of analysis, against the limit for its method.
+
+```{r q17-swwtp}
+holding_times |>
+  filter(lab_name == "SWWTP") |>
+  left_join(dat |> select(dat_row, collect_date, collect_time, rec_time), by = "dat_row") |>
+  transmute(
+    sample, analyte, collect_date, collect_time, rec_time,
+    hours_to_receipt = round(receipt_elapsed_hours, 2),
+    hours_to_analysis = round(elapsed_hours, 2),
+    limit_hours = max_hold_hours,
+    receipt_hold_status, hold_status
+  ) |>
+  arrange(analyte, collect_date, sample)
+```
+
+The collection times on the chain of custody workbook and in the lab files are two separate records of the same event. The table below lists any SWWTP sample whose two collection times differ; the hold times above use the lab file time.
+
+```{r q17-coc-times}
+#| message: false
+#| empty_what: "samples whose collection time differs between the lab file and the chain of custody workbook"
+coc_times <- lapply(c("spring", "summer"), function(s) {
+  p <- swwtp_coc_path(config, s)
+  if (is.na(p)) NULL else read_swwtp_coc(p, here("reference/baseline_sites.csv"))
+}) |>
+  bind_rows()
+if (nrow(coc_times) == 0) {
+  coc_times <- tibble(monitoring_location_id = character(), sample_condition = character(),
+                      analyte = character(), collect_date = as.Date(character()),
+                      collect_time = hms::as_hms(numeric()))
+}
+dat |>
+  filter(lab_name == "SWWTP") |>
+  inner_join(
+    coc_times |>
+      select(monitoring_location_id, sample_condition, analyte, collect_date,
+             coc_collect_time = collect_time),
+    by = c("monitoring_location_id", "sample_condition", "analyte", "collect_date")
+  ) |>
+  mutate(minutes_difference = round(as.numeric(collect_time - coc_collect_time) / 60, 1)) |>
+  filter(is.na(minutes_difference) | minutes_difference != 0) |>
+  select(sample, analyte, collect_date, lab_file_time = collect_time, coc_collect_time,
+         minutes_difference)
+```
+
+If sample temperature at receipt and preservation are not in the lab data tables; confirm them against the laboratory receipt documentation and chain of custody and record the finding in the text below.
 
 ```{r q17-preservation}
 dat |>

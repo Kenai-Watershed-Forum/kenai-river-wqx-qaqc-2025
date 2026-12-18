@@ -71,6 +71,14 @@ check_config <- function(config, data_dir = here::here("data", config$year),
     }
   }
 
+  # Optional SWWTP chain of custody workbooks: a path that is set must exist
+  for (s in c("spring", "summer")) {
+    p <- config$files$swwtp_coc[[s]]$path
+    if (!blank(p) && !file.exists(file.path(data_dir, p))) {
+      add("files$swwtp_coc$", s, "$path not found in ", data_dir, ": ", p)
+    }
+  }
+
   if (length(problems)) {
     stop("config.yml is not ready:\n  - ", paste(problems, collapse = "\n  - "), call. = FALSE)
   }

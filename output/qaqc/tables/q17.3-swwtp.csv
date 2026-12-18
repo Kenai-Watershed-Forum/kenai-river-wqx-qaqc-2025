@@ -1,0 +1,93 @@
+sample,analyte,collect_date,collect_time,rec_time,hours_to_receipt,hours_to_analysis,limit_hours,receipt_hold_status,hold_status
+RM 0,Fecal Coliform,2025-04-30,09:49:00,11:59:00,2.17,3.6,6,Within limit at receipt,Pass
+RM 1.5,Fecal Coliform,2025-04-30,10:23:00,11:59:00,1.6,3.03,6,Within limit at receipt,Pass
+RM 10,Fecal Coliform,2025-04-30,09:50:00,13:30:00,3.67,4.17,6,Within limit at receipt,Pass
+RM 12.5,Fecal Coliform,2025-04-30,10:15:00,13:30:00,3.25,3.75,6,Within limit at receipt,Pass
+RM 18,Fecal Coliform,2025-04-30,10:47:00,13:30:00,2.72,3.22,6,Within limit at receipt,Pass
+RM 18 DUP,Fecal Coliform,2025-04-30,10:47:00,13:30:00,2.72,3.72,6,Within limit at receipt,Pass
+RM 19,Fecal Coliform,2025-04-30,09:58:00,11:59:00,2.02,3.45,6,Within limit at receipt,Pass
+RM 21,Fecal Coliform,2025-04-30,09:32:00,11:59:00,2.45,3.88,6,Within limit at receipt,Pass
+RM 22,Fecal Coliform,2025-04-30,10:30:00,11:59:00,1.48,3.5,6,Within limit at receipt,Pass
+RM 22 DUP,Fecal Coliform,2025-04-30,10:42:00,11:59:00,1.28,3.8,6,Within limit at receipt,Pass
+RM 23,Fecal Coliform,2025-04-30,09:06:00,11:59:00,2.88,4.32,6,Within limit at receipt,Pass
+RM 30,Fecal Coliform,2025-04-30,10:26:00,11:59:00,1.55,2.98,6,Within limit at receipt,Pass
+RM 31,Fecal Coliform,2025-04-30,10:26:00,13:30:00,3.07,4.07,6,Within limit at receipt,Pass
+RM 36,Fecal Coliform,2025-04-30,11:05:00,13:30:00,2.42,3.42,6,Within limit at receipt,Pass
+RM 40,Fecal Coliform,2025-04-30,09:20:00,13:30:00,4.17,4.67,6,Within limit at receipt,Pass
+RM 43,Fecal Coliform,2025-04-30,09:48:00,11:59:00,2.18,3.62,6,Within limit at receipt,Pass
+RM 44,Fecal Coliform,2025-04-30,09:12:00,11:59:00,2.78,4.22,6,Within limit at receipt,Pass
+RM 50,Fecal Coliform,2025-04-30,09:25:00,11:59:00,2.57,4,6,Within limit at receipt,Pass
+RM 70,Fecal Coliform,2025-04-30,10:45:00,13:30:00,2.75,3.75,6,Within limit at receipt,Pass
+RM 74,Fecal Coliform,2025-04-30,10:05:00,13:30:00,3.42,3.92,6,Within limit at receipt,Pass
+RM 79.5,Fecal Coliform,2025-04-30,09:05:00,13:30:00,4.42,4.92,6,Within limit at receipt,Pass
+RM 82,Fecal Coliform,2025-04-30,08:15:00,13:30:00,5.25,5.75,6,Within limit at receipt,Pass
+RM 0,Fecal Coliform,2025-07-23,10:57:00,12:55:00,1.97,3.72,6,Within limit at receipt,Pass
+RM 1.5,Fecal Coliform,2025-07-23,10:00:00,12:55:00,2.92,3.85,6,Within limit at receipt,Pass
+RM 10,Fecal Coliform,2025-07-23,09:28:00,12:55:00,3.45,4.38,6,Within limit at receipt,Pass
+RM 10 DUP,Fecal Coliform,2025-07-23,09:40:00,12:55:00,3.25,4.18,6,Within limit at receipt,Pass
+RM 10.1,Fecal Coliform,2025-07-23,10:05:00,12:55:00,2.83,4.58,6,Within limit at receipt,Pass
+RM 12.5,Fecal Coliform,2025-07-23,10:25:00,12:55:00,2.5,4.25,6,Within limit at receipt,Pass
+RM 18,Fecal Coliform,2025-07-23,10:57:00,12:55:00,1.97,3.72,6,Within limit at receipt,Pass
+RM 19,Fecal Coliform,2025-07-23,10:11:00,11:30:00,1.32,4.48,6,Within limit at receipt,Pass
+RM 21,Fecal Coliform,2025-07-23,09:42:00,11:30:00,1.8,4.15,6,Within limit at receipt,Pass
+RM 22,Fecal Coliform,2025-07-23,08:17:00,11:30:00,3.22,5.07,6,Within limit at receipt,Pass
+RM 23,Fecal Coliform,2025-07-23,09:00:00,11:30:00,2.5,4.35,6,Within limit at receipt,Pass
+RM 23 DUP,Fecal Coliform,2025-07-23,09:13:00,11:30:00,2.28,4.63,6,Within limit at receipt,Pass
+RM 30,Fecal Coliform,2025-07-23,08:55:00,11:30:00,2.58,4.43,6,Within limit at receipt,Pass
+RM 31,Fecal Coliform,2025-07-23,10:30:00,12:55:00,2.42,4.17,6,Within limit at receipt,Pass
+RM 36,Fecal Coliform,2025-07-23,09:50:00,12:55:00,3.08,4.02,6,Within limit at receipt,Pass
+RM 40,Fecal Coliform,2025-07-23,07:50:00,12:55:00,5.08,5.52,6,Within limit at receipt,Pass
+RM 43,Fecal Coliform,2025-07-23,09:50:00,12:55:00,3.08,4.02,6,Within limit at receipt,Pass
+RM 44,Fecal Coliform,2025-07-23,09:30:00,12:55:00,3.42,4.35,6,Within limit at receipt,Pass
+RM 50,Fecal Coliform,2025-07-23,08:55:00,12:55:00,4,4.43,6,Within limit at receipt,Pass
+RM 6.5,Fecal Coliform,2025-07-23,09:07:00,12:55:00,3.8,4.23,6,Within limit at receipt,Pass
+RM 70,Fecal Coliform,2025-07-23,10:55:00,12:55:00,2,3.75,6,Within limit at receipt,Pass
+RM 74,Fecal Coliform,2025-07-23,10:05:00,12:55:00,2.83,4.58,6,Within limit at receipt,Pass
+RM 79.5,Fecal Coliform,2025-07-23,09:00:00,12:55:00,3.92,4.35,6,Within limit at receipt,Pass
+RM 82,Fecal Coliform,2025-07-23,08:15:00,12:55:00,4.67,5.1,6,Within limit at receipt,Pass
+RM 1.5,Total suspended solids,2025-04-30,10:23:00,11:59:00,1.6,27.58,168,Within limit at receipt,Pass
+RM 10,Total suspended solids,2025-04-30,09:50:00,13:30:00,3.67,28.13,168,Within limit at receipt,Pass
+RM 12.5,Total suspended solids,2025-04-30,10:15:00,13:30:00,3.25,27.72,168,Within limit at receipt,Pass
+RM 18,Total suspended solids,2025-04-30,10:47:00,13:30:00,2.72,27.18,168,Within limit at receipt,Pass
+RM 18 DUP,Total suspended solids,2025-04-30,10:47:00,13:30:00,2.72,27.18,168,Within limit at receipt,Pass
+RM 19,Total suspended solids,2025-04-30,09:58:00,11:59:00,2.02,28,168,Within limit at receipt,Pass
+RM 21,Total suspended solids,2025-04-30,09:32:00,11:59:00,2.45,28.43,168,Within limit at receipt,Pass
+RM 23,Total suspended solids,2025-04-30,09:06:00,11:59:00,2.88,28.87,168,Within limit at receipt,Pass
+RM 30,Total suspended solids,2025-04-30,10:26:00,11:59:00,1.55,27.53,168,Within limit at receipt,Pass
+RM 31,Total suspended solids,2025-04-30,10:26:00,13:30:00,3.07,27.53,168,Within limit at receipt,Pass
+RM 36,Total suspended solids,2025-04-30,11:05:00,13:30:00,2.42,26.88,168,Within limit at receipt,Pass
+RM 40,Total suspended solids,2025-04-30,09:20:00,13:30:00,4.17,28.63,168,Within limit at receipt,Pass
+RM 43,Total suspended solids,2025-04-30,09:48:00,11:59:00,2.18,28.17,168,Within limit at receipt,Pass
+RM 44,Total suspended solids,2025-04-30,09:12:00,11:59:00,2.78,28.77,168,Within limit at receipt,Pass
+RM 50,Total suspended solids,2025-04-30,09:25:00,11:59:00,2.57,28.55,168,Within limit at receipt,Pass
+RM 70,Total suspended solids,2025-04-30,10:45:00,13:30:00,2.75,27.22,168,Within limit at receipt,Pass
+RM 74,Total suspended solids,2025-04-30,10:05:00,13:30:00,3.42,27.88,168,Within limit at receipt,Pass
+RM 79.5,Total suspended solids,2025-04-30,09:05:00,11:59:00,2.9,28.88,168,Within limit at receipt,Pass
+RM 82,Total suspended solids,2025-04-30,08:15:00,13:30:00,5.25,29.72,168,Within limit at receipt,Pass
+RM O,Total suspended solids,2025-04-30,09:49:00,11:59:00,2.17,28.15,168,Within limit at receipt,Pass
+RM22,Total suspended solids,2025-04-30,10:30:00,11:59:00,1.48,27.47,168,Within limit at receipt,Pass
+RM22 DUP,Total suspended solids,2025-04-30,10:42:00,11:59:00,1.28,27.27,168,Within limit at receipt,Pass
+RM 10_DUP,Total suspended solids,2025-07-23,09:40:00,12:55:00,3.25,52.33,168,Within limit at receipt,Pass
+RM_0,Total suspended solids,2025-07-23,10:57:00,12:55:00,1.97,51.05,168,Within limit at receipt,Pass
+RM_1.5,Total suspended solids,2025-07-23,10:00:00,12:55:00,2.92,52,168,Within limit at receipt,Pass
+RM_10,Total suspended solids,2025-07-23,09:28:00,12:55:00,3.45,52.53,168,Within limit at receipt,Pass
+RM_10.1,Total suspended solids,2025-07-23,10:05:00,12:55:00,2.83,51.92,168,Within limit at receipt,Pass
+RM_12.5,Total suspended solids,2025-07-23,10:25:00,12:55:00,2.5,51.58,168,Within limit at receipt,Pass
+RM_18,Total suspended solids,2025-07-23,10:57:00,12:55:00,1.97,51.05,168,Within limit at receipt,Pass
+RM_19,Total suspended solids,2025-07-23,10:11:00,11:30:00,1.32,51.82,168,Within limit at receipt,Pass
+RM_21,Total suspended solids,2025-07-23,09:42:00,11:30:00,1.8,52.3,168,Within limit at receipt,Pass
+RM_22,Total suspended solids,2025-07-23,08:17:00,11:30:00,3.22,53.72,168,Within limit at receipt,Pass
+RM_23,Total suspended solids,2025-07-23,09:00:00,11:30:00,2.5,53,168,Within limit at receipt,Pass
+RM_23_DUP,Total suspended solids,2025-07-23,09:13:00,11:30:00,2.28,52.78,168,Within limit at receipt,Pass
+RM_30,Total suspended solids,2025-07-23,08:55:00,11:30:00,2.58,53.08,168,Within limit at receipt,Pass
+RM_31,Total suspended solids,2025-07-23,10:30:00,12:55:00,2.42,51.5,168,Within limit at receipt,Pass
+RM_36,Total suspended solids,2025-07-23,09:50:00,12:55:00,3.08,52.17,168,Within limit at receipt,Pass
+RM_40,Total suspended solids,2025-07-23,07:50:00,12:55:00,5.08,54.17,168,Within limit at receipt,Pass
+RM_43,Total suspended solids,2025-07-23,09:50:00,12:55:00,3.08,52.17,168,Within limit at receipt,Pass
+RM_44,Total suspended solids,2025-07-23,09:30:00,12:55:00,3.42,52.5,168,Within limit at receipt,Pass
+RM_50,Total suspended solids,2025-07-23,08:55:00,12:55:00,4,53.08,168,Within limit at receipt,Pass
+RM_6.5,Total suspended solids,2025-07-23,09:07:00,12:55:00,3.8,52.88,168,Within limit at receipt,Pass
+RM_70,Total suspended solids,2025-07-23,10:55:00,12:55:00,2,51.08,168,Within limit at receipt,Pass
+RM_74,Total suspended solids,2025-07-23,10:05:00,12:55:00,2.83,51.92,168,Within limit at receipt,Pass
+RM_79.5,Total suspended solids,2025-07-23,09:00:00,12:55:00,3.92,53,168,Within limit at receipt,Pass
+RM_82,Total suspended solids,2025-07-23,08:15:00,12:55:00,4.67,53.75,168,Within limit at receipt,Pass

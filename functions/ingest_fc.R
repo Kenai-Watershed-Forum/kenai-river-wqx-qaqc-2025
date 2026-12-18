@@ -20,6 +20,11 @@ if (!exists("parse_clock", mode = "function")) {
   source(here::here("functions", "clock_utils.R"), local = FALSE)
 }
 
+# read_swwtp_coc() and apply_swwtp_coc() live in read_swwtp_coc.R
+if (!exists("read_swwtp_coc", mode = "function")) {
+  source(here::here("functions", "read_swwtp_coc.R"), local = FALSE)
+}
+
 ingest_fc <- function(season,
                       config,
                       data_dir = here::here("data", config$year),
@@ -112,7 +117,8 @@ ingest_fc <- function(season,
   # Receipt comes from the chain of custody, which is not in the lab file
   rec_date <- if (is.null(spec$rec_date)) as.Date(NA) else as.Date(spec$rec_date)
   rec_time <- if (is.null(spec$rec_time)) as_hms(NA) else parse_clock_text(spec$rec_time)
-  if (is.na(rec_date) || is.na(rec_time)) {
+  coc_path <- swwtp_coc_path(config, season, data_dir)
+  if (is.na(coc_path) && (is.na(rec_date) || is.na(rec_time))) {
     warning("FC ", season, ": receipt date/time not set in config.yml files$fc$", season,
             " (rec_date, rec_time). Copy them from the chain of custody. ",
             "rec_date and rec_time are NA; Q17 cannot evaluate FC hold times from receipt.",
@@ -188,6 +194,11 @@ dl              = 1,
       dissolved    = NA_character_,
       result_sample_fraction = NA_character_
     )
+
+  # Receipt date/time per sample from the chain of custody workbook (config.yml files$swwtp_coc)
+  if (!is.na(coc_path)) {
+    dat <- apply_swwtp_coc(dat, read_swwtp_coc(coc_path, sites_path), paste("FC", season))
+  }
 
   # No lab batch IDs: each lab, method and season file is one batch
   sample_batches <- dat |>
