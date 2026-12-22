@@ -247,6 +247,73 @@ Related in the same session: the draft report was published with a marked title.
 
 **Status in template:** open
 
+### L2025-10: Q18 table of the dissolved/total pairs (new Table 18.1)
+
+| Field          | Value                                                       |
+|----------------|-------------------------------------------------------------|
+| Stage          | Q18 report                                                  |
+| Type           | Template improvement                                        |
+| Scope          | general                                                     |
+| Severity       | minor                                                       |
+| Files affected | `chapters/qaqc.qmd` (Q18 only)                              |
+
+**What happened:** Q18 showed only the summary, the exceptions and the decisions. The project lead wanted a table of the paired dissolved and total results, on one row per pair, so a reader sees the values behind each comparison. It shows final results (after ingest corrections such as site label resolution), not raw lab values. The new table is Table 18.1; tables are numbered per question in document order, so the three existing Q18 tables become 18.2 to 18.4 with no other edit.
+
+**Workaround used this year:** none; code change only.
+
+**Changes made (to carry into the template):**
+
+- `chapters/qaqc.qmd` Q18: after the paragraph ending "...until each excedance has a decision recorded.", add this intro (year-agnostic) and a chunk placed before `q18-summary`:
+
+  > Table 18.1 lists every dissolved/total pair on one row, using the final results from the export data (after ingest corrections such as site label resolution, and converted to ug/L). The PQL columns give the practical quantification limit reported with each result (the Practical Quantitation Limit, in ug/L), which explains a blank result: the value was not detected or was below it. The last column is Y when the dissolved result is no larger than the total result, N when it is larger, and "Not comparable" when either result is a non-detect, below the quantification limit or missing. Collection times are shown for both samples because each has its own.
+
+````
+```{r q18-raw}
+# Collection time and quantification limit per result; pairs link to export_dat through dat_row
+to_ugl <- c(`ug/L` = 1, `mg/L` = 1000, `ng/L` = 0.001)
+
+q18_results <- export_dat |>
+  filter(dat_row %in% c(dt_pairs$dissolved_dat_row, dt_pairs$total_dat_row))
+if (!all(q18_results$result_detection_limit_unit_1 %in% c(names(to_ugl), NA))) {
+  stop("Q18: unrecognized quantification limit unit", call. = FALSE)
+}
+q18_results <- q18_results |>
+  mutate(pql_ugl = ifelse(result_detection_limit_type_1 %in% "Practical Quantitation Limit",
+                          as.numeric(result_detection_limit_value_1) *
+                            to_ugl[result_detection_limit_unit_1],
+                          NA_real_)) |>
+  select(dat_row, activity_start_time, pql_ugl)
+
+dt_pairs |>
+  left_join(q18_results, by = c("dissolved_dat_row" = "dat_row")) |>
+  rename(dissolved_time = activity_start_time, dissolved_pql = pql_ugl) |>
+  left_join(q18_results, by = c("total_dat_row" = "dat_row")) |>
+  rename(total_time = activity_start_time, total_pql = pql_ugl) |>
+  mutate(dissolved_less_than_total = case_when(
+    dt_status == "Not comparable" ~ "Not comparable",
+    dt_status == "OK" ~ "Y",
+    .default = "N"
+  )) |>
+  arrange(monitoring_location_id, activity_start_date, characteristic_name) |>
+  select(activity_start_date, dissolved_time, total_time, monitoring_location_id,
+         characteristic_name, dissolved_ugL = dissolved_result, total_ugL = total_result,
+         dissolved_pql_ugL = dissolved_pql, total_pql_ugL = total_pql,
+         dissolved_less_than_total)
+```
+````
+
+- Design: one row per pair (all pairs, including "Not comparable"), 10 columns (the Word table limit, also the reason the unit and short site name are not columns: the unit is in the headers and the ID is the key used by the decisions file). Values come from `dt_pairs` (the final export results in ug/L, the values actually compared), not from the lab files. Both collection times are shown because dissolved and total are separate samples. The PQL columns come from `result_detection_limit_*_1` in `export_dat` when its type is Practical Quantitation Limit (Method Detection Level is in `_2` and is not shown), converted to ug/L; they explain why a pair is "Not comparable" (a blank or below-limit result). The two limits can differ per sample, so there is one column each. An unrecognized limit unit stops the render.
+- Y means dissolved <= total, matching the `OK` status in `assess_dissolved_total()` (an exactly equal pair is Y). N covers both "within tolerance" and "exceeds tolerance" pairs; Q18 tables 18.2 to 18.4 separate those.
+- No function change: `assess_dissolved_total()` already returns `dissolved_dat_row` and `total_dat_row`, which index `export_dat$dat_row`.
+- The chunk label `q18-raw` is the first Q18 chunk with a table, so `show_table.R` numbers it 18.1 and saves `output/qaqc/tables/q18.1-raw.csv`; later Q18 CSVs are renamed (delete the stale `q18.1-summary.csv` before re-rendering).
+- Check any text that cites a Q18 table by number after the port (none found in this repo).
+
+**Requested template change:** add the intro and chunk, render, and confirm tables number 18.1 to 18.4, 18.1 has one row per pair, and no PQL value is blank. Docx caveat: `show_table.R` replaces tables over 40 rows with a note pointing to the HTML report and CSV, so Table 18.1 (one row per pair) will be replaced in the Word report when a year has more than 40 pairs.
+
+**Evidence:** `chapters/qaqc.qmd` Q18; example result: 48 pairs (1 Y, 47 Not comparable in the 2025 example).
+
+**Status in template:** open
+
 ## Reference data and config changes
 
 | File | Change | Why |

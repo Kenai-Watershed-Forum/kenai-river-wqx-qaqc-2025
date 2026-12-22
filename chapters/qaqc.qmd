@@ -675,19 +675,54 @@ MANUAL: receipt temperature and preservation finding.
 
 **18.) Are dissolved metal quantities less than total metals quantities? \[MIXED\]**
 
-For every characteristic measured in both fractions at the same location and date (primary samples only), the dissolved result is compared with the total result. A "total" fraction is always inclusive of dissolved substances, so the dissolved result should by definition be smaller than the total result.
+For every characteristic measured in both dissolved and total fractions at the same location and date (primary samples only), the dissolved result is compared with the total result. A "total" fraction is always inclusive of dissolved substances, so the dissolved result should by definition be smaller than the total result.
 
-A Dissolved result comes from a filtered sample and a total result from an unfiltered one (SGS flags these `L` and `.` in its data deliverable; `Total` and `Unfiltered` are both treated as total). Results are compared in ug/L. A pair is "Not comparable" when either result is a non-detect or below the quantification limit.
+A dissolved result comes from a filtered sample and a total result from an unfiltered one (SGS flags these `L` and `.` in its data deliverable; `Total` and `Unfiltered` are both treated as total). Results are compared in ug/L. A pair is "Not comparable" when either result is a non-detect or below the quantification limit.
 
 Small differences in the wrong direction can occur from ordinary analytical imprecision, so when dissolved is greater than total, the size of the difference is checked against the duplicate RPD limit for that characteristic (`rpd_threshold()`). The relative percent difference (RPD) between the two results places the dissolved/total pair in one of two tiers:
 
 - Within tolerance: the RPD is no larger than the limit specified in the QAPP, so the difference is within what is expected from analytical imprecision. No action is needed.
 
-- Exceeding tolerance: the RPD is larger than the limit specified in the QAPP, so the difference is too large to attribute to imprecision alone. These pairs need a manual decision (below).
+- Exceeding tolerance: the RPD is larger than the limit specified in the QAPP, so the difference is too large to attribute to imprecision alone. These pairs need a manual data quality decision (below).
 
-  - Note: the tolerance described above is a convention of this template; the current QAPP does not state one. Future QAPP updates will formalize recommended best practices from agency partners.
+  - Note: the total/dissolved tolerance described above is a convention of this template; the current QAPP does not state one. Future QAPP updates will formalize recommended best practices from agency partners.
 
-This comparison does not reject any results by itself. Every pair that exceeds tolerance needs a manual decision recorded in `year_files/{year}_data_flag_decisions.csv` (`flag` Y rejects, N accepts, with `notes`; a blank `result_sample_fraction` applies to both results). The pipeline stops before the export until each exceedance has a decision recorded.
+This comparison does not automatically reject any results. Every pair that exceeds tolerance needs a manual decision recorded in `year_files/{year}_data_flag_decisions.csv` (`flag` Y rejects, N accepts, with `notes`; a blank `result_sample_fraction` applies to both results). The pipeline stops before the export until each excedance has a decision recorded.
+
+Table 18.1 lists every dissolved/total pair on one row,. The Practical Quantitation Limit (PQL) columns give the PQL limit reported with each result. Blank results indicate that the value was not detected or was below the PQL. The last column is "Y" when the dissolved result is less than or equal to the total result, "N" when it is larger, and "Not comparable" when either result is a non-detect, below the quantification limit, or missing.
+
+```{r q18-raw}
+# Collection time and quantification limit per result; pairs link to export_dat through dat_row
+to_ugl <- c(`ug/L` = 1, `mg/L` = 1000, `ng/L` = 0.001)
+
+q18_results <- export_dat |>
+  filter(dat_row %in% c(dt_pairs$dissolved_dat_row, dt_pairs$total_dat_row))
+if (!all(q18_results$result_detection_limit_unit_1 %in% c(names(to_ugl), NA))) {
+  stop("Q18: unrecognized quantification limit unit", call. = FALSE)
+}
+q18_results <- q18_results |>
+  mutate(pql_ugl = ifelse(result_detection_limit_type_1 %in% "Practical Quantitation Limit",
+                          as.numeric(result_detection_limit_value_1) *
+                            to_ugl[result_detection_limit_unit_1],
+                          NA_real_)) |>
+  select(dat_row, activity_start_time, pql_ugl)
+
+dt_pairs |>
+  left_join(q18_results, by = c("dissolved_dat_row" = "dat_row")) |>
+  rename(dissolved_time = activity_start_time, dissolved_pql = pql_ugl) |>
+  left_join(q18_results, by = c("total_dat_row" = "dat_row")) |>
+  rename(total_time = activity_start_time, total_pql = pql_ugl) |>
+  mutate(dissolved_less_than_total = case_when(
+    dt_status == "Not comparable" ~ "Not comparable",
+    dt_status == "OK" ~ "Y",
+    .default = "N"
+  )) |>
+  arrange(monitoring_location_id, activity_start_date, characteristic_name) |>
+  select(activity_start_date, dissolved_time, total_time, monitoring_location_id,
+         characteristic_name, dissolved_ugL = dissolved_result, total_ugL = total_result,
+         dissolved_pql_ugL = dissolved_pql, total_pql_ugL = total_pql,
+         dissolved_less_than_total)
+```
 
 ```{r q18-summary}
 dt_pairs |>
@@ -729,6 +764,12 @@ dt_pairs |>
 ```
 
 MANUAL: interpretation of any dissolved-above-total pairs and the decision rationale (not yet written for this year).
+
+- **Of the 48 dissolved/total pairs in 2025, one (copper) was comparable and dissolved was below total. The remaining 47 were not comparable because one or both results were non-detects, were reported below the PQL, or were missing. No pair exceeded tolerance, so no flag decisions were required for Q18.**
+
+- **Five spring 2025 zinc pairs (4/30/2025; RM locations with IDs 10000008, 10000015, 10000017, 10000020, 10000025) had a dissolved estimate numerically larger than the total estimate. In each, at least one result was below the PQL of 10 ug/L, so the values are estimated and the difference cannot be tested against the RPD tolerance. These results were not rejected on this basis.**
+
+- **In two of these (10000017 and 10000020) the dissolved result was above the PQL and the total was below it. Possible explanations include zinc contamination during sample collection, lab filtering, or bottle handling. All results remain in the export with their qualifiers.**
 
 <br>
 

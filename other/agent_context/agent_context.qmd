@@ -185,3 +185,6 @@ help me place the 2025 data where it belongs and render the report. I will edit 
 \
 \
 \
+12/22/2026
+
+For q18 in qaqc.qmd, i want to have a table, in the same style as all the other tables, that displays the raw values of the paired dissolved and total observations. it should appear as table 18.1, thus the existing q18 table will become table 18.2. the selection of columns to display the raw values should include at minimum time, date, site, parameter, fraction (dissolved or total); include other columns as needed but only as many as necessary. when this task is complete ensure that the lessons_learned document has enough info to successfully implenet this new change to the main template repo later on. ask more questions if needed before proceeding
