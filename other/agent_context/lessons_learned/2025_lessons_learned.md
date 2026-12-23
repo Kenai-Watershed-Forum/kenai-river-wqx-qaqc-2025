@@ -314,6 +314,36 @@ dt_pairs |>
 
 **Status in template:** open
 
+### L2025-11: Q19 decision evidence, rejection counts and earlier-results context
+
+| Field          | Value                                                                  |
+|----------------|------------------------------------------------------------------------|
+| Stage          | Q19 report and `functions/`                                            |
+| Type           | Template improvement and decision technique                            |
+| Scope          | general                                                                |
+| Severity       | moderate                                                               |
+| Files affected | `functions/assess_rpd_context.R` (new), `tests/test_assess_rpd_context.R` (new), `chapters/qaqc.qmd` (Q19 and the `fn_files` list) |
+
+**What happened:** Answering Q19 for 2025 showed three gaps in the template. (1) A failing duplicate pair with one result below the LOQ stops the pipeline until a Y or N row is added, but the report gave the reviewer nothing to base the decision on. The decision was made from field blank results and the laboratory QC of the pair's batch, looked up by hand. (2) Pairs that fail under the QAPP v3 rule with both results at or above the LOQ are rejected automatically with no gate, so the MANUAL answer can miss them entirely: the first 2025 draft named only the pair waiting on a decision and overlooked four automatic failures. The by-analyte table did not say how many results each characteristic lost. (3) Whether a failure is typical for the project (a limit that is rarely met) or unusual is answered by the project's earlier results on the Water Quality Portal (WQP), which the report did not use.
+
+**Workaround used this year:** the evidence was gathered in the R console and typed into the MANUAL answer and the `notes` column of the decisions file.
+
+**Technique to carry to the template** (all year-agnostic; function and chunk names are the ones in this repo):
+
+- `rpd_decision_context()` (chunk `q19-decision-context`): one row per pair with `needs_decision`, giving the field and trip blanks for the same characteristic, fraction and date (count, detections, largest detected value) and the number of laboratory QC records, failures and not-evaluable records in the pair's analytical or prep batch. The batch is found from `res$sample_batches` through the pair's laboratory sample IDs, then `lab_qc` rows with the same analyte. Clean blanks and lab QC only rule out contamination and lab problems; they do not confirm either result, and the text says so.
+- `rpd_failure_rejections()` (a new `rejected_by_rpd_rule` column in the by-analyte table): results Rejected by the automatic rule, counted from `qc_fail_reason`. Manual Y rows are not counted there; the new `q19-decisions` chunk lists each pending pair with its Y or N and notes, like the Q18 decisions table.
+- `summarise_rpd_history()` and `summarise_history_range()` (chunks `q19-history-rpd`, `q19-history-range`), fed by `read_wqp_history()`: for each characteristic with a failed pair, the RPD of the project's earlier duplicate pairs and the share that would have met this year's limit, and this year's primary results against the earlier 5th to 95th percentile by season (spring is January to June). The current year is excluded; non-detects are left out; a blank WQP sample fraction matches any fraction; the table is empty, not an error, when no history is available. The cache is `data/wqx_downloads/results/results.csv` (ignored by git); the first render downloads it with `dataRetrieval` if the package and network are available.
+- The MANUAL prompt now asks for the evidence and the reason behind each Y or N, and for a statement on whether earlier results suggest the limit is unusually strict (a candidate for the next QAPP revision; add a row to `topics/qapp_revision_notes.md`).
+- Tests: `tests/test_assess_rpd_context.R` (7 tests on invented 2030 values). No change to `assess_rpd()`, `finalize_qc_status()` or the export.
+
+**Decision rationale recorded in the 2025 answer (year-specific, stays in the log):** the single detect-versus-non-detect pair (dissolved lead) was Rejected with Y: blanks and lab QC were clean, so contamination was not shown, but a lone detection could not be verified and no total measurement existed. All four total suspended solids pairs failed the 5% limit; earlier project duplicates met 5% for 14% of 29 pairs (median RPD 13.5%), and the 2025 results were within the earlier range, so the 5% limit is flagged for the next QAPP revision. The failing results stay Rejected under the QAPP as written.
+
+**Requested template change:** copy the function file and tests, add `assess_rpd_context` to `fn_files`, port the Q19 prose and chunks, render, and confirm the Q19 tables renumber (the new tables are 19.2 onward in document order, so check any text that cites a Q19 table by number; none found). Open point: the history download happens during a render when no cache exists; decide whether the template should gate it behind a config setting.
+
+**Evidence:** `functions/assess_rpd_context.R`, `chapters/qaqc.qmd` Q19; 2025 example result: dissolved lead pair with 2 field blanks (no detections) and 19 lab QC records (0 failures, 3 not evaluable); TSS history from WQP (29 earlier pairs).
+
+**Status in template:** open
+
 ## Reference data and config changes
 
 | File | Change | Why |

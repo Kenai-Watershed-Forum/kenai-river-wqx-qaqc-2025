@@ -100,7 +100,7 @@ The planned-samples gate reads `year_files/planned_samples.xlsx` (what was plann
 fn_files <- c("resolve_rm_site", "numeric_utils", "clock_utils", "read_swwtp_coc", "check_dat_contract",
               "ingest_sgs", "ingest_fc", "ingest_tss", "ingest_ysi", "combine_dat",
               "assess_lab_qc", "assign_qc_status", "assess_holding_times",
-              "planned_samples")
+              "planned_samples", "assess_rpd_context")
 for (f in fn_files) source(here("functions", paste0(f, ".R")))
 
 planned_plan <- check_planned_samples(read_planned_samples(cfg$planned_samples_path))
@@ -775,17 +775,23 @@ MANUAL: interpretation of any dissolved-above-total pairs and the decision ratio
 
 **19.) Are the duplicate sample(s) RPD (Relative Percent Difference) within range described in QAPP? \[MIXED\]**
 
-Each original and field duplicate pair is evaluated under two rules side by side (`assess_rpd()`): a.) QAPP v3, the rule this project operates under, and b.) the ADEC 2026 QAPP guidance. Under QAPP v3, RPD may be assessed only when one or both results are above the LOQ and one or both are at least 2x the LOQ; otherwise the pair is "Not evaluable". ADEC 2026 differs for results below the LOQ: RPD may not be assessed when the other result is under 2x the LOQ, and the pair fails when the other result is at least 2x the LOQ. Non-detects arrive with value 0. RPD limit values are those of QAPP v3 Tables 4 and 5: 20% for metals, 25% for nutrients, 5% for suspended solids.
+Each field duplicate pair is assessed under two rules side by side (`assess_rpd()`): QAPP v3, which currently governs this project, and ADEC 2026 guidance, the agency's most current recommendations. A non-detect is considered as 0 for RPD evaluations.
 
-Fecal coliform has no precision criterion in QAPP v3 Table 5 (only sterility and temperature checks), so its pairs are shown with the RPD and the status "No criterion", and they never reject results. This is a project decision; a criterion should be written into the next QAPP (`topics/qapp_revision_notes.md`).
+- QAPP v3: RPD applies only when at least one result is above the LOQ and at least one is at least 2x the LOQ; otherwise the pair is "Not evaluable".
 
-A pair that fails under QAPP v3 rejects both the original and the duplicate result in the export (reason `Field duplicate RPD fail (QAPP v3)`). The exception is a failing pair in which one result is below the LOQ (for example a detect against a non-detect). Those pairs need a decision recorded in `year_files/{year}_data_flag_decisions.csv` (`flag` Y rejects both results, N accepts, with `notes`); the pipeline stops before the export until each has one, and they are rejected only on Y.
+- ADEC 2026: when one result is below the LOQ, RPD is skipped if the other is under 2x the LOQ, and the pair fails if the other is at least 2x the LOQ.
+
+RPD limits (QAPP v3 Tables 4 and 5) are: 20% for metals, 25% for nutrients, 5% for suspended solids. Fecal coliform has no precision criterion in Table 5, so its pairs show the RPD with the status "No criterion" and never reject; this is a project decision, noted for the next QAPP revision (`topics/qapp_revision_notes.md`).
+
+A pair that fails under QAPP v3 rejects both results (reason `Field duplicate RPD fail (QAPP v3)`). The exception is a failing pair with one result below the LOQ (a detect against a non-detect): it is rejected only as a manual decision in `year_files/{year}_data_flag_decisions.csv` (`flag` Y rejects both results, N accepts; give the reason that csv's `notes` column). The pipeline stops before the export until each such pair has a manually recorded decision.
 
 ```{r q19-summary}
 rpd_pairs |>
   summarise(pairs = n(), .by = c(qapp_v3, adec_2026)) |>
   arrange(qapp_v3, adec_2026)
 ```
+
+The next table has one row per characteristic and fraction. `rejected_by_rpd_rule` counts results designated as "Rejected" automatically (two per failing pair); rejections from a manual Y appear in the decisions table below.
 
 ```{r q19-by-analyte}
 rpd_pairs |>
@@ -798,6 +804,9 @@ rpd_pairs |>
     no_criterion = sum(qapp_v3 == "No criterion"),
     .by = c(characteristic_name, sample_fraction)
   ) |>
+  left_join(rpd_failure_rejections(export_dat),
+            by = c("characteristic_name", "sample_fraction")) |>
+  mutate(rejected_by_rpd_rule = coalesce(rejected_by_rpd_rule, 0L)) |>
   arrange(characteristic_name, sample_fraction)
 ```
 
@@ -808,11 +817,72 @@ rpd_pairs |>
          result_orig, result_rep, loq, rpd_pct, threshold, qapp_v3, adec_2026, needs_decision)
 ```
 
-The table above lists every pair that fails under either rule, or on which the two rules disagree. `needs_decision` is TRUE for pairs that wait on a decision.
+The table above lists every pair that fails under either rule or on which the rules disagree. `needs_decision` is TRUE for pairs waiting on a decision.
 
-DECISION PENDING: any pair with `needs_decision` TRUE (a failure under both rules with one result below the LOQ) needs a Y or N row in the year's flag decisions file (`year_files/{year}_data_flag_decisions.csv`) before the pipeline can reach the export.
+DECISION PENDING: each pair with `needs_decision` TRUE needs a Y or N row in the year's flag decisions file before the pipeline can reach the export.
 
-MANUAL: discussion of the RPD results and any decisions made (not yet written for this year).
+**Evidence for a pair that needs a decision.** The RPD of a detect against a non-detect is an artifact of the 0 standing in for the non-detect, so the table adds two kinds of evidence. Field blanks for the same characteristic, fraction and date: `field_blanks`, `field_blank_detects`, `field_blank_max` (largest detected value). Laboratory QC records (Q20) in the same analytical or prep batch as the pair's samples: `lab_qc_records`, `lab_qc_fail`, `lab_qc_not_evaluable` (NA when no batch is found). A blank detection or failed lab QC points to contamination or a lab problem; clean results only rule those out and do not show which result is right. A second measurement of the same analyte (for example total metal) is a reviewer judgment recorded in `notes`.
+
+```{r q19-decision-context}
+#| empty_what: "duplicate pairs waiting on a decision"
+rpd_decision_context(rpd_pairs, export_dat, res$sample_batches, lab_qc)
+```
+
+Decisions recorded for those pairs (a blank `result_sample_fraction` in the file applies to both fractions):
+
+```{r q19-decisions}
+#| empty_what: "pair decisions"
+# A missing decisions file means no decisions yet (the pipeline stops before this point if any are needed)
+q19_decisions <- if (file.exists(cfg$flag_decisions_path)) {
+  read.csv(cfg$flag_decisions_path, colClasses = "character") |>
+    mutate(activity_start_date = mdy(activity_start_date)) |>
+    select(monitoring_location_id, activity_start_date, characteristic_name,
+           result_sample_fraction, decision = flag, notes)
+} else {
+  tibble(monitoring_location_id = character(), activity_start_date = as.Date(character()),
+         characteristic_name = character(), result_sample_fraction = character(),
+         decision = character(), notes = character())
+}
+
+# rpd_pairs carries the date as text (it comes from the intermediate CSV)
+rpd_pairs |>
+  filter(needs_decision) |>
+  mutate(activity_start_date = as.Date(activity_start_date)) |>
+  left_join(q19_decisions, by = c("monitoring_location_id", "activity_start_date",
+                                   "characteristic_name")) |>
+  filter(is.na(result_sample_fraction) | result_sample_fraction == "" |
+           result_sample_fraction == sample_fraction) |>
+  select(monitoring_location_id, activity_start_date, characteristic_name, sample_fraction,
+         decision, notes)
+```
+
+**Earlier project results as context.** A failure can reflect the pair itself or a limit this project rarely meets. For each characteristic with a failed pair, the next two tables compare the year with the project's earlier Water Quality Portal (WQP) results, excluding the current year: first the RPD of earlier duplicate pairs and the share within this year's limit, then this year's primary results against the earlier 5th to 95th percentile by season (spring is January to June, summer July to December; `current_outside_p05_p95` counts results outside that range). This is context only and never changes a result's status. Limits: WQP holds only uploaded years, earlier years used earlier criteria, non-detects have no WQP value and are left out, and a blank WQP fraction (older records) matches any fraction. Results are read from `data/wqx_downloads/results/results.csv` when it covers the needed characteristics, otherwise downloaded once with `dataRetrieval` and cached there; if neither works the tables are empty and the render continues.
+
+```{r q19-history-load}
+wqp_history <- read_wqp_history(
+  file.path(cfg$wqx_downloads_dir, "results/results.csv"),
+  config$cdx$organization_id,
+  failed_characteristics(rpd_pairs)$characteristic_name
+)
+```
+
+```{r q19-history-rpd}
+#| empty_what: "earlier duplicate pairs (no failed pair, or no WQP history available)"
+summarise_rpd_history(rpd_pairs, wqp_history, year, config$cdx$organization_id)
+```
+
+```{r q19-history-range}
+#| empty_what: "earlier results (no failed pair, or no WQP history available)"
+summarise_history_range(rpd_pairs, export_dat, wqp_history, year, config$cdx$organization_id)
+```
+
+MANUAL: discussion of the RPD results and any decisions made. For each pair that needed a decision, state the evidence (field blanks, laboratory QC, any second measurement) and the reason for Y or N. For each characteristic that failed automatically, state whether the earlier project results suggest the limit is unusually strict for this project, and if so note it for the next QAPP revision.
+
+- **Of 80 field duplicate pairs in 2025, 5 failed the RPD criteria under both QAPP v3 and ADEC 2026: one dissolved lead pair and all four total suspended solids (TSS) pairs. Both results of each failing pair are Rejected (10 results; see Q21). The 4 fecal coliform pairs have no criterion.**
+
+- **Dissolved lead (10000015, 7/23/2025): the original was 7.36 ug/L and the duplicate was a non-detect (LOQ 2 ug/L, entered as 0 for the RPD), so the 200% RPD is an artifact of the zero substitution. This was the only detection among the 32 dissolved lead results in 2025. The two dissolved lead field blanks collected on 7/23/2025 were non-detects, and the laboratory QC for the summer metals batch (method blank, laboratory control sample, matrix spikes, continuing and initial calibration verifications, and quality control standard) showed no detections in blanks and no recovery failures. The low-level QC check carries no limits and was not evaluated. These checks give no indication of laboratory or blank-detectable contamination, but they cannot confirm which of the two results represents the river. Possible explanations are contamination of one bottle during collection or handling, or particulate carryover through the filter. Total lead was not measured, so the second explanation cannot be tested. The pair was Rejected because a single unconfirmed detection could not be verified (decision recorded as Y in the flag decisions file).**
+
+- **TSS: all four pairs exceeded the 5% limit (RPD 20% to 136%), at low concentrations (1.3 to 22 mg/L). For context, the TSS results from Water Quality Portal for the project (2000 to 2013 and 2021; other years not available) were compared with 2025. The 2025 medians were 3 mg/L in spring and 10.5 mg/L in summer, against historical medians of 9.4 and 11.7 mg/L. Five of 42 2025 results fell outside the middle 90% of the historical results for their season. Of 29 historical duplicate pairs, 4 (14%) were within 5% RPD and 16 (55%) within 20%, with a median RPD of 13.5%. The 2025 duplicate RPDs (median 45%) were higher than the historical median but inside the historical range (up to 154%). The 2025 TSS results are consistent with the range of earlier project data, and a 5% limit would also have failed most earlier duplicates, so the limit may be stricter than this project can meet. This does not show that the failing 2025 results are accurate, so they remain Rejected under the QAPP. The 5% limit is noted for review in the next QAPP revision (`topics/qapp_revision_notes.md`).**
 
 <br>
 

@@ -1,0 +1,3 @@
+characteristic_name,sample_fraction,limit_pct,earlier_pairs,earlier_median_rpd,earlier_within_limit_pct,earlier_max_rpd,current_pairs,current_median_rpd
+Lead,Dissolved,20,6,29.946500741429936,16.666666666666664,68.21963394342762,1,200
+Total suspended solids,Suspended,5,29,13.496932515337424,13.793103448275861,153.84615384615387,4,45.04504504504506

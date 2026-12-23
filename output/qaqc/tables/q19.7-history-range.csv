@@ -1,0 +1,4 @@
+characteristic_name,sample_fraction,season,unit,earlier_n,earlier_median,earlier_p05,earlier_p95,current_n,current_median,current_outside_p05_p95
+Lead,Dissolved,summer,ug/L,30,0.41600000000000004,0.10985,66.84999999999975,1,7.36,0
+Total suspended solids,Suspended,spring,mg/L,297,9.4,0.7,636.6599999999996,19,3,4
+Total suspended solids,Suspended,summer,mg/L,247,11.6,0.7,189.29999999999956,22,10.5,1

@@ -196,3 +196,5 @@ Moved here when AGENTS.md was trimmed (full old file: `archive/AGENTS_2026-12-02
 - `functions/read_swwtp_coc.R` reads the SWWTP chain of custody workbook named in `config.yml` `files$swwtp_coc$<season>$path`; `ingest_fc()` and `ingest_tss()` set `rec_date`/`rec_time` per sample from it (fallback: single config values).
 - `assess_holding_times()` adds `receipt_elapsed_hours` and `receipt_hold_status`; a Not evaluable row becomes Fail when receipt already exceeds the limit and receipt is in order. The analysis-based result is unchanged.
 - Q17 chunks: `q17-holdtimes`, `q17-exceptions`, `q17-receipt` extended; new `q17-swwtp` and `q17-coc-times`.
+
+- **Q19 context helpers (2026-12-23, from 2025 year repo, see L2025-11):** `functions/assess_rpd_context.R` (decision evidence: field blanks and batch lab QC per needs_decision pair; rejected counts per characteristic; optional WQP history of duplicate RPD and concentration range by season, cache `data/wqx_downloads/results/results.csv`). Chunks `q19-decision-context`, `q19-decisions`, `q19-history-load`, `q19-history-rpd`, `q19-history-range`. In-situ duplicate pairs are all Not evaluable (no LOQ); investigate next.

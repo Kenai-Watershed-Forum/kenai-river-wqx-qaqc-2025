@@ -1,0 +1,2 @@
+monitoring_location_id,activity_start_date,characteristic_name,sample_fraction,result_orig,result_rep,loq,rpd_pct,field_blanks,field_blank_detects,field_blank_max,lab_qc_records,lab_qc_fail,lab_qc_not_evaluable
+10000015,2025-07-23,Lead,Dissolved,7.36,0,2,200,2,0,NA,19,0,3
