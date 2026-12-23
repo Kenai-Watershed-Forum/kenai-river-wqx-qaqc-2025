@@ -81,3 +81,10 @@ test_that("a blank non-detect counts as 0 when the detection condition is Not De
   expect_equal(r$result_orig, 0)
   expect_equal(r$qapp_v3, "Fail")
 })
+
+test_that("suspended solids fails are reported but do not reject", {
+  r <- assess_rpd(mk(10, 20, ch = "Total suspended solids"))
+  expect_equal(r$qapp_v3, "Fail")
+  expect_false(r$rejects)
+  expect_true(assess_rpd(mk(10, 20))$rejects)
+})

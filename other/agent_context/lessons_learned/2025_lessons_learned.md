@@ -355,3 +355,23 @@ dt_pairs |>
 ## Open questions for the QAPP or for agencies
 
 - Field duplicates: is the intent 10% of samples, or 2 duplicate sites per event? With about 22 sites both cannot hold. Who could answer: the QAPP approver (EPA) and the project lead.
+
+## L2025-12: TSS field duplicate fails report but do not reject (Q19)
+
+**Decision (2026-12-23):** the QAPP v3 5% RPD limit for suspended solids is the Standard Methods 2540 D laboratory-duplicate criterion. Earlier project TSS duplicates on the WQP were Accepted or Final although few met 5%, so rejecting 2025 pairs would apply a stricter standard than earlier years. TSS pairs are still assessed and show Fail; they do not reject.
+
+**Technique to carry to the template:** `rpd_rejects()` in `functions/assess_rpd.R` adds a `rejects` column to `assess_rpd()` output (FALSE for suspended solids); `finalize_qc_status()` rejects only fails with `rejects` TRUE (a missing column means TRUE). Q19 prose: the "Two project decisions" list and the rules-table restructure; citations `apha2540d`, `prep2024`, `epane2013` in `references.bib` (verify the edition and the PREP and EPA Region 1 details before the final render). Tests added to `tests/test_assess_rpd.R` and `tests/test_finalize_qc_status.R`. Year-specific answer text stays in the year repo.
+
+**Status in template:** open
+
+## L2025-13: Q19 in-situ duplicate pairs (open, decisions pending)
+
+**Diagnosis (2026-12-23):** all 20 in-situ pairs (pH, temperature, specific conductance, dissolved oxygen, turbidity; 4 each) are "Not evaluable" because in-situ results have no LOQ (`Result Detection Limit Value 1` is NA), and `assess_rpd()` has no in-situ branch. Each original and duplicate result is the mean of 2 readings per site visit (activity comment "Mean of 2 replicate(s)"). Instruments: YSI ProQuatro (pH, temperature, conductance, DO) and Hach 2100P (turbidity).
+
+**QAPP findings:** QAPP v3 and addendum Table 2 give sensitivity, precision and accuracy per instrument; the "precision" values (for example pH 0.01) are resolution-like, not duplicate limits. The QAPP sets no pass or fail rule for in-situ field replicates (B.5 asks only for a comparability summary). ADEC guidance allows precision as an RPD or an absolute error. The addendum gives no conductance precision.
+
+**Leading option (not adopted):** a screening tolerance from the addendum accuracy column applied to the difference between the original and duplicate means (pH 0.2; temperature 0.2 C; conductance 0.5% of reading or 1 uS/cm; DO 2% of reading or 0.2 mg/L; turbidity 2% of reading), status "Within" or "Exceeds screening tolerance", an exceedance requiring a manual Y/N decision and never rejecting automatically. Preview on 2025: 8 of 20 pairs exceed (DO 3, turbidity 3, pH 1, conductance 1).
+
+**Open points:** (1) which rule to adopt, or report differences only; (2) whether the individual readings per visit exist in the YSI workbook and could serve as the replicate pair; (3) how to treat DO; (4) tolerances would live in `reference/in_situ_tolerances.csv`; (5) the Outcome bullet in Q19 still has the bracketed in-situ placeholder; (6) a QAPP revision row is needed once decided.
+
+**Status in template:** open

@@ -1,5 +1,5 @@
 "activity_start_date","characteristic_name","monitoring_location_id","result_sample_fraction","flag","notes"
-"7/23/2025","Lead","10000015","Dissolved","Y","experimental run in draft"
+"7/23/2025","Lead","10000015","Dissolved","Y","Dissolved Pb: detect 7.36 ug/L vs non-detect duplicate (LOQ 2 ug/L); fails RPD under QAPP v3 and ADEC 2026; blanks and lab QC clean, detection unverified; both rejected"
 "4/30/2025","Zinc","10000002","Dissolved","Y","primary 6.38 ug/L below 5x field blank (46.00 ug/L); result not distinguishable from blank contamination under 5x rule"
 "4/30/2025","Zinc","10000008","Dissolved","Y","primary 13.2 ug/L below 5x field blank (46.00 ug/L); result not distinguishable from blank contamination under 5x rule"
 "4/30/2025","Zinc","10000015","Dissolved","Y","primary 9.99 ug/L below 5x field blank (46.00 ug/L); result not distinguishable from blank contamination under 5x rule"

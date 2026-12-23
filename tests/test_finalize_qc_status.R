@@ -131,3 +131,11 @@ test_that("a pair that needs a decision is not auto-rejected; a Y row rejects it
   out2 <- finalize_qc_status(mk_export(), rpd_pairs = rp, manual_flags = mf)
   expect_equal(out2$qc_status[1:2], c("Rejected", "Rejected"))
 })
+
+test_that("a failing pair with rejects FALSE stays Accepted", {
+  rp <- mk_rpd("Fail"); rp$rejects <- FALSE
+  out <- finalize_qc_status(mk_export(), rp)
+  expect_equal(out$qc_status[1:2], c("Accepted", "Accepted"))
+  rp$rejects <- TRUE
+  expect_equal(finalize_qc_status(mk_export(), rp)$qc_status[1:2], c("Rejected", "Rejected"))
+})

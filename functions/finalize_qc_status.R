@@ -2,7 +2,7 @@
 #
 # Adds the two QC sources that can only be applied to the WQX-formatted export to the
 # lab-QC status that assign_qc_status() already carried through format_wqx.R:
-#   1. Q19 field duplicate failures (assess_rpd(), QAPP v3 rule): both the original and
+#   1. Q19 field duplicate failures (assess_rpd(), QAPP v3 rule, where rejects is TRUE): both the original and
 #      the replicate result are Rejected.
 #   2. The manual decisions file (rows with flag "Y"), matched on monitoring location,
 #      activity start date and characteristic name.
@@ -50,7 +50,9 @@ finalize_qc_status <- function(export_dat, rpd_pairs = NULL, manual_flags = NULL
     # Pairs needing a user decision are rejected only through a "Y" manual row
     auto <- if ("needs_decision" %in% names(rpd_pairs)) !(rpd_pairs$needs_decision %in% TRUE) else
       rep(TRUE, nrow(rpd_pairs))
-    fails <- rpd_pairs[rpd_pairs$qapp_v3 %in% "Fail" & auto, , drop = FALSE]
+    # `rejects` is FALSE for characteristics whose RPD fail is reported but does not reject
+    rej <- if ("rejects" %in% names(rpd_pairs)) rpd_pairs$rejects %in% TRUE else rep(TRUE, nrow(rpd_pairs))
+    fails <- rpd_pairs[rpd_pairs$qapp_v3 %in% "Fail" & auto & rej, , drop = FALSE]
     if (nrow(fails) > 0) {
       pk <- key(fails$monitoring_location_id, as.character(fails$activity_start_date),
                 fails$characteristic_name, fails$sample_fraction, fails$method_id, fails$unit)

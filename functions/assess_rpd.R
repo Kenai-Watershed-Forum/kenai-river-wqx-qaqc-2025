@@ -25,6 +25,13 @@ rpd_threshold <- function(characteristic_name) {
   ifelse(grepl("suspended|solids", characteristic_name, ignore.case = TRUE), 5, 20)))
 }
 
+# Whether a QAPP v3 RPD fail rejects both results. Suspended solids is the project exception:
+# the 5% limit is the Standard Methods 2540 D laboratory-duplicate criterion, which field
+# duplicates cannot meet at low concentrations (see Q19). Its pairs still show the Fail status.
+rpd_rejects <- function(characteristic_name) {
+  !grepl("suspended|solids", characteristic_name, ignore.case = TRUE)
+}
+
 assess_rpd <- function(dat,
                        original_type  = "Field Msr/Obs",
                        replicate_type = "Quality Control Field Replicate Msr/Obs") {
@@ -58,6 +65,7 @@ assess_rpd <- function(dat,
   pairs$rpd_pct <- abs(pairs$result_orig - pairs$result_rep) /
     ((pairs$result_orig + pairs$result_rep) / 2) * 100
   pairs$threshold <- rpd_threshold(pairs$characteristic_name)
+  pairs$rejects <- rpd_rejects(pairs$characteristic_name)
 
   lo <- pmin(pairs$result_orig, pairs$result_rep)
   hi <- pairs$result_orig |> pmax(pairs$result_rep)

@@ -14,7 +14,7 @@ Nitrate + Nitrite,Total,4,25,0,0,4,0,0
 Phosphorus,Total,4,25,0,0,4,0,0
 Specific conductance,Total,4,20,0,0,4,0,0
 "Temperature, water",Total,4,20,0,0,4,0,0
-Total suspended solids,Suspended,4,5,0,4,0,0,8
+Total suspended solids,Suspended,4,5,0,4,0,0,0
 Turbidity,Total,4,20,0,0,4,0,0
 Zinc,Dissolved,4,20,0,0,4,0,0
 Zinc,Unfiltered,4,20,0,0,4,0,0

@@ -41,8 +41,8 @@ monitoring_location_id,activity_start_date,activity_type,characteristic_name,res
 10000017,2025-04-30,Field Msr/Obs,Zinc,Unfiltered,4.68,ug/L,Manual flag: primary 4.68 ug/L below 5x field blank (27.15 ug/L); result not distinguishable from blank contamination under 5x rule
 10000425,2025-04-30,Field Msr/Obs,Nitrate + Nitrite,Total,0.48,mg/L,"Blank fail (MB 0.137000 mg/L, batch WFI3187): result below 5x blank"
 10000017,2025-04-30,Field Msr/Obs,Nitrate + Nitrite,Total,0.258,mg/L,"Blank fail (CB 0.068500 mg/L, batch WFI3187): result below 5x blank; Blank fail (MB 0.137000 mg/L, batch WFI3187): result below 5x blank"
-10000015,2025-07-23,Quality Control Field Replicate Msr/Obs,Lead,Dissolved,NA,ug/L,Manual flag: experimental run in draft
-10000015,2025-07-23,Field Msr/Obs,Lead,Dissolved,7.36,ug/L,Manual flag: experimental run in draft
+10000015,2025-07-23,Quality Control Field Replicate Msr/Obs,Lead,Dissolved,NA,ug/L,"Manual flag: Dissolved Pb: detect 7.36 ug/L vs non-detect duplicate (LOQ 2 ug/L); fails RPD under QAPP v3 and ADEC 2026; blanks and lab QC clean, detection unverified; both rejected"
+10000015,2025-07-23,Field Msr/Obs,Lead,Dissolved,7.36,ug/L,"Manual flag: Dissolved Pb: detect 7.36 ug/L vs non-detect duplicate (LOQ 2 ug/L); fails RPD under QAPP v3 and ADEC 2026; blanks and lab QC clean, detection unverified; both rejected"
 10000020,2025-07-23,Field Msr/Obs,Zinc,Dissolved,17.1,ug/L,"Manual flag: primary 17.1 ug/L below 5x field blank (18.05 ug/L); close to threshold, judgment call"
 10000008,2025-07-23,Field Msr/Obs,Zinc,Unfiltered,5.19,ug/L,"Blank fail (CB 2.060000 ug/L, batch MMS12783): result below 5x blank; Blank fail (CB 2.240000 ug/L, batch MMS12783): result below 5x blank"
 10000008,2025-07-23,Field Msr/Obs,Nitrate + Nitrite,Total,0.198,mg/L,"Blank fail (MB 0.051200 mg/L, batch WFI3200): result below 5x blank; Blank fail (CB 0.239000 mg/L, batch WFI3200): result below 5x blank"
@@ -68,15 +68,8 @@ monitoring_location_id,activity_start_date,activity_type,characteristic_name,res
 10000005,2025-07-23,Field Msr/Obs,Nitrate + Nitrite,Total,0.392,mg/L,"Blank fail (CB 0.239000 mg/L, batch WFI3200): result below 5x blank"
 10000031,2025-07-23,Field Msr/Obs,Nitrate + Nitrite,Total,0.477,mg/L,"Blank fail (CB 0.239000 mg/L, batch WFI3200): result below 5x blank"
 10000029,2025-07-23,Field Msr/Obs,Nitrate + Nitrite,Total,0.244,mg/L,"Blank fail (MB 0.051200 mg/L, batch WFI3200): result below 5x blank; Blank fail (CB 0.239000 mg/L, batch WFI3200): result below 5x blank"
-10000018,2025-04-30,Field Msr/Obs,Total suspended solids,Suspended,1.333333,mg/L,"Blank fail (MB 0.333333 mg/L, batch SWWTP-2540-D-spring): result below 5x blank; Field duplicate RPD fail (QAPP v3): 136.0% exceeds 5%"
-10000018,2025-04-30,Quality Control Field Replicate Msr/Obs,Total suspended solids,Suspended,7,mg/L,Field duplicate RPD fail (QAPP v3): 136.0% exceeds 5%
-10000022,2025-04-30,Field Msr/Obs,Total suspended solids,Suspended,7.333333,mg/L,Field duplicate RPD fail (QAPP v3): 20.4% exceeds 5%
-10000022,2025-04-30,Quality Control Field Replicate Msr/Obs,Total suspended solids,Suspended,9,mg/L,Field duplicate RPD fail (QAPP v3): 20.4% exceeds 5%
+10000018,2025-04-30,Field Msr/Obs,Total suspended solids,Suspended,1.333333,mg/L,"Blank fail (MB 0.333333 mg/L, batch SWWTP-2540-D-spring): result below 5x blank"
 10000028,2025-04-30,Field Msr/Obs,Total suspended solids,Suspended,0.666667,mg/L,"Blank fail (MB 0.333333 mg/L, batch SWWTP-2540-D-spring): result below 5x blank"
 10000031,2025-04-30,Field Msr/Obs,Total suspended solids,Suspended,0.6,mg/L,"Blank fail (MB 0.333333 mg/L, batch SWWTP-2540-D-spring): result below 5x blank"
 10000032,2025-04-30,Field Msr/Obs,Total suspended solids,Suspended,0.666667,mg/L,"Blank fail (MB 0.333333 mg/L, batch SWWTP-2540-D-spring): result below 5x blank"
 10000424,2025-04-30,Field Msr/Obs,Total suspended solids,Suspended,0.666667,mg/L,"Blank fail (MB 0.333333 mg/L, batch SWWTP-2540-D-spring): result below 5x blank"
-10000015,2025-07-23,Field Msr/Obs,Total suspended solids,Suspended,8,mg/L,Field duplicate RPD fail (QAPP v3): 22.2% exceeds 5%
-10000015,2025-07-23,Quality Control Field Replicate Msr/Obs,Total suspended solids,Suspended,10,mg/L,Field duplicate RPD fail (QAPP v3): 22.2% exceeds 5%
-10000023,2025-07-23,Field Msr/Obs,Total suspended solids,Suspended,11,mg/L,Field duplicate RPD fail (QAPP v3): 67.9% exceeds 5%
-10000023,2025-07-23,Quality Control Field Replicate Msr/Obs,Total suspended solids,Suspended,22.3,mg/L,Field duplicate RPD fail (QAPP v3): 67.9% exceeds 5%

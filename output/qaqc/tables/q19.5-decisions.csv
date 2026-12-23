@@ -1,2 +1,2 @@
 monitoring_location_id,activity_start_date,characteristic_name,sample_fraction,decision,notes
-10000015,2025-07-23,Lead,Dissolved,Y,experimental run in draft
+10000015,2025-07-23,Lead,Dissolved,Y,"Dissolved Pb: detect 7.36 ug/L vs non-detect duplicate (LOQ 2 ug/L); fails RPD under QAPP v3 and ADEC 2026; blanks and lab QC clean, detection unverified; both rejected"
