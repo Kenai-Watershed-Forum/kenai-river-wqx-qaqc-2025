@@ -1,0 +1,6 @@
+characteristic_name,unit,instrument,absolute,percent,combine,note
+pH,None,YSI ProQuatro,0.1,0,greater_of,Accuracy +/-0.1 pH units
+"Temperature, water",deg C,YSI ProQuatro,0.3,0,greater_of,"Accuracy +/-0.3 deg C, field cables"
+Dissolved oxygen (DO),mg/L,YSI ProQuatro,0.2,2,greater_of,"Accuracy 0 to 20 mg/L: 2% of reading or 0.2 mg/L, whichever is greater"
+Specific conductance,uS/cm,YSI ProQuatro,1,0.5,greater_of,"Accuracy 1- or 4-m cable: 0.5% of reading or 0.001 mS/cm (1 uS/cm), whichever is greater; 20- or 30-m cables are 1.0%"
+Turbidity,NTU,Hach 2100P,0.04,2,sum,"Accuracy 2% of reading plus stray light (<0.04 NTU, the maximum is used)"

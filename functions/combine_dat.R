@@ -42,5 +42,6 @@ combine_dat <- function(config,
                                stop_on_error = stop_on_error)
 
   list(dat = dat, lab_qc = lab_qc, sample_batches = sample_batches,
-       ysi_excluded = ysi$excluded, ysi_corrected = ysi$corrected, issues = issues)
+       ysi_excluded = ysi$excluded, ysi_corrected = ysi$corrected,
+       ysi_replicates = ysi$replicates, issues = issues)
 }

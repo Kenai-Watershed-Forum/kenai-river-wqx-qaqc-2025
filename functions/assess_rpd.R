@@ -34,8 +34,11 @@ rpd_rejects <- function(characteristic_name) {
 
 assess_rpd <- function(dat,
                        original_type  = "Field Msr/Obs",
-                       replicate_type = "Quality Control Field Replicate Msr/Obs") {
+                       replicate_type = "Quality Control Field Replicate Msr/Obs",
+                       exclude_characteristics = character()) {
   stopifnot(requireNamespace("dplyr", quietly = TRUE))
+  # In-situ characteristics have no LOQ; assess_in_situ_replicates() covers them
+  dat <- dat[!dat[["Characteristic Name"]] %in% exclude_characteristics, ]
   key <- c("Monitoring Location ID", "Activity Start Date", "Characteristic Name",
            "Result Sample Fraction", "Result Analytical Method ID", "Result Unit")
 
@@ -96,13 +99,11 @@ assess_rpd <- function(dat,
               pairs$characteristic_name), ]
 }
 
-# check_rpd_decisions(): stops unless every pair with needs_decision has a row in the flag
-# decisions file (same location, date and characteristic_name; result_sample_fraction blank or
-# equal to the pair's fraction) with flag Y (reject both results) or N (accept). Unlike
-# automatic Q19 fails, these pairs are not rejected unless the decision is Y.
-check_rpd_decisions <- function(rpd_pairs, manual_flags, stop_on_missing = TRUE) {
-  need <- rpd_pairs[rpd_pairs$needs_decision %in% TRUE, , drop = FALSE]
-  if (nrow(need) == 0) return(invisible(need))
+# decision_recorded(): for each row of `need` (monitoring_location_id, activity_start_date,
+# characteristic_name, sample_fraction), TRUE when the flag decisions file has a Y or N row for
+# the same location, date and characteristic (result_sample_fraction blank or equal to the
+# pair's fraction). Shared by the Q19 RPD and in-situ decision checks.
+decision_recorded <- function(need, manual_flags) {
   decided <- rep(FALSE, nrow(need))
   if (!is.null(manual_flags) && nrow(manual_flags) > 0) {
     mf <- manual_flags[toupper(trimws(manual_flags$flag)) %in% c("Y", "N"), , drop = FALSE]
@@ -118,7 +119,17 @@ check_rpd_decisions <- function(rpd_pairs, manual_flags, stop_on_missing = TRUE)
           (is.na(frac) | frac %in% need$sample_fraction[i]))
     }
   }
-  undecided <- need[!decided, , drop = FALSE]
+  decided
+}
+
+# check_rpd_decisions(): stops unless every pair with needs_decision has a row in the flag
+# decisions file (same location, date and characteristic_name; result_sample_fraction blank or
+# equal to the pair's fraction) with flag Y (reject both results) or N (accept). Unlike
+# automatic Q19 fails, these pairs are not rejected unless the decision is Y.
+check_rpd_decisions <- function(rpd_pairs, manual_flags, stop_on_missing = TRUE) {
+  need <- rpd_pairs[rpd_pairs$needs_decision %in% TRUE, , drop = FALSE]
+  if (nrow(need) == 0) return(invisible(need))
+  undecided <- need[!decision_recorded(need, manual_flags), , drop = FALSE]
   if (nrow(undecided) > 0 && stop_on_missing) {
     lines <- sprintf("  %s, %s, %s (%s): original %g, replicate %g, LOQ %g, RPD %.1f%%",
                      undecided$monitoring_location_id,

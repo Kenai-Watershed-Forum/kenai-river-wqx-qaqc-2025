@@ -9,6 +9,7 @@
 #   ysi <- ingest_ysi(config)
 #   ysi$dat        # field results, replicates averaged (contract columns)
 #   ysi$lab_qc     # empty; kept so every ingest function returns the same shape
+#   ysi$replicates # per site visit and parameter: n_readings, mean_value, reading_range (Q19)
 #   ysi$excluded   # implausible replicates removed from dat, for manual review
 #   ysi$corrected  # replicates whose Corrected Value replaced the Value (with Excel row)
 #
@@ -208,6 +209,20 @@ ingest_ysi <- function(config,
     message("YSI: removed ", nrow(excluded), " implausible replicate(s); see $excluded")
   }
 
+  # ---- Spread of the readings behind each mean -----------------------------------------------
+  # Kept for Q19 (report only): the visit mean in `dat` hides how far apart the readings were.
+  replicates <- tbl |>
+    filter(is.na(reason)) |>
+    group_by(monitoring_location_id, sample_condition, analyte, collect_date) |>
+    summarise(
+      n_readings    = n(),
+      mean_value    = mean(value),
+      min_value     = min(value),
+      max_value     = max(value),
+      reading_range = max(value) - min(value),
+      .groups = "drop"
+    )
+
   # ---- Average replicates ------------------------------------------------------------------
   dat <- tbl |>
     group_by(monitoring_location_id, sample_condition, analyte, method, units,
@@ -260,5 +275,6 @@ ingest_ysi <- function(config,
     ) |>
     arrange(collect_date, monitoring_location_id, analyte)
 
-  list(dat = dat, lab_qc = tibble::tibble(), excluded = excluded, corrected = corrected)
+  list(dat = dat, lab_qc = tibble::tibble(), excluded = excluded, corrected = corrected,
+       replicates = replicates)
 }

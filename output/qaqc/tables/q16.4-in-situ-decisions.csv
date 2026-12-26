@@ -1,0 +1,11 @@
+monitoring_location_id,activity_start_date,characteristic_name,decision,notes
+10000015,2025-07-23,Dissolved oxygen (DO),N,"PROVISIONAL: replace with the reviewed decision before the final render (difference 1.98, limit 0.2)"
+10000015,2025-07-23,pH,N,"PROVISIONAL: replace with the reviewed decision before the final render (difference 0.205, limit 0.1)"
+10000015,2025-07-23,Turbidity,N,"PROVISIONAL: replace with the reviewed decision before the final render (difference 0.35, limit 0.26)"
+10000018,2025-04-30,Dissolved oxygen (DO),N,"PROVISIONAL: replace with the reviewed decision before the final render (difference 0.515, limit 0.272)"
+10000018,2025-04-30,pH,N,"PROVISIONAL: replace with the reviewed decision before the final render (difference 0.195, limit 0.1)"
+10000018,2025-04-30,Turbidity,N,"PROVISIONAL: replace with the reviewed decision before the final render (difference 0.135, limit 0.0897)"
+10000022,2025-04-30,Dissolved oxygen (DO),N,"PROVISIONAL: replace with the reviewed decision before the final render (difference 1.1, limit 0.297)"
+10000022,2025-04-30,pH,N,"PROVISIONAL: replace with the reviewed decision before the final render (difference 0.175, limit 0.1)"
+10000022,2025-04-30,Turbidity,N,"PROVISIONAL: replace with the reviewed decision before the final render (difference 0.915, limit 0.113)"
+10000023,2025-07-23,Specific conductance,N,"PROVISIONAL: replace with the reviewed decision before the final render (difference 13.6, limit 1)"

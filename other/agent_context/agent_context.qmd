@@ -188,3 +188,37 @@ help me place the 2025 data where it belongs and render the report. I will edit 
 12/22/2026
 
 For q18 in qaqc.qmd, i want to have a table, in the same style as all the other tables, that displays the raw values of the paired dissolved and total observations. it should appear as table 18.1, thus the existing q18 table will become table 18.2. the selection of columns to display the raw values should include at minimum time, date, site, parameter, fraction (dissolved or total); include other columns as needed but only as many as necessary. when this task is complete ensure that the lessons_learned document has enough info to successfully implenet this new change to the main template repo later on. ask more questions if needed before proceeding
+
+12/26/2026
+
+notes1
+
+1\) within-visit YSI readings should in general be close or identical. i want to report on how these values vary in q19, but not have them be a gate for script progression. i believe currently the two within-visit values are just averaged?
+
+2\) i think we want to report adec-style absolute error
+
+3.) DO precision for YSI proquatro is described on page 3 of <https://www.ysi.com/File%20Library/Documents/Specification%20Sheets/YSI-ProQuatro-Specification-Sheet.pdf>. we want to use mg/L instead of stauration
+
+4\) yes implement these smaller chnages
+
+ask more questions if needed before proceeding/implementing
+
+notes2
+
+1\) the figures in the qapp addendum and the manufacturer documents are instrument precision figures. lets use the manufacturer figures.
+
+2\) hach 2100p specificications are on page 9 of <https://cdn.hach.com/7FYZVWYB/at/44br2c7hj3xb7cbtrjs6g4tc/DOC0225200641.pdf>. ensure that both this document and the ysi proquatro spec sheet are appropriately cited and appear listed in the references chapter.
+
+3\) yes proceed with your suggested plan
+
+4\) remind me how we are defining an "in situ fail". reply and then i will use this information to respond to your question
+
+5\) clarify this quetsion, i do not understand
+
+notes3
+
+- 4\) yes lets proceed with your plan to develop this as a screening comparison. and lets make exceedences require a manual y/n decision as to whether to include.
+
+  - cables used were all 1 m or 4 m length, none were longer
+
+- 5\) yes this should be a seperate table since we are not addressing RPD for in-situ observations. the in situ observations do not need to appear in the rpd table

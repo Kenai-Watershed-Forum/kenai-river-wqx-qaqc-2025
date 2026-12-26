@@ -433,7 +433,7 @@ Site names and dates are not left to a visual check alone. The pipeline enforces
 <summary>Review functions: where site names, dates and times are enforced</summary>
 
 | Stage | What it enforces | Where |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Label mapping | Every sample label from a laboratory file maps to a `monitoring_location_id` through the lab's matching table (`sgs_site_names_matching_table.xlsx`) or the label mapping in `config.yml`. An unmapped label stops the run. | `functions/ingest_*.R` |
 | Data contract | IDs are bare digits and exist in `reference/baseline_sites.csv`; the site code agrees with the reference river mile and mainstem or tributary class; collection dates fall on the configured sampling dates and in the configured year; run and receipt dates are not before the collection date. Errors stop the run. | `check_dat_contract()` |
 | Label audit | A river mile written in a lab's label is compared with the mapped site (Q4). | `audit_site_labels()` |
@@ -529,7 +529,7 @@ MANUAL: yes or no, do the instrument data file site IDs, time stamps and file na
 
 In-situ results may be Rejected in the following manners:
 
-1.  In the automated pipeline, for a failed field duplicate RPD (Q19), values above/below ingest limits, or a manual flag decision recorded as Y in `year_files/2025_data_flag_decisions.csv`.
+1.  In the automated pipeline, for values above/below ingest limits, or a manual flag decision recorded as Y in `year_files/2025_data_flag_decisions.csv`.
 
 2.  By manually flagging implausible values in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`.
 
@@ -557,15 +557,88 @@ q16_dat |>
          result_value, result_unit, qc_fail_reason)
 ```
 
-Table 16.1 lists in-situ results Rejected through a failed field duplicate RPD (Q19) or a manual flag decision at `year_files/2025_data_flag_decisions.csv`. It is empty when none are rejected in either of these ways.
+Table 16.1 lists in-situ results Rejected through a manual flag decision (including a Y decision on an in-situ duplicate pair that exceeds the instrument accuracy limit, see below) at `year_files/2025_data_flag_decisions.csv`. It is empty when none are rejected in either of these ways.
 
-MANUAL: yes or no, is any in-situ field data rejected, and why? Include any reading that should be rejected for a field-side reason the pipeline cannot see (for example a meter fault noted on the field sheet), and confirm that a flag decision for it was entered in `year_files/{year}_data_flag_decisions.csv`.
+**In-situ field duplicates.** In-situ results (field meter readings) have no LOQ, so the laboratory RPD rules of Q19 do not apply to them, and the QAPP sets no pass or fail rule for in-situ replicates. They are therefore left out of the Q19 RPD tables and assessed here as a screening comparison, in the style of the absolute-error approach in ADEC 2026 guidance. This is a project interpolation, not a QAPP criterion (`topics/qapp_revision_notes.md`).
+
+- For each pair, the absolute difference between the original and the duplicate (each the mean of the readings taken at that visit) is compared with a limit on the difference: the meter manufacturer's stated accuracy at the original's reading. The limits are in `reference/in_situ_tolerances.csv` (edit them for other instruments) and are listed in the next table. The YSI ProQuatro limits are from its specification sheet [@ysiproquatro] and the Hach 2100P limit from its instrument manual [@hach2100p]. The conductance limit is the one for 1-m and 4-m cables.
+
+- A pair that exceeds the limit does not reject by itself. It is rejected only if the reviewer records Y in `year_files/{year}_data_flag_decisions.csv`; N accepts both results. The pipeline stops before the export until each such pair has a decision.
+
+- Pairs within the limit do not change any result. A pair with a missing result is "Not evaluable".
+
+```{r q16-in-situ-limits}
+in_situ_tolerances |>
+  select(characteristic_name, unit, instrument, absolute, percent, combine, note)
+```
+
+In the table, `combine` says how `absolute` and `percent` (of reading) form the limit: `greater_of` takes the larger, `sum` adds them.
+
+The next table has one row per in-situ pair. `range_orig` and `range_rep` are the spread (highest minus lowest) of the individual readings behind the original and the duplicate mean; they are context for the decision.
+
+```{r q16-in-situ-pairs}
+#| empty_what: "in-situ duplicate pairs"
+in_situ_pairs |>
+  add_reading_ranges(res$ysi_replicates, in_situ_tolerances) |>
+  select(monitoring_location_id, activity_start_date, characteristic_name, unit,
+         result_orig, result_rep, abs_diff, limit, status, range_orig, range_rep)
+```
+
+Decisions recorded for the pairs that exceed the limit (a blank `result_sample_fraction` applies to both fractions):
+
+```{r q16-in-situ-decisions}
+#| empty_what: "in-situ pair decisions"
+# Q16 is read before Q19, so it reads the decisions file itself
+# A missing decisions file means no decisions yet (the pipeline stops before this point if any are needed)
+q16_decisions <- if (file.exists(cfg$flag_decisions_path)) {
+  read.csv(cfg$flag_decisions_path, colClasses = "character") |>
+    mutate(activity_start_date = mdy(activity_start_date)) |>
+    select(monitoring_location_id, activity_start_date, characteristic_name,
+           result_sample_fraction, decision = flag, notes)
+} else {
+  tibble(monitoring_location_id = character(), activity_start_date = as.Date(character()),
+         characteristic_name = character(), result_sample_fraction = character(),
+         decision = character(), notes = character())
+}
+
+in_situ_pairs |>
+  filter(needs_decision) |>
+  mutate(activity_start_date = as.Date(activity_start_date)) |>
+  left_join(q16_decisions, by = c("monitoring_location_id", "activity_start_date",
+                                   "characteristic_name")) |>
+  filter(is.na(result_sample_fraction) | result_sample_fraction == "" |
+           result_sample_fraction == sample_fraction) |>
+  select(monitoring_location_id, activity_start_date, characteristic_name,
+         decision, notes)
+```
+
+```{r q16-provisional}
+#| output: asis
+# Placeholder decisions (note starts with PROVISIONAL) keep a draft rendering; flag them in the book
+n_prov <- if (exists("manual_flags") && !is.null(manual_flags) && "notes" %in% names(manual_flags)) {
+  sum(grepl("^PROVISIONAL", manual_flags$notes))
+} else 0L
+if (n_prov > 0) {
+  cat("::: {.callout-warning}\n**", n_prov, " flag decision row(s) in `year_files/", basename(cfg$flag_decisions_path), "` are PROVISIONAL.** ",
+      "Replace each with the reviewed Y or N decision before the final render.\n:::\n", sep = "")
+}
+```
+
+**Spread of the readings within a visit.** Each site visit's result is the mean of its individual readings (Q22). The table below reports how far apart those readings were, for all in-situ visits including the duplicates. It is report only and never stops the pipeline. Visits with a single reading are counted in `visits` but have no range. `ranges_over_limit` counts visits whose range exceeds the same accuracy limit used for the pairs; it shows how the readings compare with the instrument accuracy and is not a pass or fail.
+
+```{r q16-in-situ-readings}
+#| empty_what: "in-situ readings"
+summarise_in_situ_readings(res$ysi_replicates, in_situ_tolerances)
+```
+
+MANUAL: yes or no, is any in-situ field data rejected, and why? Include any reading that should be rejected for a field-side reason the pipeline cannot see (for example a meter fault noted on the field sheet), and confirm that a flag decision for it was entered in `year_files/{year}_data_flag_decisions.csv`. Then summarize the in-situ duplicate pairs: for each pair that exceeds the instrument accuracy limit, give the reason for Y or N, and comment on how the spread of the readings within a visit compares with the instrument accuracy.
 
 - **Yes, some in-situ data was rejected. Several spring 2025 YSI readings were excluded before ingest because they were physically implausible.**
 - **Spring DO was excluded at RM 70 (27.4 and 32.5 mg/L), RM 74 (22.5 and 33.2 mg/L) and RM 79.5 (27.5 and 29.2 mg/L). One Soldotna Creek DO replicate (167.3 mg/L) was excluded, and the other replicate was kept.**
 - **One pH reading (-2.3) at RM 82 was excluded, and the other replicate was kept.**
 - **The excluded values and reasons are in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`. The ingest check (DO above 20 mg/L) removed the RM 70 and RM 79.5 DO readings. The RM 74 DO, Soldotna Creek DO and RM 82 pH readings were blanked by hand in the source workbook.**
 - **Reasons for excluding values are listed in a Notes column in the workbook if known.**
+- **\[The 20 in-situ duplicate pairs are assessed in the section above; add the finding after their decisions are recorded.\]**
 
 <br>
 
@@ -775,10 +848,14 @@ MANUAL: interpretation of any dissolved-above-total pairs and the decision ratio
 
 **19.) Are the duplicate sample(s) RPD (Relative Percent Difference) within range described in QAPP? \[MIXED\]**
 
-Each field duplicate pair is assessed under two rules side by side (`assess_rpd()`): QAPP v3, which governs this project, and ADEC 2026 guidance. A non-detect counts as 0.
+This is a long question, in three parts. Part 1 sets the rules and shows the automatic results for every laboratory duplicate pair. Part 2 covers the pairs that need a manual Y or N decision, with the evidence for each. Part 3 compares results with the project's earlier Water Quality Portal data, as context only. The MANUAL summary at the end follows the same three parts.
+
+**Part 1 of 3: Rules and automatic results.**
+
+Each field duplicate pair is assessed under two rules side by side (`assess_rpd()`): QAPP v3, which governs this project, and ADEC 2026 guidance. A non-detect counts as 0. These rules cover laboratory results; in-situ field duplicates have no RPD rule and are assessed in Q16.
 
 |   | QAPP v3 | ADEC 2026 |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Evaluated | The higher result is at least 2x the LOQ. | Both results are at or above the LOQ (RPD), or one is below the LOQ and the other is at least 2x the LOQ (automatic fail). |
 | Not evaluable | All other pairs. | All other pairs, including one result below the LOQ and the other under 2x the LOQ. |
 
@@ -840,9 +917,9 @@ rpd_pairs |>
          result_orig, result_rep, loq, rpd_pct, threshold, qapp_v3, adec_2026, needs_decision)
 ```
 
-**Pairs that need a decision.** For each, the next table adds evidence on whether the detect is real:
+**Part 2 of 3: Pairs that need a decision.** For each, the next table adds evidence on whether the detect is real:
 
-- Field blanks for the same characteristic, fraction and date: `field_blanks`, `field_blank_detects`, `field_blank_max` (highest detected value). A detection suggests contamination during collection or handling.
+- Field blanks for the same characteristic, fraction and date: `field_blanks`, `field_blank_detects`, `field_blank_max` (highest detected value). A detection suggests contamination during collection or handling. Q42 assesses blank detections in full.
 
 - Laboratory QC records (Q20) in the same analytical or prep batch as the pair's samples: `lab_qc_records`, `lab_qc_fail`, `lab_qc_not_evaluable`. A failure suggests a laboratory problem. NA when no batch is found.
 
@@ -881,7 +958,7 @@ rpd_pairs |>
          decision, notes)
 ```
 
-**Annual context in long-term project results.** To help judge whether a limit may be unusually strict for this project, each characteristic with a failed pair is compared with the project's earlier Water Quality Portal (WQP) results, excluding the current year.
+**Part 3 of 3: Annual context in long-term project results.** To help judge whether a limit may be unusually strict for this project, each characteristic with a failed pair is compared with the project's earlier Water Quality Portal (WQP) results, excluding the current year.
 
 - The first table gives the RPD of earlier duplicate pairs and the share within this year's limit.
 
@@ -907,9 +984,9 @@ summarise_history_range(rpd_pairs, export_dat, wqp_history, year, config$cdx$org
 
 Data are read from `data/wqx_downloads/results/results.csv`, downloaded with `dataRetrieval` if missing; the tables are empty if neither works.
 
-MANUAL: summarize the outcome. For each pair that needed a decision, give the evidence and the reason for Y or N. For each characteristic that failed automatically, say whether earlier project results suggest the limit is unusually strict for this project (a candidate for the next QAPP revision), and whether it rejects.
+MANUAL: summarize the outcome, part by part. Part 1: the counts and, for each characteristic that failed automatically, whether it rejects. Part 2: for each pair that needed a decision, the evidence and the reason for Y or N. Part 3: for each characteristic that failed automatically, whether earlier project results suggest the limit is unusually strict for this project (a candidate for the next QAPP revision).
 
-- **Outcome: of 80 field duplicate pairs in 2025, 10 passed both rules and 5 failed both: one dissolved lead pair and all four total suspended solids (TSS) pairs. Seven passed only under ADEC 2026 (not evaluable under QAPP v3), 54 were not evaluable under either rule, and the 4 fecal coliform pairs have no criterion. The two dissolved lead results are Rejected by manual decision (see Q21); the TSS results are not rejected (see below). \[The in-situ pairs are 20 of the 54 not evaluable; add the finding after the in-situ review.\]**
+- **Outcome: of 60 laboratory field duplicate pairs in 2025, 10 passed both rules and 5 failed both: one dissolved lead pair and all four total suspended solids (TSS) pairs. Seven passed only under ADEC 2026 (not evaluable under QAPP v3), 34 were not evaluable under either rule, and the 4 fecal coliform pairs have no criterion. The two dissolved lead results are Rejected by manual decision (see Q21); the TSS results are not rejected (see below).**
 
 - **Dissolved lead (10000015, 7/23/2025). The original was 7.36 ug/L and the duplicate was a non-detect (LOQ 2 ug/L). The pair fails both rules (RPD 200%, an artifact of counting the non-detect as 0), so a decision was needed. Evidence:**
 
@@ -930,6 +1007,8 @@ MANUAL: summarize the outcome. For each pair that needed a decision, give the ev
   - **The 2025 pairs are within the earlier range of concentrations (5 of 41 detected results outside the 5th to 95th percentile), although the 2025 median RPD (45%) is higher than the earlier median.**
 
   - **Recommendation: the next QAPP revision should state a field duplicate limit for TSS.**
+
+  - **This exception applies only to the field duplicate rule. A TSS result can still be Rejected for other reasons, such as a laboratory blank fail (Q20).**
 
 <br>
 

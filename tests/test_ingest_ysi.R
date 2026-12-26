@@ -45,6 +45,17 @@ test_that("Corrected Value replaces Value, and the column is optional", {
   expect_equal(nrow(res$corrected), 0)
 })
 
+test_that("replicates keeps the spread of the readings behind each mean", {
+  d <- withr::local_tempdir()
+  sites <- site_lookup(d)
+  make_ysi(d, c(40, 60))
+  res <- ingest_ysi(test_config(), data_dir = d, site_names_path = sites)
+  expect_equal(res$replicates$n_readings, 2)
+  expect_equal(res$replicates$mean_value, 50)
+  expect_equal(res$replicates$reading_range, 20)
+  expect_equal(res$replicates$analyte, "Specific Conductance")
+})
+
 test_that("non-numeric Corrected Value and plain Conductivity stop", {
   d <- withr::local_tempdir()
   sites <- site_lookup(d)
