@@ -394,7 +394,7 @@ dt_pairs |>
 4. Add the row from `topics/qapp_revision_notes.md` (Q19 in-situ duplicates) to the template's copy.
 5. Do not port `year_files/2025_data_flag_decisions.csv` rows; they are 2025 decisions (the 10 PROVISIONAL rows are placeholders).
 6. After porting, run `testthat::test_dir("tests")` (the blank-config test in `test_check_config.R` fails only in a year repo with a filled config) and render the example with `render_example()`.
-7. Verify the bibliography entries (YSI sheet: January 2026 from footer code 0126, document XA00088-03; Hach manual: DOC022.52.00641, edition 10, June 2004). In a book render the bibliography prints after the prelim report chapter and the References chapter list is hidden and empty; this was already the case for older entries and is unexplained.
+7. Verify the bibliography entries (YSI sheet: January 2026 from footer code 0126, document XA00088-03; Hach manual: DOC022.52.00641, edition 10, June 2004). The earlier "empty References chapter" problem is explained and fixed in L2025-16.
 
 **Evidence (2025 example results):** 10 of the 20 pairs exceed the manufacturer limits (DO 3, pH 3, turbidity 3, conductance 1) and need decisions. The reading spread within a visit often exceeds the same accuracy limits (for example DO 21 of 41 visits), so the limits are tight relative to ordinary variation between readings; the report states the comparison and leaves judgment to the reviewer.
 
@@ -415,3 +415,21 @@ dt_pairs |>
 **Template port:** apply together with L2025-13 (step 3 above). Place the in-situ section in Q16 after the Table 16.1 paragraph, define `q16_decisions` in the `q16-in-situ-decisions` chunk, add the Q19 roadmap and the three part labels, add the Q42 sentence to the Part 2 bullet, and change the Q19 intro sentence to point to Q16.
 
 **Open:** revisit the manually written Q16 and Q19 MANUAL text for accuracy (the Q19 Outcome still repeats the TSS rationale given in the intro).
+
+## L2025-15: Q16 intro made year-agnostic
+
+**What happened (2026-12-26):** the Q16 text above the MANUAL line carried year-specific content inherited from the template's example text: a hard-coded `year_files/2025_data_flag_decisions.csv` (twice), an inline link to the 2025 YSI workbook, and the sentence "No in-situ result was Rejected by the automated pipeline in 2025". Rule: above the MANUAL line a question holds static text and generated tables only; year findings go in the MANUAL answer.
+
+**Change to port to the template:** use `year_files/{year}_data_flag_decisions.csv` in both places; describe option 2 as "the source YSI workbook in `data/{year}/`" without a link; replace the 2025 sentence with static text saying readings removed in the workbook never enter the pipeline and are not in the export or the tables, that the reason is in the workbook's Notes column if recorded, and that the tables cover option 1 only. In the year repo the 2025 sentence moved into the Q16 MANUAL answer as a bullet, marked to confirm after the in-situ duplicate decisions are recorded.
+
+**Audit (same day):** every question's text above its MANUAL line was searched for years, site IDs, "in 2025", counts and findings-style wording; Q16 was the only question with year-specific prose. The remaining hits are generic ("this year"), Q references, threshold values and tool names (for example ADEC 2026, the name of a guidance document).
+
+## L2025-16: Empty References chapter in the HTML book (cause and fix)
+
+**Symptom:** in the HTML book the References chapter was empty and hidden, the QA/QC chapter's citation list was hidden, and the full bibliography printed visibly at the end of the Preliminary report chapter.
+
+**Cause (found 2026-12-26 by rendering variants):** `chapters/prelim_report/prelim_report.qmd` had a `::: {#refs}` div inside a `.content-visible when-format="docx"` block. The div still exists in the HTML build (hidden), and Quarto uses the first `#refs` it finds in the book as the single location of the book-wide bibliography, so the References chapter's own `#refs` was ignored. Quarto 1.6.40 does not support per-chapter reference lists in an HTML book: one combined list goes in one `#refs`, and the others are hidden.
+
+**Fix (keeps one combined list in the References chapter):** in `prelim_report.qmd` keep only the docx-only heading (`## References {.unnumbered}` inside the `content-visible when-format="docx"` block) and remove the `#refs` div. Pandoc then appends the bibliography after that heading at the end of the Word file. `chapters/references.qmd` (heading plus `::: {#refs}`) stays in `_quarto-html.yml`. Verified: HTML References chapter lists all 8 sources; the docx lists the prelim chapter's 3 sources under its References heading. Cited sources are not repeated in each chapter; the HTML list is one combined list.
+
+**Template port:** apply the same two-line change to the template's `prelim_report.qmd` and confirm both renders (HTML first, then `--profile docx --to docx`).

@@ -529,11 +529,11 @@ MANUAL: yes or no, do the instrument data file site IDs, time stamps and file na
 
 In-situ results may be Rejected in the following manners:
 
-1.  In the automated pipeline, for values above/below ingest limits, or a manual flag decision recorded as Y in `year_files/2025_data_flag_decisions.csv`.
+1.  In the automated pipeline, for values above/below ingest limits, or a manual flag decision recorded as Y in `year_files/{year}_data_flag_decisions.csv`.
 
-2.  By manually flagging implausible values in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`.
+2.  By manually flagging implausible values in the source YSI workbook in `data/{year}/`.
 
-No in-situ result was Rejected by the automated pipeline in 2025. Some readings were flagged in the original data sheet (option #2 above) and never entered the pipeline. Reasons for excluding values are listed in a Notes column in the workbook if known.
+Readings flagged in the source workbook (option 2) never enter the pipeline, so they are not in the export or in the tables below. Reasons for excluding values are listed in the workbook's Notes column, if recorded. The tables below cover option 1 only.
 
 ```{r q16-summary}
 q16_dat <- export_dat |>
@@ -557,7 +557,7 @@ q16_dat |>
          result_value, result_unit, qc_fail_reason)
 ```
 
-Table 16.1 lists in-situ results Rejected through a manual flag decision (including a Y decision on an in-situ duplicate pair that exceeds the instrument accuracy limit, see below) at `year_files/2025_data_flag_decisions.csv`. It is empty when none are rejected in either of these ways.
+Table 16.1 lists in-situ results Rejected through a manual flag decision (including a Y decision on an in-situ duplicate pair that exceeds the instrument accuracy limit, see below) at `year_files/{year}_data_flag_decisions.csv`. It is empty when none are rejected in either of these ways.
 
 **In-situ field duplicates.** In-situ results (field meter readings) have no LOQ, so the laboratory RPD rules of Q19 do not apply to them, and the QAPP sets no pass or fail rule for in-situ replicates. They are therefore left out of the Q19 RPD tables and assessed here as a screening comparison, in the style of the absolute-error approach in ADEC 2026 guidance. This is a project interpolation, not a QAPP criterion (`topics/qapp_revision_notes.md`).
 
@@ -634,10 +634,17 @@ summarise_in_situ_readings(res$ysi_replicates, in_situ_tolerances)
 MANUAL: yes or no, is any in-situ field data rejected, and why? Include any reading that should be rejected for a field-side reason the pipeline cannot see (for example a meter fault noted on the field sheet), and confirm that a flag decision for it was entered in `year_files/{year}_data_flag_decisions.csv`. Then summarize the in-situ duplicate pairs: for each pair that exceeds the instrument accuracy limit, give the reason for Y or N, and comment on how the spread of the readings within a visit compares with the instrument accuracy.
 
 - **Yes, some in-situ data was rejected. Several spring 2025 YSI readings were excluded before ingest because they were physically implausible.**
+
 - **Spring DO was excluded at RM 70 (27.4 and 32.5 mg/L), RM 74 (22.5 and 33.2 mg/L) and RM 79.5 (27.5 and 29.2 mg/L). One Soldotna Creek DO replicate (167.3 mg/L) was excluded, and the other replicate was kept.**
+
 - **One pH reading (-2.3) at RM 82 was excluded, and the other replicate was kept.**
+
 - **The excluded values and reasons are in `r gh_link("data/2025/2025 Kenai Agency Baseline YSI ProQuatro and Turbidity Data.xlsx")`. The ingest check (DO above 20 mg/L) removed the RM 70 and RM 79.5 DO readings. The RM 74 DO, Soldotna Creek DO and RM 82 pH readings were blanked by hand in the source workbook.**
+
 - **Reasons for excluding values are listed in a Notes column in the workbook if known.**
+
+- **No in-situ result was Rejected by the automated pipeline in 2025 (this was written before the in-situ duplicate decisions; confirm it after they are recorded).**
+
 - **\[The 20 in-situ duplicate pairs are assessed in the section above; add the finding after their decisions are recorded.\]**
 
 <br>

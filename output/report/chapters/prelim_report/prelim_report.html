@@ -578,10 +578,10 @@ accepted |&gt;
 <h2 data-number="5.8" class="anchored" data-anchor-id="preliminary-threshold-comparison"><span class="header-section-number">5.8</span> Preliminary Threshold Comparison</h2>
 <p>The table below identifies measurements that preliminarily exceed applicable water quality standards. Standards are listed in <code>reference/threshold_criteria.csv</code> with their sources:</p>
 <ul>
-<li><strong>Aquatic life chronic standards</strong> <span class="citation" data-cites="adec-aac-70 usepa-nrwqc">(<a href="prelim_report.html#ref-adec-aac-70" role="doc-biblioref">Alaska Department of Environmental Conservation 2023b</a>; <a href="prelim_report.html#ref-usepa-nrwqc" role="doc-biblioref">U.S. Environmental Protection Agency 2024</a>)</span>: protect aquatic organisms and salmon habitat; these are the primary regulatory standards for the Kenai River.</li>
-<li><strong>Drinking water standards</strong> <span class="citation" data-cites="adec-aac-80">(<a href="prelim_report.html#ref-adec-aac-80" role="doc-biblioref">Alaska Department of Environmental Conservation 2023a</a>)</span>: included for context; the Kenai River is not a designated drinking water source.</li>
+<li><strong>Aquatic life chronic standards</strong> <span class="citation" data-cites="adec-aac-70 usepa-nrwqc">(<a href="../references.html#ref-adec-aac-70" role="doc-biblioref">Alaska Department of Environmental Conservation 2023b</a>; <a href="../references.html#ref-usepa-nrwqc" role="doc-biblioref">U.S. Environmental Protection Agency 2024</a>)</span>: protect aquatic organisms and salmon habitat; these are the primary regulatory standards for the Kenai River.</li>
+<li><strong>Drinking water standards</strong> <span class="citation" data-cites="adec-aac-80">(<a href="../references.html#ref-adec-aac-80" role="doc-biblioref">Alaska Department of Environmental Conservation 2023a</a>)</span>: included for context; the Kenai River is not a designated drinking water source.</li>
 </ul>
-<p>Thresholds for hardness-dependent dissolved metals are computed for each site and date from the measured total calcium and magnesium (hardness = 2.497 x calcium + 4.118 x magnesium, in mg/L as CaCO<sub>3</sub>), following the ADEC criteria formulas <span class="citation" data-cites="adec-aac-70">(<a href="prelim_report.html#ref-adec-aac-70" role="doc-biblioref">Alaska Department of Environmental Conservation 2023b</a>)</span>. The hardness used is capped at <code>r cfg$thresholds$hardness_max_mg_l</code> mg/L as CaCO<sub>3</sub>, as the ADEC criteria manual requires. Only Accepted results are compared. Non-detects are not counted as exceedances. Those input values are themselves preliminary and may change after QA/QC. <strong>No regulatory determination can be made from these data.</strong></p>
+<p>Thresholds for hardness-dependent dissolved metals are computed for each site and date from the measured total calcium and magnesium (hardness = 2.497 x calcium + 4.118 x magnesium, in mg/L as CaCO<sub>3</sub>), following the ADEC criteria formulas <span class="citation" data-cites="adec-aac-70">(<a href="../references.html#ref-adec-aac-70" role="doc-biblioref">Alaska Department of Environmental Conservation 2023b</a>)</span>. The hardness used is capped at <code>r cfg$thresholds$hardness_max_mg_l</code> mg/L as CaCO<sub>3</sub>, as the ADEC criteria manual requires. Only Accepted results are compared. Non-detects are not counted as exceedances. Those input values are themselves preliminary and may change after QA/QC. <strong>No regulatory determination can be made from these data.</strong></p>
 <pre class="{r exceedance-text}"><code>#| output: asis
 by_param &lt;- exceedances |&gt;
   count(characteristic_name, result_sample_fraction, standard_label, name = "n")
@@ -738,48 +738,15 @@ if (length(pr$collaborators) &gt; 0) {
 <p>```````````````````</p>
 </section>
 </div>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
 <div id="ref-adec-aac-80" class="csl-entry" role="listitem">
-Alaska Department of Environmental Conservation. 2023a. <span>“Alaska
-Drinking Water Regulations: 18 <span>AAC</span> 80.”</span> Juneau, AK:
-Alaska Department of Environmental Conservation. <a href="https://dec.alaska.gov/eh/dw/">https://dec.alaska.gov/eh/dw/</a>.
+Alaska Department of Environmental Conservation. 2023a. <span>“Alaska Drinking Water Regulations: 18 <span>AAC</span> 80.”</span> Juneau, AK: Alaska Department of Environmental Conservation. <a href="https://dec.alaska.gov/eh/dw/">https://dec.alaska.gov/eh/dw/</a>.
 </div>
 <div id="ref-adec-aac-70" class="csl-entry" role="listitem">
-———. 2023b. <span>“Alaska Water Quality Standards: 18 <span>AAC</span>
-70.”</span> Juneau, AK: Alaska Department of Environmental Conservation.
-<a href="https://dec.alaska.gov/water/water-quality/standards/">https://dec.alaska.gov/water/water-quality/standards/</a>.
-</div>
-<div id="ref-apha2540d" class="csl-entry" role="listitem">
-American Public Health Association, American Water Works Association,
-and Water Environment Federation. 2017. <em>Standard Methods for the
-Examination of Water and Wastewater, Method 2540 d: Total Suspended
-Solids Dried at 103-105 c</em>. 23rd ed. Washington, DC: American Public
-Health Association.
-</div>
-<div id="ref-hach2100p" class="csl-entry" role="listitem">
-Hach Company. 2004. <em>Portable Turbidimeter Model 2100P Instrument
-Manual (DOC022.52.00641)</em>. 10th ed. Loveland, CO. <a href="https://cdn.hach.com/7FYZVWYB/at/44br2c7hj3xb7cbtrjs6g4tc/DOC0225200641.pdf">https://cdn.hach.com/7FYZVWYB/at/44br2c7hj3xb7cbtrjs6g4tc/DOC0225200641.pdf</a>.
-</div>
-<div id="ref-prep2024" class="csl-entry" role="listitem">
-Piscataqua Region Estuaries Partnership. 2024. <span>“Nitrogen,
-Phosphorus, Suspended Solids, and Dissolved Organic Carbon
-Concentrations in Tributaries to the Great Bay Estuary from
-2020-2023.”</span> University of New Hampshire Scholars’ Repository. <a href="https://scholars.unh.edu/prep/">https://scholars.unh.edu/prep/</a>.
+———. 2023b. <span>“Alaska Water Quality Standards: 18 <span>AAC</span> 70.”</span> Juneau, AK: Alaska Department of Environmental Conservation. <a href="https://dec.alaska.gov/water/water-quality/standards/">https://dec.alaska.gov/water/water-quality/standards/</a>.
 </div>
 <div id="ref-usepa-nrwqc" class="csl-entry" role="listitem">
-U.S. Environmental Protection Agency. 2024. <span>“National Recommended
-Water Quality Criteria: Aquatic Life Criteria Table.”</span> Washington,
-D.C.: U.S. Environmental Protection Agency, Office of Water. <a href="https://www.epa.gov/wqc/national-recommended-water-quality-criteria-aquatic-life-criteria-table">https://www.epa.gov/wqc/national-recommended-water-quality-criteria-aquatic-life-criteria-table</a>.
-</div>
-<div id="ref-epane2013" class="csl-entry" role="listitem">
-U.S. Environmental Protection Agency, Region 1 (New England). 2013.
-<span>“EQADR Supplement: Environmental Quality Assurance Data Review,
-Final Version 0.”</span> <a href="https://www.epa.gov/sites/default/files/2016-04/documents/epa-ne-edr-supplement.pdf">https://www.epa.gov/sites/default/files/2016-04/documents/epa-ne-edr-supplement.pdf</a>.
-</div>
-<div id="ref-ysiproquatro" class="csl-entry" role="listitem">
-YSI Incorporated, a Xylem brand. 2026. <em>ProQuatro Handheld
-Specifications and Sensor Specifications (Specification Sheet
-XA00088-03)</em>. Yellow Springs, OH. <a href="https://www.ysi.com/File%20Library/Documents/Specification%20Sheets/YSI-ProQuatro-Specification-Sheet.pdf">https://www.ysi.com/File%20Library/Documents/Specification%20Sheets/YSI-ProQuatro-Specification-Sheet.pdf</a>.
+U.S. Environmental Protection Agency. 2024. <span>“National Recommended Water Quality Criteria: Aquatic Life Criteria Table.”</span> Washington, D.C.: U.S. Environmental Protection Agency, Office of Water. <a href="https://www.epa.gov/wqc/national-recommended-water-quality-criteria-aquatic-life-criteria-table">https://www.epa.gov/wqc/national-recommended-water-quality-criteria-aquatic-life-criteria-table</a>.
 </div>
 </div>
 

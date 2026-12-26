@@ -547,7 +547,4 @@ if (length(pr$collaborators) > 0) {
 
 ::: {.content-visible when-format="docx"}
 ## References {.unnumbered}
-
-::: {#refs}
-:::
 :::
