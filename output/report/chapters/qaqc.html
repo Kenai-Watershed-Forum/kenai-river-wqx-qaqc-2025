@@ -5870,7 +5870,7 @@ Review functions: where site names, dates and times are enforced
 <td class="num"></td>
 <td></td>
 <td>N</td>
-<td>PROVISIONAL: replace with the reviewed decision before the final render (difference 1.98, limit 0.2)</td>
+<td>Both values are within range of being physically realistic. Variation likley due to minor drift in water flow conditions during site visit</td>
 </tr>
 <tr class="even">
 <td>10000015</td>
@@ -5883,7 +5883,7 @@ Review functions: where site names, dates and times are enforced
 <td class="num">8</td>
 <td>No</td>
 <td>N</td>
-<td>PROVISIONAL: replace with the reviewed decision before the final render (difference 0.205, limit 0.1)</td>
+<td>Both values are within range of a) being physically realistic and b) the project's upper and lower boundaries of previous observations. Variation likely due to minor drift in water flow conditions during site visit</td>
 </tr>
 <tr class="odd">
 <td>10000015</td>
@@ -5896,7 +5896,7 @@ Review functions: where site names, dates and times are enforced
 <td class="num">90.48</td>
 <td>No</td>
 <td>N</td>
-<td>PROVISIONAL: replace with the reviewed decision before the final render (difference 0.35, limit 0.26)</td>
+<td>Both values are within range of a) being physically realistic and b) the project's upper and lower boundaries of previous observations. Variation likely due to minor drift in water flow conditions during site visit</td>
 </tr>
 <tr class="even">
 <td>10000018</td>
@@ -5909,7 +5909,7 @@ Review functions: where site names, dates and times are enforced
 <td class="num"></td>
 <td></td>
 <td>N</td>
-<td>PROVISIONAL: replace with the reviewed decision before the final render (difference 0.515, limit 0.272)</td>
+<td>Both values are within range of a) being physically realistic and b) the project's upper and lower boundaries of previous observations. Variation likely due to minor drift in water flow conditions during site visit</td>
 </tr>
 <tr class="odd">
 <td>10000018</td>
@@ -5922,7 +5922,7 @@ Review functions: where site names, dates and times are enforced
 <td class="num">7.863</td>
 <td>No</td>
 <td>N</td>
-<td>PROVISIONAL: replace with the reviewed decision before the final render (difference 0.195, limit 0.1)</td>
+<td>Both values are within range of a) being physically realistic and b) the project's upper and lower boundaries of previous observations. Variation likely due to minor drift in water flow conditions during site visit</td>
 </tr>
 <tr class="even">
 <td>10000018</td>
@@ -5935,7 +5935,7 @@ Review functions: where site names, dates and times are enforced
 <td class="num">351.2</td>
 <td>No</td>
 <td>N</td>
-<td>PROVISIONAL: replace with the reviewed decision before the final render (difference 0.135, limit 0.0897)</td>
+<td>Both values are within range of a) being physically realistic and b) the project's upper and lower boundaries of previous observations. Variation likely due to minor drift in water flow conditions during site visit</td>
 </tr>
 <tr class="odd">
 <td>10000022</td>
@@ -5948,7 +5948,7 @@ Review functions: where site names, dates and times are enforced
 <td class="num"></td>
 <td></td>
 <td>N</td>
-<td>PROVISIONAL: replace with the reviewed decision before the final render (difference 1.1, limit 0.297)</td>
+<td>Both values are within range of being physically realistic. Variation likley due to minor drift in water flow conditions during site visit</td>
 </tr>
 <tr class="even">
 <td>10000022</td>
@@ -5961,7 +5961,7 @@ Review functions: where site names, dates and times are enforced
 <td class="num">7.863</td>
 <td>No</td>
 <td>N</td>
-<td>PROVISIONAL: replace with the reviewed decision before the final render (difference 0.175, limit 0.1)</td>
+<td>Both values are within range of a) being physically realistic and b) the project's upper and lower boundaries of previous observations. Variation likely due to minor drift in water flow conditions during site visit</td>
 </tr>
 <tr class="odd">
 <td>10000022</td>
@@ -5974,7 +5974,7 @@ Review functions: where site names, dates and times are enforced
 <td class="num">351.2</td>
 <td>No</td>
 <td>N</td>
-<td>PROVISIONAL: replace with the reviewed decision before the final render (difference 0.915, limit 0.113)</td>
+<td>Both values are within range of a) being physically realistic and b) the project's upper and lower boundaries of previous observations. Variation likely due to minor drift in water flow conditions during site visit</td>
 </tr>
 <tr class="even">
 <td>10000023</td>
@@ -5987,7 +5987,7 @@ Review functions: where site names, dates and times are enforced
 <td class="num">208.65</td>
 <td>No</td>
 <td>N</td>
-<td>PROVISIONAL: replace with the reviewed decision before the final render (difference 13.6, limit 1)</td>
+<td>Both values are within range of a) being physically realistic and b) the project's upper and lower boundaries of previous observations. Variation likely due to minor drift in water flow conditions during site visit</td>
 </tr>
 </tbody>
 </table>
@@ -5995,21 +5995,6 @@ Review functions: where site names, dates and times are enforced
 </div>
 </div>
 <p><code>earlier_p05</code> and <code>earlier_p95</code> are the 5th and 95th percentile of the project’s earlier results (Water Quality Portal, current year excluded) for the same characteristic and season (spring January to June, summer July to December), and <code>outside_history</code> says whether the original result is outside that range. This is context for the decision only and never changes a status. WQP holds only uploaded years, and the cells are blank when no earlier result exists. The limit for each pair is in the full pair table.</p>
-<div class="cell" data-original.code="[&quot;# Placeholder decisions (note starts with PROVISIONAL) keep a draft rendering; flag them in the book&quot;,&quot;n_prov <- if (exists(&quot;manual_flags&quot;) &amp;&amp; !is.null(manual_flags) &amp;&amp; &quot;notes&quot; %in% names(manual_flags)) {&quot;,&quot;  sum(grepl(&quot;^PROVISIONAL&quot;, manual_flags$notes))&quot;,&quot;} else 0L&quot;,&quot;if (n_prov > 0) {&quot;,&quot;  cat(&quot;::: {.callout-warning}\n**&quot;, n_prov, &quot; flag decision row(s) in `year_files/&quot;, basename(cfg$flag_decisions_path), &quot;` are PROVISIONAL.** &quot;,&quot;,&quot;      &quot;Replace each with the reviewed Y or N decision before the final render.\n:::\n&quot;, sep = &quot;&quot;)&quot;,&quot;}&quot;]">
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>10 flag decision row(s) in <code>year_files/2025_data_flag_decisions.csv</code> are PROVISIONAL.</strong> Replace each with the reviewed Y or N decision before the final render.</p>
-</div>
-</div>
-</div>
 <p>The full pair table (with the spread of the readings behind each mean) and the within-visit reading-spread table are saved as <code>output/qaqc/tables/q16-in-situ-pairs-all.csv</code> and <code>q16-in-situ-readings.csv</code>.</p>
 <p>MANUAL: yes or no, is any in-situ field data rejected, and why? Route 1: refer to the log above. Route 2: list each reading blanked by hand in the source workbook (date, site, parameter, the value the crew recorded, reason), from the workbook’s General Notes or QC Notes. Route 3: confirm that every reading to be rejected for a field-side reason the pipeline cannot see (for example a meter fault noted on the field sheet) has a Y row in <code>year_files/{year}_data_flag_decisions.csv</code>; then give how many duplicate pairs were decided Y and N, and the reason for each.</p>
 <ul>
@@ -12590,8 +12575,8 @@ Action needed: sampled location differs from the QAPP
 <p>Map of the registered locations used in the export (blue markers); red circles mark where crews actually sample when that differs from the registered location.</p>
 <div class="cell" data-original.code="[&quot;if (knitr::is_html_output()) {&quot;,&quot;  site_check |>&quot;,&quot;    filter(numeric_ok) |>&quot;,&quot;    distinct(monitoring_location_id, lat, lon) |>&quot;,&quot;    leaflet::leaflet() |>&quot;,&quot;    leaflet::addTiles() |>&quot;,&quot;    leaflet::addMarkers(~lon, ~lat,&quot;,&quot;                        popup = ~monitoring_location_id, label = ~monitoring_location_id) |>&quot;,&quot;    leaflet::addCircleMarkers(&quot;,&quot;      data = filter(site_check, sampled_differs),&quot;,&quot;      lng = ~sampled_lon, lat = ~sampled_lat, color = &quot;red&quot;,&quot;,&quot;      label = ~paste(monitoring_location_id, &quot;(sampled location)&quot;))&quot;,&quot;} else {&quot;,&quot;  site_check |> distinct(monitoring_location_id, lat, lon)&quot;,&quot;}&quot;]">
 <div class="cell-output-display">
-<div class="leaflet html-widget html-fill-item" id="htmlwidget-17b0752ae4c6cb1266e8" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-17b0752ae4c6cb1266e8">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"https://openstreetmap.org/copyright/\">OpenStreetMap<\/a>,  <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL<\/a>"}]},{"method":"addMarkers","args":[[60.482318,60.483364,60.550888,60.54368,60.548029,60.502005,60.476634,60.480338,60.489963,60.498284,60.515441,60.481518,60.467517,60.489844,60.481392,60.484622,60.533743,60.489,60.492007,60.53687,60.539279,60.54081],[-151.127053,-151.057656,-151.268417,-151.22294,-151.14324,-151.106973,-151.082099,-151.030847,-150.860982,-150.863121,-150.702069,-150.632498,-150.507789,-150.636905,-150.11502,-149.993955,-151.099258,-149.877,-149.810844,-150.754724,-151.142263,-151.18278],null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],null,null,null,["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[60.48175453,-151.1306816,10,null,null,{"interactive":true,"className":"","stroke":true,"color":"red","weight":5,"opacity":0.5,"fill":true,"fillColor":"red","fillOpacity":0.2},null,null,null,null,"10000020 (sampled location)",{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[60.467517,60.550888],"lng":[-151.268417,-149.810844]}},"evals":[],"jsHooks":[]}</script>
+<div class="leaflet html-widget html-fill-item" id="htmlwidget-564c47bfed971249107c" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-564c47bfed971249107c">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"https://openstreetmap.org/copyright/\">OpenStreetMap<\/a>,  <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL<\/a>"}]},{"method":"addMarkers","args":[[60.482318,60.483364,60.550888,60.54368,60.548029,60.502005,60.476634,60.480338,60.489963,60.498284,60.515441,60.481518,60.467517,60.489844,60.481392,60.484622,60.533743,60.489,60.492007,60.53687,60.539279,60.54081],[-151.127053,-151.057656,-151.268417,-151.22294,-151.14324,-151.106973,-151.082099,-151.030847,-150.860982,-150.863121,-150.702069,-150.632498,-150.507789,-150.636905,-150.11502,-149.993955,-151.099258,-149.877,-149.810844,-150.754724,-151.142263,-151.18278],null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],null,null,null,["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[60.48175453,-151.1306816,10,null,null,{"interactive":true,"className":"","stroke":true,"color":"red","weight":5,"opacity":0.5,"fill":true,"fillColor":"red","fillOpacity":0.2},null,null,null,null,"10000020 (sampled location)",{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[60.467517,60.550888],"lng":[-151.268417,-149.810844]}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>MANUAL: confirm the registered location list in CDX still matches the QAPP and that the map looks right; describe in <code>notes</code> (and here) any place where sampling differed from a registered location (not yet written for this year).</p>

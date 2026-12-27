@@ -856,7 +856,9 @@ MANUAL: interpretation of any dissolved-above-total pairs and the decision ratio
 
 **19.) Are the duplicate sample(s) RPD (Relative Percent Difference) within range described in QAPP? \[MIXED\]**
 
-This is a long question, in three parts. Part 1 sets the rules and shows the automatic results for every laboratory duplicate pair. Part 2 covers the pairs that need a manual Y or N decision, with the evidence for each. Part 3 compares results with the project's earlier Water Quality Portal data, as context only. The MANUAL summary at the end follows the same three parts.
+This is a long question, addressed in three parts.
+
+Part 1 sets the rules and shows the automatic results for every laboratory duplicate pair. Part 2 covers the pairs that need a manual Y or N decision, with the evidence for each. Part 3 compares results with the project's earlier Water Quality Portal data, as context only. The MANUAL summary at the end follows the same three parts.
 
 **Part 1 of 3: Rules and automatic results.**
 
