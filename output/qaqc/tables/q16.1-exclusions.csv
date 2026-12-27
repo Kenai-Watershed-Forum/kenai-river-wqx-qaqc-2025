@@ -1,0 +1,5 @@
+route,monitoring_location_id,activity_start_date,parameter,value,reason
+1 Removed at ingest,10000031,2025-04-30,DO,27.45,DO above 20 mg/L
+1 Removed at ingest,10000031,2025-04-30,DO,32.5,DO above 20 mg/L
+1 Removed at ingest,10000424,2025-04-30,DO,27.5,DO above 20 mg/L
+1 Removed at ingest,10000424,2025-04-30,DO,29.2,DO above 20 mg/L

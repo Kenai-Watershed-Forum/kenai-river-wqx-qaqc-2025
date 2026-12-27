@@ -103,21 +103,27 @@ rpd_failure_rejections <- function(export_dat, reason_pattern = "Field duplicate
 read_wqp_history <- function(cache_path, organization_id, characteristic_names) {
   characteristic_names <- unique(characteristic_names)
   if (length(characteristic_names) == 0) return(NULL)
+  cached <- NULL
   if (file.exists(cache_path)) {
-    h <- utils::read.csv(cache_path, check.names = FALSE, colClasses = "character")
-    if (all(characteristic_names %in% h$CharacteristicName)) return(h)
+    cached <- utils::read.csv(cache_path, check.names = FALSE, colClasses = "character")
+    if (all(characteristic_names %in% cached$CharacteristicName)) return(cached)
   }
+  # Several questions read the same cache with different characteristics (Q16 in-situ, Q19 lab),
+  # so only the missing ones are downloaded and appended; a download never discards the cache.
+  missing_names <- setdiff(characteristic_names, cached$CharacteristicName)
   if (!requireNamespace("dataRetrieval", quietly = TRUE)) {
-    message("read_wqp_history: no cache at ", cache_path, " and dataRetrieval is not installed")
-    return(NULL)
+    message("read_wqp_history: ", length(missing_names), " characteristic(s) not cached at ",
+            cache_path, " and dataRetrieval is not installed")
+    return(cached)
   }
   h <- tryCatch(
     suppressMessages(dataRetrieval::readWQPdata(
-      organization = organization_id, characteristicName = characteristic_names,
+      organization = organization_id, characteristicName = missing_names,
       ignore_attributes = TRUE)),
     error = function(e) { message("read_wqp_history: download failed: ", conditionMessage(e)); NULL })
-  if (is.null(h) || nrow(h) == 0) return(NULL)
+  if (is.null(h) || nrow(h) == 0) return(cached)
   h[] <- lapply(h, as.character)
+  if (!is.null(cached)) h <- dplyr::bind_rows(cached, h)
   dir.create(dirname(cache_path), recursive = TRUE, showWarnings = FALSE)
   utils::write.csv(h, cache_path, row.names = FALSE)
   h
@@ -240,4 +246,34 @@ summarise_history_range <- function(rpd_pairs, export_dat, history, year, organi
     select(characteristic_name, sample_fraction, season, unit, earlier_n, earlier_median,
            earlier_p05, earlier_p95, current_n, current_median, current_outside_p05_p95) |>
     arrange(characteristic_name, sample_fraction, season)
+}
+
+# Adds the project's earlier range to a table of current-year results (used by Q16 for in-situ
+# duplicate pairs). For each row, the 5th and 95th percentile of the earlier primary results for
+# the same characteristic, unit and season (spring January to June, summer July to December;
+# the current year and non-primary activity types are excluded), and whether the row's value
+# lies outside that range. The sample fraction is ignored (in-situ results have none that
+# matters). Context only: it never changes a status. Rows without history (no WQP data, other
+# unit, no earlier results for the season) get NA in all three columns.
+# df needs activity_start_date, characteristic_name, unit and the column named by `value_col`.
+add_history_range <- function(df, history, year, organization_id, value_col = "result_orig") {
+  df$earlier_p05 <- NA_real_
+  df$earlier_p95 <- NA_real_
+  df$outside_history <- NA_character_
+  if (is.null(history) || nrow(history) == 0 || nrow(df) == 0) return(df)
+  h <- prep_wqp_history(history, year, organization_id)
+  h <- h[h$kind == "primary" & !is.na(h$value), , drop = FALSE]
+  season <- ifelse(as.integer(format(as.Date(df$activity_start_date), "%m")) <= 6,
+                   "spring", "summer")
+  for (i in seq_len(nrow(df))) {
+    v <- h$value[h$characteristic_name == df$characteristic_name[i] &
+                   h$unit %in% df$unit[i] & h$season == season[i]]
+    if (length(v) == 0) next
+    q <- unname(stats::quantile(v, c(0.05, 0.95)))
+    df$earlier_p05[i] <- q[1]
+    df$earlier_p95[i] <- q[2]
+    x <- df[[value_col]][i]
+    if (!is.na(x)) df$outside_history[i] <- if (x < q[1] || x > q[2]) "Yes" else "No"
+  }
+  df
 }
