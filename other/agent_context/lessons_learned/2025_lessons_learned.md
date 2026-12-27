@@ -455,3 +455,15 @@ The decisions table was merged into the pairs table (`q16-in-situ-pairs` now car
 **Template port:** copy the helper and the `q16-pairs-data` history lines; add a test for `add_history_range()` (invented values: range, outside flag, no-history row, unit mismatch).
 
 **Addendum to L2025-18 (2026-12-27): no historic dissolved oxygen records on WQP.** A direct query of the Water Quality Portal for organization `KENAI_WQX` returned 0 records for "Dissolved oxygen (DO)" and 0 for "Dissolved oxygen saturation" and "Oxygen". The same organization has pH, water temperature, specific conductance and turbidity (cached years 2000 to 2013 and 2021). This is unexpected for a project that measures DO each season, so it is an open question, not a finding. To investigate: (1) whether earlier years measured DO at all and where those results are kept (field sheets, YSI workbooks, an older database); (2) whether DO was uploaded under another organization ID, project or characteristic name; (3) whether DO was never submitted to WQX; (4) how the 2025 DO results will be reviewed without a historic range until then. Consequence in the pipeline: DO pairs in Q16 have blank `earlier_p05`, `earlier_p95` and `outside_history`, and every render re-queries WQP for DO because nothing is cached for it (harmless, but it needs internet access; it is tolerated offline). Not yet discussed with the user: whether to back-fill historic DO from project files.
+
+## L2025-19: Q19 MANUAL answer written to the three-part structure (2026-12-27)
+
+**Change (`chapters/qaqc.qmd`, text only; no code changed):** the year-specific Q19 answer now has one bullet per part. Part 1: pair counts under both rules and which characteristics failed automatically (only TSS, which does not reject). Part 2: the one pair that needed a decision (dissolved lead, Y) with its evidence. Part 3: earlier-results context for TSS and for dissolved lead. The earlier draft had no lead entry in Part 3.
+
+**Decisions recorded:**
+
+- The lead Y rests on Q19 evidence only (RPD, field blanks, batch lab QC, no total lead to verify the detect). The Q19 text says so; other questions (for example dissolved lead in the dissolved metals field blanks, Q42) may add other reasons to doubt a high lead result, and those are assessed there.
+- Earlier results do not show that the 20% limit is unusually strict for lead; no QAPP recommendation is made for lead (only TSS has one, see `topics/qapp_revision_notes.md`).
+- `summarise_rpd_history()` drops non-detects (they have no WQP value), so the earlier lead pairs are detect-versus-detect pairs only and are not comparable to the 2025 detect-versus-non-detect pair. The answer states this.
+
+**Template port:** none needed beyond L2025-11 and L2025-14. Year-specific numbers stay in the year repo.

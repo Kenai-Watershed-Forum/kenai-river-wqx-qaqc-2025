@@ -858,11 +858,21 @@ MANUAL: interpretation of any dissolved-above-total pairs and the decision ratio
 
 This is a long question, addressed in three parts.
 
-Part 1 sets the rules and shows the automatic results for every laboratory duplicate pair. Part 2 covers the pairs that need a manual Y or N decision, with the evidence for each. Part 3 compares results with the project's earlier Water Quality Portal data, as context only. The MANUAL summary at the end follows the same three parts.
+- Part 1 sets the rules and shows the automatic results for every laboratory duplicate pair.
+
+- Part 2 covers the pairs that need a manual Y or N decision, with the evidence for each.
+
+- Part 3 compares results with the project's earlier Water Quality Portal data, as context only.
 
 **Part 1 of 3: Rules and automatic results.**
 
-Each field duplicate pair is assessed under two rules side by side (`assess_rpd()`): QAPP v3, which governs this project, and ADEC 2026 guidance. A non-detect counts as 0. These rules cover laboratory results; in-situ field duplicates have no RPD rule and are assessed in Q16.
+Each field duplicate pair is assessed under two rules side by side (`assess_rpd()`):
+
+1.  QAPP v3, which governs this project, and
+
+2.  ADEC 2026 guidance.
+
+A non-detect counts as 0. These rules cover laboratory results; in-situ field duplicates have no RPD rule and are assessed in Q16.
 
 |   | QAPP v3 | ADEC 2026 |
 |------------------------|------------------------|------------------------|
@@ -881,7 +891,9 @@ Two project decisions, both noted for the next QAPP revision (`topics/qapp_revis
 
 - Fecal coliform has no precision criterion, so its pairs show the RPD with the status "No criterion" and never reject.
 
-- A suspended solids pair is assessed against 5% and shows "Fail" when it exceeds it, but a fail does not reject. The 5% limit is the Standard Methods 2540 D criterion for laboratory duplicates [@apha2540d], so it excludes field sampling variability. The method's own precision data give a coefficient of variation of 33% at 15 mg/L, so low-concentration field duplicates cannot be expected to meet it. Other programs use 20% to 30% for field duplicates [@prep2024; @epane2013].
+- A suspended solids pair is assessed against 5% and shows "Fail" when it exceeds it, but a fail does not reject.
+
+  - Rationale: the 5% limit is the Standard Methods 2540 D criterion for laboratory duplicates [@apha2540d], so it is not descriptive of field sampling variability. The method's own precision data give a coefficient of variation of 33% at 15 mg/L, so low-concentration field duplicates cannot be expected to meet it. Other programs use 20% to 30% for field duplicates [@prep2024; @epane2013].
 
 What a result does to the data:
 
@@ -996,9 +1008,11 @@ Data are read from `data/wqx_downloads/results/results.csv`, downloaded with `da
 
 MANUAL: summarize the outcome, part by part. Part 1: the counts and, for each characteristic that failed automatically, whether it rejects. Part 2: for each pair that needed a decision, the evidence and the reason for Y or N. Part 3: for each characteristic that failed automatically, whether earlier project results suggest the limit is unusually strict for this project (a candidate for the next QAPP revision).
 
-- **Outcome: of 60 laboratory field duplicate pairs in 2025, 10 passed both rules and 5 failed both: one dissolved lead pair and all four total suspended solids (TSS) pairs. Seven passed only under ADEC 2026 (not evaluable under QAPP v3), 34 were not evaluable under either rule, and the 4 fecal coliform pairs have no criterion. The two dissolved lead results are Rejected by manual decision (see Q21); the TSS results are not rejected (see below).**
+- **Part 1 (rules and automatic results). Of 60 laboratory field duplicate pairs in 2025, 10 passed both rules and 5 failed both: one dissolved lead pair and all four total suspended solids (TSS) pairs. Seven passed only under ADEC 2026 (not evaluable under QAPP v3, both results above the LOQ but under 2x the LOQ), 34 were not evaluable under either rule, and the 4 fecal coliform pairs have no criterion. Only TSS failed automatically (both results above the LOQ), and under the project exception it does not reject. The dissolved lead pair has one result below the LOQ, so it waited on a manual decision (Part 2). No other characteristic failed.**
 
-- **Dissolved lead (10000015, 7/23/2025). The original was 7.36 ug/L and the duplicate was a non-detect (LOQ 2 ug/L). The pair fails both rules (RPD 200%, an artifact of counting the non-detect as 0), so a decision was needed. Evidence:**
+  - **TSS: all four pairs exceeded the 5% limit (RPD 20% to 136%, at 1.3 to 22 mg/L). None of the 8 results is rejected on this basis. A TSS result can still be Rejected for other reasons, such as a laboratory blank fail (Q20).**
+
+- **Part 2 (pairs that needed a decision). One pair: dissolved lead (10000015, 7/23/2025). The original was 7.36 ug/L and the duplicate was a non-detect (LOQ 2 ug/L). The pair fails both rules (RPD 200%, an artifact of counting the non-detect as 0). Evidence:**
 
   - **Field blanks: both dissolved lead blanks collected that day were non-detects.**
 
@@ -1006,19 +1020,13 @@ MANUAL: summarize the outcome, part by part. Part 1: the counts and, for each ch
 
   - **Other evidence: this was the only detection among 32 dissolved lead results in 2025, and total lead was not measured, so the detection could not be verified.**
 
-  - **Decision: Y, both results Rejected. The checks show no sign of contamination, but they cannot show which result is correct, and a single unverified detection was not accepted. Possible causes are contamination of one bottle or particulate carryover through the filter; the data cannot distinguish them.**
+  - **Decision: Y, both results Rejected (see Q21). The checks show no sign of contamination, but they cannot show which result is correct, and a single unverified detection was not accepted. Possible causes are contamination of one bottle or particulate carryover through the filter; the data cannot distinguish them. This decision rests on the duplicate evidence in Q19 alone; other questions (for example the field blank review in Q42) may give further reasons to doubt a result, and are assessed there.**
 
-- **TSS. All four pairs exceeded the 5% limit (RPD 20% to 136%, at 1.3 to 22 mg/L). Under the project exception above, none of the 8 results is rejected on this basis. Reasoning:**
+- **Part 3 (earlier project results, context only; no status was changed by it).**
 
-  - **The 5% limit is a laboratory-duplicate criterion and is hard to meet at low concentration.**
+  - **TSS: earlier project duplicates met 5% in 4 of 29 pairs (median RPD 13.5%, maximum 154%), yet all 34 earlier replicate results on the Water Quality Portal carry status Accepted or Final. Rejecting 2025 TSS pairs would apply a stricter standard than earlier years. The 2025 pairs are within the earlier range of concentrations (5 of 41 detected results outside the 5th to 95th percentile), although the 2025 median RPD (45%) is higher than the earlier median. The 5% limit is a laboratory-duplicate criterion and is hard to meet at low concentration. Recommendation: the next QAPP revision should state a field duplicate limit for TSS.**
 
-  - **Earlier project duplicates met 5% in 4 of 29 pairs (median RPD 13.5%, maximum 154%), yet all 34 earlier replicate results on the Water Quality Portal carry status Accepted or Final. Rejecting 2025 TSS pairs would apply a stricter standard than earlier years.**
-
-  - **The 2025 pairs are within the earlier range of concentrations (5 of 41 detected results outside the 5th to 95th percentile), although the 2025 median RPD (45%) is higher than the earlier median.**
-
-  - **Recommendation: the next QAPP revision should state a field duplicate limit for TSS.**
-
-  - **This exception applies only to the field duplicate rule. A TSS result can still be Rejected for other reasons, such as a laboratory blank fail (Q20).**
+  - **Dissolved lead: earlier project duplicates met 20% in 1 of 6 pairs (median RPD 29.9%, maximum 68.2%), so the limit was often exceeded before 2025 as well, at low concentrations. The 2025 RPD (200%) is above every earlier pair, but it comes from a detect against a non-detect, and the earlier pairs exclude non-detects (they have no value on the Water Quality Portal), so the two are not directly comparable. The 7.36 ug/L detection is inside the earlier summer 5th to 95th percentile (0.11 to 66.85 ug/L), although well above the earlier median (0.42 ug/L). The history does not show that the limit is unusually strict for lead, and no QAPP change is recommended on this basis.**
 
 <br>
 
