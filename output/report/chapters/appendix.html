@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Appendix A — Appendix: Decision Rules and Rationale – Kenai River Baseline Water Quality Project Data QA/QC 2025 [DRAFT IN PROGRESS]</title>
+<title>Appendix A — Appendix: Supporting Detail – Kenai River Baseline Water Quality Project Data QA/QC 2025 [DRAFT IN PROGRESS]</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -54,7 +54,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -101,6 +121,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -113,7 +162,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/appendix.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/appendix.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Appendix: Decision Rules and Rationale</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/appendix.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/appendix.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Appendix: Supporting Detail</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -229,7 +278,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appendix.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Appendix: Decision Rules and Rationale</span></span></a>
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Appendix: Supporting Detail</span></span></a>
   </div>
 </li>
       </ul>
@@ -246,14 +295,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#app-q20" id="toc-app-q20" class="nav-link active" data-scroll-target="#app-q20"><span class="header-section-number">A.1</span> Q20: Laboratory QC rules</a>
+  <li><a href="#app-q03" id="toc-app-q03" class="nav-link active" data-scroll-target="#app-q03"><span class="header-section-number">A.1</span> Q3: Field duplicate frequency</a>
   <ul class="collapse">
-  <li><a href="#app-q20-outcome" id="toc-app-q20-outcome" class="nav-link" data-scroll-target="#app-q20-outcome"><span class="header-section-number">A.1.1</span> Outcome per record</a></li>
-  <li><a href="#app-q20-scope" id="toc-app-q20-scope" class="nav-link" data-scroll-target="#app-q20-scope"><span class="header-section-number">A.1.2</span> What a failed record rejects</a></li>
-  <li><a href="#app-q20-blanks" id="toc-app-q20-blanks" class="nav-link" data-scroll-target="#app-q20-blanks"><span class="header-section-number">A.1.3</span> Blank rules</a></li>
-  <li><a href="#app-q20-llqc" id="toc-app-q20-llqc" class="nav-link" data-scroll-target="#app-q20-llqc"><span class="header-section-number">A.1.4</span> Low-level quantitation checks (LLQC)</a></li>
-  <li><a href="#app-q20-scans" id="toc-app-q20-scans" class="nav-link" data-scroll-target="#app-q20-scans"><span class="header-section-number">A.1.5</span> SGS dissolved metals scans</a></li>
-  <li><a href="#app-q20-components" id="toc-app-q20-components" class="nav-link" data-scroll-target="#app-q20-components"><span class="header-section-number">A.1.6</span> Nitrate and nitrite component rows</a></li>
+  <li><a href="#app-q03-frequency" id="toc-app-q03-frequency" class="nav-link" data-scroll-target="#app-q03-frequency"><span class="header-section-number">A.1.1</span> Counting unit</a></li>
+  </ul></li>
+  <li><a href="#app-q04" id="toc-app-q04" class="nav-link" data-scroll-target="#app-q04"><span class="header-section-number">A.2</span> Q4: Completeness and site labels</a>
+  <ul class="collapse">
+  <li><a href="#app-q04-source" id="toc-app-q04-source" class="nav-link" data-scroll-target="#app-q04-source"><span class="header-section-number">A.2.1</span> Source assignment and the received count</a></li>
+  <li><a href="#app-q04-labels" id="toc-app-q04-labels" class="nav-link" data-scroll-target="#app-q04-labels"><span class="header-section-number">A.2.2</span> Site label mapping</a></li>
+  </ul></li>
+  <li><a href="#app-q09" id="toc-app-q09" class="nav-link" data-scroll-target="#app-q09"><span class="header-section-number">A.3</span> Q9: Where site names, dates and times are enforced</a>
+  <ul class="collapse">
+  <li><a href="#app-q09-enforcement" id="toc-app-q09-enforcement" class="nav-link" data-scroll-target="#app-q09-enforcement"><span class="header-section-number">A.3.1</span> Enforcement stages</a></li>
+  </ul></li>
+  <li><a href="#app-q16" id="toc-app-q16" class="nav-link" data-scroll-target="#app-q16"><span class="header-section-number">A.4</span> Q16: In-situ results</a>
+  <ul class="collapse">
+  <li><a href="#app-q16-tolerances" id="toc-app-q16-tolerances" class="nav-link" data-scroll-target="#app-q16-tolerances"><span class="header-section-number">A.4.1</span> Duplicate screening limits</a></li>
+  <li><a href="#app-q16-history" id="toc-app-q16-history" class="nav-link" data-scroll-target="#app-q16-history"><span class="header-section-number">A.4.2</span> Earlier project range</a></li>
+  </ul></li>
+  <li><a href="#app-q17" id="toc-app-q17" class="nav-link" data-scroll-target="#app-q17"><span class="header-section-number">A.5</span> Q17: Wastewater plant receipt times</a>
+  <ul class="collapse">
+  <li><a href="#app-q17-swwtp" id="toc-app-q17-swwtp" class="nav-link" data-scroll-target="#app-q17-swwtp"><span class="header-section-number">A.5.1</span> Chain of custody workbook</a></li>
+  </ul></li>
+  <li><a href="#app-q18" id="toc-app-q18" class="nav-link" data-scroll-target="#app-q18"><span class="header-section-number">A.6</span> Q18: Dissolved and total fractions</a>
+  <ul class="collapse">
+  <li><a href="#app-q18-fractions" id="toc-app-q18-fractions" class="nav-link" data-scroll-target="#app-q18-fractions"><span class="header-section-number">A.6.1</span> How fractions are identified</a></li>
+  </ul></li>
+  <li><a href="#app-q19" id="toc-app-q19" class="nav-link" data-scroll-target="#app-q19"><span class="header-section-number">A.7</span> Q19: Duplicate RPD</a>
+  <ul class="collapse">
+  <li><a href="#app-q19-tss" id="toc-app-q19-tss" class="nav-link" data-scroll-target="#app-q19-tss"><span class="header-section-number">A.7.1</span> Suspended solids limit</a></li>
+  <li><a href="#app-q19-history" id="toc-app-q19-history" class="nav-link" data-scroll-target="#app-q19-history"><span class="header-section-number">A.7.2</span> Earlier results context</a></li>
+  </ul></li>
+  <li><a href="#app-q20" id="toc-app-q20" class="nav-link" data-scroll-target="#app-q20"><span class="header-section-number">A.8</span> Q20: Laboratory QC</a>
+  <ul class="collapse">
+  <li><a href="#app-q20-llqc" id="toc-app-q20-llqc" class="nav-link" data-scroll-target="#app-q20-llqc"><span class="header-section-number">A.8.1</span> LLQC screen: basis and precedence</a></li>
+  <li><a href="#app-q20-scans" id="toc-app-q20-scans" class="nav-link" data-scroll-target="#app-q20-scans"><span class="header-section-number">A.8.2</span> SGS dissolved metals scans</a></li>
+  <li><a href="#app-q20-components" id="toc-app-q20-components" class="nav-link" data-scroll-target="#app-q20-components"><span class="header-section-number">A.8.3</span> Nitrate and nitrite component rows</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -261,9 +338,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/appendix.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/appendix.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Appendix: Decision Rules and Rationale</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/appendix.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/appendix.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Appendix: Supporting Detail</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Appendix A — Appendix: Decision Rules and Rationale</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">Appendix A — Appendix: Supporting Detail</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -280,60 +357,148 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This appendix holds the logic and rationale behind QA/QC questions, for readers who want to know how a decision was made. It reports no results: counts, tables and findings stay in the question’s own section of the <a href="../chapters/qaqc.html">QA/QC chapter</a>. Settings that come from <code>config.yml</code> are printed from the file, so the text follows the current configuration.</p>
-<p>Each section is named for the question it supports. A section covers rules, sources, assumptions and limitations. Project conventions that are not QAPP rules are labelled as such and listed in <code>other/agent_context/topics/qapp_revision_notes.md</code> for the next QAPP revision.</p>
-<section id="app-q20" class="level2" data-number="A.1">
-<h2 data-number="A.1" class="anchored" data-anchor-id="app-q20"><span class="header-section-number">A.1</span> Q20: Laboratory QC rules</h2>
-<p>The laboratory QC records (blanks, laboratory control and fortified samples, matrix spikes and duplicates, calibration checks, surrogates) are assessed by <code>assess_lab_qc()</code> against the limits the laboratory reports with each record. No limits are hardcoded, with one exception: the LLQC screen below.</p>
-<section id="app-q20-outcome" class="level3" data-number="A.1.1">
-<h3 data-number="A.1.1" class="anchored" data-anchor-id="app-q20-outcome"><span class="header-section-number">A.1.1</span> Outcome per record</h3>
-<ul>
-<li>Fail: any applicable check fails.</li>
-<li>Pass: at least one check passes and none fail.</li>
-<li>Not evaluable: otherwise, including a missing limit. These records never reject results.</li>
-</ul>
+<p>This appendix holds supporting detail for QA/QC questions that is useful for a reviewer or maintainer but not needed to follow the <a href="../chapters/qaqc.html">QA/QC chapter</a>: sources, precedence rules, vendor data quirks and limitations. It reports no results; findings, tables and decisions stay in each question’s own section. Settings from <code>config.yml</code> are printed from the file.</p>
+<section id="app-q03" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="app-q03"><span class="header-section-number">A.1</span> Q3: Field duplicate frequency</h2>
+<section id="app-q03-frequency" class="level3" data-number="A.1.1">
+<h3 data-number="A.1.1" class="anchored" data-anchor-id="app-q03-frequency"><span class="header-section-number">A.1.1</span> Counting unit</h3>
+<p>The frequency table counts a sample as one site-event (one site on one sampling event, whatever the number of analytes). <code>primary_sites</code> is the number of sites with primary results and <code>duplicate_sites</code> the number of sites with a field duplicate. <code>min_required</code> is the minimum fraction (<code>qc: duplicate_min_fraction</code> in <code>config.yml</code>) times <code>primary_sites</code>, rounded up. The unit of “samples” is an interpolation of QAPP section B.5, which is also inconsistent on how many replicates are required per event (see <code>topics/qapp_revision_notes.md</code>).</p>
 </section>
-<section id="app-q20-scope" class="level3" data-number="A.1.2">
-<h3 data-number="A.1.2" class="anchored" data-anchor-id="app-q20-scope"><span class="header-section-number">A.1.2</span> What a failed record rejects</h3>
-<p>A failed record rejects sample results through <code>assign_qc_status()</code>, by scope. A QC record is linked to a sample result when the analytical batch IDs are equal or the prep batch IDs are equal (non-missing IDs only). A record with no batch ID, such as a field meter result, is never matched by the batch and blank scopes.</p>
-<ul>
-<li>Batch controls (LCS, LCSD, CCV, ICV and similar): every result in the same batch with the same laboratory, method, analyte and fraction.</li>
-<li>Blanks: detected results in the same batch, method, analyte and fraction that are below 5 times the blank result. The multiple is the <code>blank_multiple</code> setting in <code>config.yml</code>. It is a project convention; the QAPP does not state one.</li>
-<li>Matrix spikes and duplicates: the parent sample only. A matrix spike failure with passing batch controls is matrix-specific, so it does not reject the batch.</li>
-<li>Surrogates on a field sample: all results of that laboratory sample with the same method.</li>
-</ul>
-<p>“Rejected” is the project team’s own designation: the result still goes to WQX, clearly marked.</p>
 </section>
-<section id="app-q20-blanks" class="level3" data-number="A.1.3">
-<h3 data-number="A.1.3" class="anchored" data-anchor-id="app-q20-blanks"><span class="header-section-number">A.1.3</span> Blank rules</h3>
-<p>Two rules are applied side by side; only the QAPP rule sets the record’s result.</p>
-<ul>
-<li>QAPP v3 (primary): any detection above the detection limit fails.</li>
-<li>ADEC 2026: a result at or above the LOQ fails. It is reported so that the project can see how the two rules would differ; it does not reject anything.</li>
-</ul>
+<section id="app-q04" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="app-q04"><span class="header-section-number">A.2</span> Q4: Completeness and site labels</h2>
+<section id="app-q04-source" class="level3" data-number="A.2.1">
+<h3 data-number="A.2.1" class="anchored" data-anchor-id="app-q04-source"><span class="header-section-number">A.2.1</span> Source assignment and the received count</h3>
+<p>Each planned analyte is assigned to the source (laboratory or field instrument) that reported its results. Analytes are organized in groups (for example the metals, or the nutrients), and every analyte in a group normally comes from the same source. If a planned analyte has no results at all, there is no report to read its source from, so the check assumes it was to come from the source that reported the other analytes in its group, and a missing analyte is counted against that source. If no analyte in the group has results either, the source cannot be inferred and <code>(no lab identified)</code> appears.</p>
+<p>For each planned analyte, site, sample type and season (one cell), <code>planned</code> is the number of results the plan expects and <code>received</code> is the number of results in the data, capped at <code>planned</code>, so extra results never offset a missing one. The tables sum these over the grouping shown.</p>
+<p><span class="math display">\[\text{received (capped)} = \min(\text{results in data},\ \text{planned}) \qquad \text{pct\_received} = 100 \times \frac{\text{received (capped)}}{\text{planned}}\]</span></p>
 </section>
-<section id="app-q20-llqc" class="level3" data-number="A.1.4">
-<h3 data-number="A.1.4" class="anchored" data-anchor-id="app-q20-llqc"><span class="header-section-number">A.1.4</span> Low-level quantitation checks (LLQC)</h3>
-<p>An LLQC is a control sample spiked near the LOQ. It is a QC sample, not an analysis method; the “low-level” metals scan SGS offers is a separate analysis method (see the next section).</p>
-<p><strong>Why a screen.</strong> SGS delivers LLQC records without acceptance limits, and the QAPP is silent on LLQC limits. The record’s <code>qc_result</code> is therefore “Not evaluable” and it never rejects results. The records are still screened, report only, in the <code>llqc_screen</code> column, so an unusual recovery is visible to a reviewer.</p>
-<p><strong>The window.</strong> The screen is a recovery between 50 and 150 % (<code>config.yml</code>, <code>qc: llqc_screen_low</code> and <code>llqc_screen_high</code>). It is a project choice, not a QAPP limit. It follows EPA drinking water practice for a fortified blank at or near the minimum reporting level (EPA, UCMR 4 Laboratory Approval Requirements and Information Document; Standard Methods 6020 QA/QC; EPA Method 533). It is used because the project analyzes by EPA Method 200.8 under an EPA-approved QAPP. EPA Method 200.8 itself has no near-LOQ check, so the window is borrowed practice. Stricter windows exist (for example 80 to 120 % in some data validation guidance) and were not chosen.</p>
-<p><strong>Precedence.</strong> Limits on the laboratory record come first, then a matching row in <code>reference/llqc_limits.csv</code> (method and analyte), then the project window. The column <code>llqc_screen_basis</code> shows which applied. Add rows to <code>llqc_limits.csv</code> if the laboratory supplies its own limits.</p>
-<p><strong>Spikes below the LOQ.</strong> A spike below its LOQ is not assessed. A recovery near zero there usually means the spike was not detected, not that the laboratory performed poorly. This is an inference from the spike amounts that the laboratory should confirm.</p>
-<p><strong>Limitations.</strong> The cited practice comes from drinking water programs, not surface water monitoring; the sources were read as summaries and the tables should be checked before quoting specific values.</p>
+<section id="app-q04-labels" class="level3" data-number="A.2.2">
+<h3 data-number="A.2.2" class="anchored" data-anchor-id="app-q04-labels"><span class="header-section-number">A.2.2</span> Site label mapping</h3>
+<p>Laboratories label samples differently (a river-mile and site name, a river mile only, or a location ID). The ingest step maps every label to a <code>monitoring_location_id</code> through the laboratory’s matching table, and an unmapped label stops the run. <code>label_rm_agrees</code> compares a river mile written in the label with the mapped site’s river mile. A label naming two river miles, such as a trip blank, agrees when either matches.</p>
 </section>
-<section id="app-q20-scans" class="level3" data-number="A.1.5">
-<h3 data-number="A.1.5" class="anchored" data-anchor-id="app-q20-scans"><span class="header-section-number">A.1.5</span> SGS dissolved metals scans</h3>
-<p>SGS offers two EPA 200.8 dissolved metals scans: a standard scan and a low-level scan. According to the laboratory (project manager email, 2026-08-24), the only QC difference is that the low-level scan has no LLQC, so no LLQC is expected when it is used. The scans differ in reporting limits; the limits are listed in <code>reference/sgs_dissolved_metals_limits.csv</code> and the laboratory’s sheet is linked from Q8. The general QC limits on the laboratory’s sheet are those of the standard scan; they are not LLQC limits.</p>
-<p>The sheet defines the LOD as 0.75 times the LOQ, whereas the QAPP and an earlier laboratory note use one half. Compare a result’s reporting limits with the QAPP using the laboratory’s own definitions.</p>
 </section>
-<section id="app-q20-components" class="level3" data-number="A.1.6">
-<h3 data-number="A.1.6" class="anchored" data-anchor-id="app-q20-components"><span class="header-section-number">A.1.6</span> Nitrate and nitrite component rows</h3>
-<p>SGS reports each nitrate/nitrite QC record as three rows: Nitrate and Nitrite component rows, and the reported Total Nitrate/Nitrite-N row. In the laboratory file the component rows have an empty <code>analyte</code> and carry the component name in the <code>cas_number</code> column. <code>ingest_sgs()</code> copies the name into <code>analyte</code> when it is empty and <code>cas_number</code> is “Nitrate” or “Nitrite”, so the rows are distinguishable in the QC tables. A single failing blank can therefore appear as a component row and a total row.</p>
-<p>The component rows do not change which results are rejected. <code>assign_qc_status()</code> matches a QC record to sample results by analyte, and sample results are reported only as the total, so a component row matches no sample result; the total row does the rejecting.</p>
+<section id="app-q09" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="app-q09"><span class="header-section-number">A.3</span> Q9: Where site names, dates and times are enforced</h2>
+<section id="app-q09-enforcement" class="level3" data-number="A.3.1">
+<h3 data-number="A.3.1" class="anchored" data-anchor-id="app-q09-enforcement"><span class="header-section-number">A.3.1</span> Enforcement stages</h3>
+<p>Site names and dates are not left to a visual check alone. The pipeline enforces them at several stages.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>What it enforces</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Label mapping</td>
+<td>Every sample label from a laboratory file maps to a <code>monitoring_location_id</code> through the lab’s matching table (<code>sgs_site_names_matching_table.xlsx</code>) or the label mapping in <code>config.yml</code>. An unmapped label stops the run.</td>
+<td><code>functions/ingest_*.R</code></td>
+</tr>
+<tr class="even">
+<td>Data contract</td>
+<td>IDs are bare digits and exist in <code>reference/baseline_sites.csv</code>; the site code agrees with the reference river mile and mainstem or tributary class; collection dates fall on the configured sampling dates and in the configured year; run and receipt dates are not before the collection date. Errors stop the run.</td>
+<td><code>check_dat_contract()</code></td>
+</tr>
+<tr class="odd">
+<td>Label audit</td>
+<td>A river mile written in a lab’s label is compared with the mapped site (Q4).</td>
+<td><code>audit_site_labels()</code></td>
+</tr>
+<tr class="even">
+<td>Plan comparison</td>
+<td>Collection dates and sites are compared with the plan (Q2, Q23).</td>
+<td><code>check_sampling_dates()</code>, <code>check_site_coverage()</code></td>
+</tr>
+<tr class="odd">
+<td>Export guard</td>
+<td>Upload IDs carry no <code>KENAI_WQX-</code> prefix and match the registered stations (Q28).</td>
+<td><code>check_cdx_ids()</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="app-q16" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="app-q16"><span class="header-section-number">A.4</span> Q16: In-situ results</h2>
+<section id="app-q16-tolerances" class="level3" data-number="A.4.1">
+<h3 data-number="A.4.1" class="anchored" data-anchor-id="app-q16-tolerances"><span class="header-section-number">A.4.1</span> Duplicate screening limits</h3>
+<p>In-situ duplicate pairs are screened as an absolute difference against the meter manufacturer’s stated accuracy at the original’s reading. The limits are in <code>reference/in_situ_tolerances.csv</code>, taken from the YSI ProQuatro specification sheet <span class="citation" data-cites="ysiproquatro">(<a href="references.html#ref-ysiproquatro" role="doc-biblioref">YSI Incorporated 2026</a>)</span> and the Hach 2100P manual <span class="citation" data-cites="hach2100p">(<a href="references.html#ref-hach2100p" role="doc-biblioref">Hach Company 2004</a>)</span>. This is a project interpolation, not a QAPP criterion (<code>topics/qapp_revision_notes.md</code>).</p>
+</section>
+<section id="app-q16-history" class="level3" data-number="A.4.2">
+<h3 data-number="A.4.2" class="anchored" data-anchor-id="app-q16-history"><span class="header-section-number">A.4.2</span> Earlier project range</h3>
+<p><code>earlier_p05</code> and <code>earlier_p95</code> are the 5th and 95th percentile of the project’s earlier results (Water Quality Portal, current year excluded) for the same characteristic and season (spring January to June, summer July to December). <code>outside_history</code> says whether the original result is outside that range. This is context for the decision only and never changes a status. The Water Quality Portal holds only uploaded years, and the cells are blank when no earlier result exists.</p>
+</section>
+</section>
+<section id="app-q17" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="app-q17"><span class="header-section-number">A.5</span> Q17: Wastewater plant receipt times</h2>
+<section id="app-q17-swwtp" class="level3" data-number="A.5.1">
+<h3 data-number="A.5.1" class="anchored" data-anchor-id="app-q17-swwtp"><span class="header-section-number">A.5.1</span> Chain of custody workbook</h3>
+<p>At the local wastewater treatment plants, collection and receipt times are written by hand on the chain of custody form and later transcribed into a spreadsheet, one workbook per season, named in <code>config.yml</code> (<code>files$swwtp_coc</code>; one row per bottle, with the receipt date from its “Received date” footer). <code>read_swwtp_coc.R</code> reads the workbook and sets each sample’s receipt from it. If no workbook is named for a season, the single <code>rec_date</code> and <code>rec_time</code> on that season’s <code>fc</code> and <code>tss</code> lines in <code>config.yml</code> apply to every sample. Because the times are transcribed by hand, they may contain transcription errors, and the collection times can differ slightly from those in the lab files.</p>
+</section>
+</section>
+<section id="app-q18" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="app-q18"><span class="header-section-number">A.6</span> Q18: Dissolved and total fractions</h2>
+<section id="app-q18-fractions" class="level3" data-number="A.6.1">
+<h3 data-number="A.6.1" class="anchored" data-anchor-id="app-q18-fractions"><span class="header-section-number">A.6.1</span> How fractions are identified</h3>
+<p>A dissolved result comes from a filtered sample and a total result from an unfiltered one. SGS flags these <code>L</code> and <code>.</code> in its data deliverable; <code>Total</code> and <code>Unfiltered</code> are both treated as total. Results are compared in ug/L.</p>
+</section>
+</section>
+<section id="app-q19" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="app-q19"><span class="header-section-number">A.7</span> Q19: Duplicate RPD</h2>
+<section id="app-q19-tss" class="level3" data-number="A.7.1">
+<h3 data-number="A.7.1" class="anchored" data-anchor-id="app-q19-tss"><span class="header-section-number">A.7.1</span> Suspended solids limit</h3>
+<p>The 5% limit is the Standard Methods 2540 D criterion for laboratory duplicates <span class="citation" data-cites="apha2540d">(<a href="references.html#ref-apha2540d" role="doc-biblioref">APHA, AWWA, and Water Environment Federation 2017</a>)</span>, so it is not descriptive of field sampling variability. The method’s own precision data give a coefficient of variation of 33% at 15 mg/L, so low-concentration field duplicates cannot be expected to meet it. Other programs use 20% to 30% for field duplicates <span class="citation" data-cites="prep2024 epane2013">(<a href="references.html#ref-prep2024" role="doc-biblioref">Piscataqua Region Estuaries Partnership 2024</a>; <a href="references.html#ref-epane2013" role="doc-biblioref">U.S. Environmental Protection Agency, Region 1 (New England) 2013</a>)</span>.</p>
+</section>
+<section id="app-q19-history" class="level3" data-number="A.7.2">
+<h3 data-number="A.7.2" class="anchored" data-anchor-id="app-q19-history"><span class="header-section-number">A.7.2</span> Earlier results context</h3>
+<p>The comparison with earlier results uses the project’s Water Quality Portal (WQP) data, excluding the current year. Seasons are spring (January to June) and summer (July to December). Non-detects are left out, because they have no value on the WQP; the WQP holds only uploaded years; and a blank WQP fraction matches any fraction. The comparison is context for a reviewer and never changes a status.</p>
+</section>
+</section>
+<section id="app-q20" class="level2" data-number="A.8">
+<h2 data-number="A.8" class="anchored" data-anchor-id="app-q20"><span class="header-section-number">A.8</span> Q20: Laboratory QC</h2>
+<section id="app-q20-llqc" class="level3" data-number="A.8.1">
+<h3 data-number="A.8.1" class="anchored" data-anchor-id="app-q20-llqc"><span class="header-section-number">A.8.1</span> LLQC screen: basis and precedence</h3>
+<p><strong>Basis for the window.</strong> The screen is a recovery between 50 and 150 %. The QAPP is silent on LLQC limits and the laboratory supplies none, so the window follows EPA drinking water practice for a fortified blank at or near the minimum reporting level (EPA, UCMR 4 Laboratory Approval Requirements and Information Document; Standard Methods 6020 QA/QC; EPA Method 533). It is used because the project analyzes by EPA Method 200.8 under an EPA-approved QAPP; Method 200.8 itself has no near-LOQ check. Stricter windows exist (for example 80 to 120 % in some data validation guidance) and were not chosen.</p>
+<p><strong>Precedence.</strong> Limits on the laboratory record come first, then a matching row in <code>reference/llqc_limits.csv</code> (method and analyte), then the project window. The <code>llqc_screen_basis</code> column shows which applied. Add rows to <code>llqc_limits.csv</code> if the laboratory supplies its own limits.</p>
+<p><strong>Spikes below the LOQ.</strong> A recovery near zero there usually means the spike was not detected, not that the laboratory performed poorly. This is an inference from the spike amounts that the laboratory should confirm.</p>
+<p><strong>Limitations.</strong> The cited practice comes from drinking water programs, not surface water monitoring, and the sources were read as summaries; check the tables before quoting specific values.</p>
+</section>
+<section id="app-q20-scans" class="level3" data-number="A.8.2">
+<h3 data-number="A.8.2" class="anchored" data-anchor-id="app-q20-scans"><span class="header-section-number">A.8.2</span> SGS dissolved metals scans</h3>
+<p>SGS offers two EPA 200.8 dissolved metals scans: a standard scan and a low-level scan. The laboratory states (project manager email, 2026-08-24) that the only QC difference is that the low-level scan has no LLQC, so none is expected when it is used. The reporting limits differ; they are in <code>reference/sgs_dissolved_metals_limits.csv</code> and the laboratory’s sheet is linked from Q8. The general QC limits on that sheet belong to the standard scan; they are not LLQC limits. The sheet defines the LOD as 0.75 times the LOQ, whereas the QAPP and an earlier laboratory note use one half.</p>
+</section>
+<section id="app-q20-components" class="level3" data-number="A.8.3">
+<h3 data-number="A.8.3" class="anchored" data-anchor-id="app-q20-components"><span class="header-section-number">A.8.3</span> Nitrate and nitrite component rows</h3>
+<p>SGS reports each nitrate/nitrite QC record as three rows: Nitrate and Nitrite component rows, and the reported Total Nitrate/Nitrite-N row. In the laboratory file the component rows have an empty <code>analyte</code> and carry the name in <code>cas_number</code>; <code>ingest_sgs()</code> copies it into <code>analyte</code> so the rows are distinguishable. Component rows match no sample result (sample results are reported only as the total), so the total row does the rejecting.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-apha2540d" class="csl-entry" role="listitem">
+APHA, AWWA, and Water Environment Federation. 2017. <em>Standard Methods for the Examination of Water and Wastewater, Method 2540 d: Total Suspended Solids Dried at 103-105 c</em>. 23rd ed. Washington, DC: American Public Health Association.
+</div>
+<div id="ref-hach2100p" class="csl-entry" role="listitem">
+Hach Company. 2004. <em>Portable Turbidimeter Model 2100P Instrument Manual (DOC022.52.00641)</em>. 10th ed. Loveland, CO. <a href="https://cdn.hach.com/7FYZVWYB/at/44br2c7hj3xb7cbtrjs6g4tc/DOC0225200641.pdf">https://cdn.hach.com/7FYZVWYB/at/44br2c7hj3xb7cbtrjs6g4tc/DOC0225200641.pdf</a>.
+</div>
+<div id="ref-prep2024" class="csl-entry" role="listitem">
+Piscataqua Region Estuaries Partnership. 2024. <span>“Nitrogen, Phosphorus, Suspended Solids, and Dissolved Organic Carbon Concentrations in Tributaries to the Great Bay Estuary from 2020-2023.”</span> University of New Hampshire Scholars’ Repository. <a href="https://scholars.unh.edu/prep/">https://scholars.unh.edu/prep/</a>.
+</div>
+<div id="ref-epane2013" class="csl-entry" role="listitem">
+U.S. Environmental Protection Agency, Region 1 (New England). 2013. <span>“EQADR Supplement: Environmental Quality Assurance Data Review, Final Version 0.”</span> <a href="https://www.epa.gov/sites/default/files/2016-04/documents/epa-ne-edr-supplement.pdf">https://www.epa.gov/sites/default/files/2016-04/documents/epa-ne-edr-supplement.pdf</a>.
+</div>
+<div id="ref-ysiproquatro" class="csl-entry" role="listitem">
+YSI Incorporated. 2026. <em>ProQuatro Handheld Specifications and Sensor Specifications (Specification Sheet XA00088-03)</em>. Yellow Springs, OH. <a href="https://www.ysi.com/File%20Library/Documents/Specification%20Sheets/YSI-ProQuatro-Specification-Sheet.pdf">https://www.ysi.com/File%20Library/Documents/Specification%20Sheets/YSI-ProQuatro-Specification-Sheet.pdf</a>.
+</div>
+</div>
 </section>
 </section>
 
@@ -816,7 +981,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Appendix: Decision Rules and Rationale"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Appendix: Supporting Detail"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup, include=FALSE}</span></span>
@@ -824,63 +989,93 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="in">config &lt;- yaml::read_yaml(here::here("config.yml"))</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>This appendix holds the logic and rationale behind QA/QC questions, for readers who want to know how a decision was made. It reports no results: counts, tables and findings stay in the question's own section of the <span class="co">[</span><span class="ot">QA/QC chapter</span><span class="co">](qaqc.qmd)</span>. Settings that come from <span class="in">`config.yml`</span> are printed from the file, so the text follows the current configuration.</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>This appendix holds supporting detail for QA/QC questions that is useful for a reviewer or maintainer but not needed to follow the <span class="co">[</span><span class="ot">QA/QC chapter</span><span class="co">](qaqc.qmd)</span>: sources, precedence rules, vendor data quirks and limitations. It reports no results; findings, tables and decisions stay in each question's own section. Settings from <span class="in">`config.yml`</span> are printed from the file.</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>Each section is named for the question it supports. A section covers rules, sources, assumptions and limitations. Project conventions that are not QAPP rules are labelled as such and listed in <span class="in">`other/agent_context/topics/qapp_revision_notes.md`</span> for the next QAPP revision.</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q3: Field duplicate frequency {#app-q03}</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q20: Laboratory QC rules {#app-q20}</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">### Counting unit {#app-q03-frequency}</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>The laboratory QC records (blanks, laboratory control and fortified samples, matrix spikes and duplicates, calibration checks, surrogates) are assessed by <span class="in">`assess_lab_qc()`</span> against the limits the laboratory reports with each record. No limits are hardcoded, with one exception: the LLQC screen below.</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>The frequency table counts a sample as one site-event (one site on one sampling event, whatever the number of analytes). <span class="in">`primary_sites`</span> is the number of sites with primary results and <span class="in">`duplicate_sites`</span> the number of sites with a field duplicate. <span class="in">`min_required`</span> is the minimum fraction (<span class="in">`qc: duplicate_min_fraction`</span> in <span class="in">`config.yml`</span>) times <span class="in">`primary_sites`</span>, rounded up. The unit of "samples" is an interpolation of QAPP section B.5, which is also inconsistent on how many replicates are required per event (see <span class="in">`topics/qapp_revision_notes.md`</span>).</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">### Outcome per record {#app-q20-outcome}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q4: Completeness and site labels {#app-q04}</span></span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Fail: any applicable check fails.</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pass: at least one check passes and none fail.</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Not evaluable: otherwise, including a missing limit. These records never reject results.</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">### Source assignment and the received count {#app-q04-source}</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>Each planned analyte is assigned to the source (laboratory or field instrument) that reported its results. Analytes are organized in groups (for example the metals, or the nutrients), and every analyte in a group normally comes from the same source. If a planned analyte has no results at all, there is no report to read its source from, so the check assumes it was to come from the source that reported the other analytes in its group, and a missing analyte is counted against that source. If no analyte in the group has results either, the source cannot be inferred and <span class="in">`(no lab identified)`</span> appears.</span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">### What a failed record rejects {#app-q20-scope}</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>For each planned analyte, site, sample type and season (one cell), <span class="in">`planned`</span> is the number of results the plan expects and <span class="in">`received`</span> is the number of results in the data, capped at <span class="in">`planned`</span>, so extra results never offset a missing one. The tables sum these over the grouping shown.</span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>A failed record rejects sample results through <span class="in">`assign_qc_status()`</span>, by scope. A QC record is linked to a sample result when the analytical batch IDs are equal or the prep batch IDs are equal (non-missing IDs only). A record with no batch ID, such as a field meter result, is never matched by the batch and blank scopes.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>$$\text{received (capped)} = \min(\text{results in data},\ \text{planned}) \qquad \text{pct<span class="sc">\_</span>received} = 100 \times \frac{\text{received (capped)}}{\text{planned}}$$</span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Batch controls (LCS, LCSD, CCV, ICV and similar): every result in the same batch with the same laboratory, method, analyte and fraction.</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Blanks: detected results in the same batch, method, analyte and fraction that are below <span class="in">`r config$qc$blank_multiple`</span> times the blank result. The multiple is the <span class="in">`blank_multiple`</span> setting in <span class="in">`config.yml`</span>. It is a project convention; the QAPP does not state one.</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Matrix spikes and duplicates: the parent sample only. A matrix spike failure with passing batch controls is matrix-specific, so it does not reject the batch.</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Surrogates on a field sample: all results of that laboratory sample with the same method.</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>"Rejected" is the project team's own designation: the result still goes to WQX, clearly marked.</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">### Blank rules {#app-q20-blanks}</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>Two rules are applied side by side; only the QAPP rule sets the record's result.</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>QAPP v3 (primary): any detection above the detection limit fails.</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ADEC 2026: a result at or above the LOQ fails. It is reported so that the project can see how the two rules would differ; it does not reject anything.</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="fu">### Low-level quantitation checks (LLQC) {#app-q20-llqc}</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>An LLQC is a control sample spiked near the LOQ. It is a QC sample, not an analysis method; the "low-level" metals scan SGS offers is a separate analysis method (see the next section).</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="fu">### Site label mapping {#app-q04-labels}</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>Laboratories label samples differently (a river-mile and site name, a river mile only, or a location ID). The ingest step maps every label to a <span class="in">`monitoring_location_id`</span> through the laboratory's matching table, and an unmapped label stops the run. <span class="in">`label_rm_agrees`</span> compares a river mile written in the label with the mapped site's river mile. A label naming two river miles, such as a trip blank, agrees when either matches.</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q9: Where site names, dates and times are enforced {#app-q09}</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="fu">### Enforcement stages {#app-q09-enforcement}</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>Site names and dates are not left to a visual check alone. The pipeline enforces them at several stages.</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>| Stage | What it enforces | Where |</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>|----|----|----|</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>| Label mapping | Every sample label from a laboratory file maps to a <span class="in">`monitoring_location_id`</span> through the lab's matching table (<span class="in">`sgs_site_names_matching_table.xlsx`</span>) or the label mapping in <span class="in">`config.yml`</span>. An unmapped label stops the run. | <span class="in">`functions/ingest_*.R`</span> |</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>| Data contract | IDs are bare digits and exist in <span class="in">`reference/baseline_sites.csv`</span>; the site code agrees with the reference river mile and mainstem or tributary class; collection dates fall on the configured sampling dates and in the configured year; run and receipt dates are not before the collection date. Errors stop the run. | <span class="in">`check_dat_contract()`</span> |</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>| Label audit | A river mile written in a lab's label is compared with the mapped site (Q4). | <span class="in">`audit_site_labels()`</span> |</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>| Plan comparison | Collection dates and sites are compared with the plan (Q2, Q23). | <span class="in">`check_sampling_dates()`</span>, <span class="in">`check_site_coverage()`</span> |</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>| Export guard | Upload IDs carry no <span class="in">`KENAI_WQX-`</span> prefix and match the registered stations (Q28). | <span class="in">`check_cdx_ids()`</span> |</span>
 <span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>**Why a screen.** SGS delivers LLQC records without acceptance limits, and the QAPP is silent on LLQC limits. The record's <span class="in">`qc_result`</span> is therefore "Not evaluable" and it never rejects results. The records are still screened, report only, in the <span class="in">`llqc_screen`</span> column, so an unusual recovery is visible to a reviewer.</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q16: In-situ results {#app-q16}</span></span>
 <span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>**The window.** The screen is a recovery between <span class="in">`r config$qc$llqc_screen_low`</span> and <span class="in">`r config$qc$llqc_screen_high`</span> % (<span class="in">`config.yml`</span>, <span class="in">`qc: llqc_screen_low`</span> and <span class="in">`llqc_screen_high`</span>). It is a project choice, not a QAPP limit. It follows EPA drinking water practice for a fortified blank at or near the minimum reporting level (EPA, UCMR 4 Laboratory Approval Requirements and Information Document; Standard Methods 6020 QA/QC; EPA Method 533). It is used because the project analyzes by EPA Method 200.8 under an EPA-approved QAPP. EPA Method 200.8 itself has no near-LOQ check, so the window is borrowed practice. Stricter windows exist (for example 80 to 120 % in some data validation guidance) and were not chosen.</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="fu">### Duplicate screening limits {#app-q16-tolerances}</span></span>
 <span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>**Precedence.** Limits on the laboratory record come first, then a matching row in <span class="in">`reference/llqc_limits.csv`</span> (method and analyte), then the project window. The column <span class="in">`llqc_screen_basis`</span> shows which applied. Add rows to <span class="in">`llqc_limits.csv`</span> if the laboratory supplies its own limits.</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>In-situ duplicate pairs are screened as an absolute difference against the meter manufacturer's stated accuracy at the original's reading. The limits are in <span class="in">`reference/in_situ_tolerances.csv`</span>, taken from the YSI ProQuatro specification sheet <span class="co">[</span><span class="ot">@ysiproquatro</span><span class="co">]</span> and the Hach 2100P manual <span class="co">[</span><span class="ot">@hach2100p</span><span class="co">]</span>. This is a project interpolation, not a QAPP criterion (<span class="in">`topics/qapp_revision_notes.md`</span>).</span>
 <span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>**Spikes below the LOQ.** A spike below its LOQ is not assessed. A recovery near zero there usually means the spike was not detected, not that the laboratory performed poorly. This is an inference from the spike amounts that the laboratory should confirm.</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="fu">### Earlier project range {#app-q16-history}</span></span>
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>**Limitations.** The cited practice comes from drinking water programs, not surface water monitoring; the sources were read as summaries and the tables should be checked before quoting specific values.</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="in">`earlier_p05`</span> and <span class="in">`earlier_p95`</span> are the 5th and 95th percentile of the project's earlier results (Water Quality Portal, current year excluded) for the same characteristic and season (spring January to June, summer July to December). <span class="in">`outside_history`</span> says whether the original result is outside that range. This is context for the decision only and never changes a status. The Water Quality Portal holds only uploaded years, and the cells are blank when no earlier result exists.</span>
 <span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="fu">### SGS dissolved metals scans {#app-q20-scans}</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q17: Wastewater plant receipt times {#app-q17}</span></span>
 <span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>SGS offers two EPA 200.8 dissolved metals scans: a standard scan and a low-level scan. According to the laboratory (project manager email, 2026-08-24), the only QC difference is that the low-level scan has no LLQC, so no LLQC is expected when it is used. The scans differ in reporting limits; the limits are listed in <span class="in">`reference/sgs_dissolved_metals_limits.csv`</span> and the laboratory's sheet is linked from Q8. The general QC limits on the laboratory's sheet are those of the standard scan; they are not LLQC limits.</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="fu">### Chain of custody workbook {#app-q17-swwtp}</span></span>
 <span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>The sheet defines the LOD as 0.75 times the LOQ, whereas the QAPP and an earlier laboratory note use one half. Compare a result's reporting limits with the QAPP using the laboratory's own definitions.</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>At the local wastewater treatment plants, collection and receipt times are written by hand on the chain of custody form and later transcribed into a spreadsheet, one workbook per season, named in <span class="in">`config.yml`</span> (<span class="in">`files$swwtp_coc`</span>; one row per bottle, with the receipt date from its "Received date" footer). <span class="in">`read_swwtp_coc.R`</span> reads the workbook and sets each sample's receipt from it. If no workbook is named for a season, the single <span class="in">`rec_date`</span> and <span class="in">`rec_time`</span> on that season's <span class="in">`fc`</span> and <span class="in">`tss`</span> lines in <span class="in">`config.yml`</span> apply to every sample. Because the times are transcribed by hand, they may contain transcription errors, and the collection times can differ slightly from those in the lab files.</span>
 <span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="fu">### Nitrate and nitrite component rows {#app-q20-components}</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q18: Dissolved and total fractions {#app-q18}</span></span>
 <span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>SGS reports each nitrate/nitrite QC record as three rows: Nitrate and Nitrite component rows, and the reported Total Nitrate/Nitrite-N row. In the laboratory file the component rows have an empty <span class="in">`analyte`</span> and carry the component name in the <span class="in">`cas_number`</span> column. <span class="in">`ingest_sgs()`</span> copies the name into <span class="in">`analyte`</span> when it is empty and <span class="in">`cas_number`</span> is "Nitrate" or "Nitrite", so the rows are distinguishable in the QC tables. A single failing blank can therefore appear as a component row and a total row.</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="fu">### How fractions are identified {#app-q18-fractions}</span></span>
 <span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>The component rows do not change which results are rejected. <span class="in">`assign_qc_status()`</span> matches a QC record to sample results by analyte, and sample results are reported only as the total, so a component row matches no sample result; the total row does the rejecting.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>A dissolved result comes from a filtered sample and a total result from an unfiltered one. SGS flags these <span class="in">`L`</span> and <span class="in">`.`</span> in its data deliverable; <span class="in">`Total`</span> and <span class="in">`Unfiltered`</span> are both treated as total. Results are compared in ug/L.</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q19: Duplicate RPD {#app-q19}</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="fu">### Suspended solids limit {#app-q19-tss}</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>The 5% limit is the Standard Methods 2540 D criterion for laboratory duplicates <span class="co">[</span><span class="ot">@apha2540d</span><span class="co">]</span>, so it is not descriptive of field sampling variability. The method's own precision data give a coefficient of variation of 33% at 15 mg/L, so low-concentration field duplicates cannot be expected to meet it. Other programs use 20% to 30% for field duplicates <span class="co">[</span><span class="ot">@prep2024; @epane2013</span><span class="co">]</span>.</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="fu">### Earlier results context {#app-q19-history}</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>The comparison with earlier results uses the project's Water Quality Portal (WQP) data, excluding the current year. Seasons are spring (January to June) and summer (July to December). Non-detects are left out, because they have no value on the WQP; the WQP holds only uploaded years; and a blank WQP fraction matches any fraction. The comparison is context for a reviewer and never changes a status.</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q20: Laboratory QC {#app-q20}</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="fu">### LLQC screen: basis and precedence {#app-q20-llqc}</span></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>**Basis for the window.** The screen is a recovery between <span class="in">`r config$qc$llqc_screen_low`</span> and <span class="in">`r config$qc$llqc_screen_high`</span> %. The QAPP is silent on LLQC limits and the laboratory supplies none, so the window follows EPA drinking water practice for a fortified blank at or near the minimum reporting level (EPA, UCMR 4 Laboratory Approval Requirements and Information Document; Standard Methods 6020 QA/QC; EPA Method 533). It is used because the project analyzes by EPA Method 200.8 under an EPA-approved QAPP; Method 200.8 itself has no near-LOQ check. Stricter windows exist (for example 80 to 120 % in some data validation guidance) and were not chosen.</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>**Precedence.** Limits on the laboratory record come first, then a matching row in <span class="in">`reference/llqc_limits.csv`</span> (method and analyte), then the project window. The <span class="in">`llqc_screen_basis`</span> column shows which applied. Add rows to <span class="in">`llqc_limits.csv`</span> if the laboratory supplies its own limits.</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>**Spikes below the LOQ.** A recovery near zero there usually means the spike was not detected, not that the laboratory performed poorly. This is an inference from the spike amounts that the laboratory should confirm.</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>**Limitations.** The cited practice comes from drinking water programs, not surface water monitoring, and the sources were read as summaries; check the tables before quoting specific values.</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a><span class="fu">### SGS dissolved metals scans {#app-q20-scans}</span></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>SGS offers two EPA 200.8 dissolved metals scans: a standard scan and a low-level scan. The laboratory states (project manager email, 2026-08-24) that the only QC difference is that the low-level scan has no LLQC, so none is expected when it is used. The reporting limits differ; they are in <span class="in">`reference/sgs_dissolved_metals_limits.csv`</span> and the laboratory's sheet is linked from Q8. The general QC limits on that sheet belong to the standard scan; they are not LLQC limits. The sheet defines the LOD as 0.75 times the LOQ, whereas the QAPP and an earlier laboratory note use one half.</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="fu">### Nitrate and nitrite component rows {#app-q20-components}</span></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>SGS reports each nitrate/nitrite QC record as three rows: Nitrate and Nitrite component rows, and the reported Total Nitrate/Nitrite-N row. In the laboratory file the component rows have an empty <span class="in">`analyte`</span> and carry the name in <span class="in">`cas_number`</span>; <span class="in">`ingest_sgs()`</span> copies it into <span class="in">`analyte`</span> so the rows are distinguishable. Component rows match no sample result (sample results are reported only as the total), so the total row does the rejecting.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

@@ -10,7 +10,7 @@
 
 ## Mechanics
 
-- One `## Qnn: topic {#app-qnn}` section per question (or group); subsections `### topic {#app-qnn-topic}`. Link from the question with `[the appendix](appendix.qmd#app-qnn-topic)` (from `chapters/qaqc.qmd`; same folder).
+- One `## Qnn: topic {#sec-app-qnn}` section per question (or group); subsections `### topic {#sec-app-qnn-topic}`. Give the heading id the `sec-` prefix (`{#sec-app-qnn-topic}`) and cite it from the question with `@sec-app-qnn-topic`, which Quarto renders as a numbered link to that section (for example "Section A.2.1"), so the pointer names the section dynamically.
 - Each chapter renders in its own R session: `appendix.qmd` loads `config` in its own setup chunk. Do not rely on objects from `qaqc.qmd`.
 - Every QAPP interpolation in the appendix still needs a row in `topics/qapp_revision_notes.md`.
 
@@ -18,6 +18,7 @@
 
 | Section | Question | Content |
 |----|----|----|
+| `app-q03`, `app-q04`, `app-q09`, `app-q16`, `app-q17`, `app-q18`, `app-q19` | Q3, Q4, Q9, Q16 to Q19 | Q3 counting unit; Q4 source assignment and label mapping; Q9 enforcement table; Q16 tolerance sources and earlier range; Q17 SWWTP receipt workbook; Q18 fraction flags; Q19 TSS rationale sources and earlier-results context (Q1, Q2, Q5 to Q7, Q10 to Q15 needed none) |
 | `app-q20` | Q20 | LLQC window basis, precedence and limitations; SGS scans; nitrate/nitrite component rows (outcome, scope and blank rules stay in Q20) |
 
 ## Porting to the template

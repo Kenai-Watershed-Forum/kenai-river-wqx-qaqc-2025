@@ -9,9 +9,75 @@ config <- yaml::read_yaml(here::here("config.yml"))
 
 This appendix holds supporting detail for QA/QC questions that is useful for a reviewer or maintainer but not needed to follow the [QA/QC chapter](qaqc.qmd): sources, precedence rules, vendor data quirks and limitations. It reports no results; findings, tables and decisions stay in each question's own section. Settings from `config.yml` are printed from the file.
 
-## Q20: Laboratory QC {#app-q20}
+## Q3: Field duplicate frequency {#sec-app-q03}
 
-### LLQC screen: basis and precedence {#app-q20-llqc}
+### Counting unit {#sec-app-q03-frequency}
+
+The frequency table counts a sample as one site-event (one site on one sampling event, whatever the number of analytes). `primary_sites` is the number of sites with primary results and `duplicate_sites` the number of sites with a field duplicate. `min_required` is the minimum fraction (`qc: duplicate_min_fraction` in `config.yml`) times `primary_sites`, rounded up. The unit of "samples" is an interpolation of QAPP section B.5, which is also inconsistent on how many replicates are required per event (see `topics/qapp_revision_notes.md`).
+
+## Q4: Completeness and site labels {#sec-app-q04}
+
+### Source assignment and the received count {#sec-app-q04-source}
+
+Each planned analyte is assigned to the source (laboratory or field instrument) that reported its results. Analytes are organized in groups (for example the metals, or the nutrients), and every analyte in a group normally comes from the same source. If a planned analyte has no results at all, there is no report to read its source from, so the check assumes it was to come from the source that reported the other analytes in its group, and a missing analyte is counted against that source. If no analyte in the group has results either, the source cannot be inferred and `(no lab identified)` appears.
+
+For each planned analyte, site, sample type and season (one cell), `planned` is the number of results the plan expects and `received` is the number of results in the data, capped at `planned`, so extra results never offset a missing one. The tables sum these over the grouping shown.
+
+$$\text{received (capped)} = \min(\text{results in data},\ \text{planned}) \qquad \text{pct\_received} = 100 \times \frac{\text{received (capped)}}{\text{planned}}$$
+
+### Site label mapping {#sec-app-q04-labels}
+
+Laboratories label samples differently (a river-mile and site name, a river mile only, or a location ID). The ingest step maps every label to a `monitoring_location_id` through the laboratory's matching table, and an unmapped label stops the run. `label_rm_agrees` compares a river mile written in the label with the mapped site's river mile. A label naming two river miles, such as a trip blank, agrees when either matches.
+
+## Q9: Where site names, dates and times are enforced {#sec-app-q09}
+
+### Enforcement stages {#sec-app-q09-enforcement}
+
+Site names and dates are not left to a visual check alone. The pipeline enforces them at several stages.
+
+| Stage | What it enforces | Where |
+|----|----|----|
+| Label mapping | Every sample label from a laboratory file maps to a `monitoring_location_id` through the lab's matching table (`sgs_site_names_matching_table.xlsx`) or the label mapping in `config.yml`. An unmapped label stops the run. | `functions/ingest_*.R` |
+| Data contract | IDs are bare digits and exist in `reference/baseline_sites.csv`; the site code agrees with the reference river mile and mainstem or tributary class; collection dates fall on the configured sampling dates and in the configured year; run and receipt dates are not before the collection date. Errors stop the run. | `check_dat_contract()` |
+| Label audit | A river mile written in a lab's label is compared with the mapped site (Q4). | `audit_site_labels()` |
+| Plan comparison | Collection dates and sites are compared with the plan (Q2, Q23). | `check_sampling_dates()`, `check_site_coverage()` |
+| Export guard | Upload IDs carry no `KENAI_WQX-` prefix and match the registered stations (Q28). | `check_cdx_ids()` |
+
+## Q16: In-situ results {#sec-app-q16}
+
+### Duplicate screening limits {#sec-app-q16-tolerances}
+
+In-situ duplicate pairs are screened as an absolute difference against the meter manufacturer's stated accuracy at the original's reading. The limits are in `reference/in_situ_tolerances.csv`, taken from the YSI ProQuatro specification sheet [@ysiproquatro] and the Hach 2100P manual [@hach2100p]. This is a project interpolation, not a QAPP criterion (`topics/qapp_revision_notes.md`).
+
+### Earlier project range {#sec-app-q16-history}
+
+`earlier_p05` and `earlier_p95` are the 5th and 95th percentile of the project's earlier results (Water Quality Portal, current year excluded) for the same characteristic and season (spring January to June, summer July to December). `outside_history` says whether the original result is outside that range. This is context for the decision only and never changes a status. The Water Quality Portal holds only uploaded years, and the cells are blank when no earlier result exists.
+
+## Q17: Wastewater plant receipt times {#sec-app-q17}
+
+### Chain of custody workbook {#sec-app-q17-swwtp}
+
+At the local wastewater treatment plants, collection and receipt times are written by hand on the chain of custody form and later transcribed into a spreadsheet, one workbook per season, named in `config.yml` (`files$swwtp_coc`; one row per bottle, with the receipt date from its "Received date" footer). `read_swwtp_coc.R` reads the workbook and sets each sample's receipt from it. If no workbook is named for a season, the single `rec_date` and `rec_time` on that season's `fc` and `tss` lines in `config.yml` apply to every sample. Because the times are transcribed by hand, they may contain transcription errors, and the collection times can differ slightly from those in the lab files.
+
+## Q18: Dissolved and total fractions {#sec-app-q18}
+
+### How fractions are identified {#sec-app-q18-fractions}
+
+A dissolved result comes from a filtered sample and a total result from an unfiltered one. SGS flags these `L` and `.` in its data deliverable; `Total` and `Unfiltered` are both treated as total. Results are compared in ug/L.
+
+## Q19: Duplicate RPD {#sec-app-q19}
+
+### Suspended solids limit {#sec-app-q19-tss}
+
+The 5% limit is the Standard Methods 2540 D criterion for laboratory duplicates [@apha2540d], so it is not descriptive of field sampling variability. The method's own precision data give a coefficient of variation of 33% at 15 mg/L, so low-concentration field duplicates cannot be expected to meet it. Other programs use 20% to 30% for field duplicates [@prep2024; @epane2013].
+
+### Earlier results context {#sec-app-q19-history}
+
+The comparison with earlier results uses the project's Water Quality Portal (WQP) data, excluding the current year. Seasons are spring (January to June) and summer (July to December). Non-detects are left out, because they have no value on the WQP; the WQP holds only uploaded years; and a blank WQP fraction matches any fraction. The comparison is context for a reviewer and never changes a status.
+
+## Q20: Laboratory QC {#sec-app-q20}
+
+### LLQC screen: basis and precedence {#sec-app-q20-llqc}
 
 **Basis for the window.** The screen is a recovery between `r config$qc$llqc_screen_low` and `r config$qc$llqc_screen_high` %. The QAPP is silent on LLQC limits and the laboratory supplies none, so the window follows EPA drinking water practice for a fortified blank at or near the minimum reporting level (EPA, UCMR 4 Laboratory Approval Requirements and Information Document; Standard Methods 6020 QA/QC; EPA Method 533). It is used because the project analyzes by EPA Method 200.8 under an EPA-approved QAPP; Method 200.8 itself has no near-LOQ check. Stricter windows exist (for example 80 to 120 % in some data validation guidance) and were not chosen.
 
@@ -21,10 +87,10 @@ This appendix holds supporting detail for QA/QC questions that is useful for a r
 
 **Limitations.** The cited practice comes from drinking water programs, not surface water monitoring, and the sources were read as summaries; check the tables before quoting specific values.
 
-### SGS dissolved metals scans {#app-q20-scans}
+### SGS dissolved metals scans {#sec-app-q20-scans}
 
 SGS offers two EPA 200.8 dissolved metals scans: a standard scan and a low-level scan. The laboratory states (project manager email, 2026-08-24) that the only QC difference is that the low-level scan has no LLQC, so none is expected when it is used. The reporting limits differ; they are in `reference/sgs_dissolved_metals_limits.csv` and the laboratory's sheet is linked from Q8. The general QC limits on that sheet belong to the standard scan; they are not LLQC limits. The sheet defines the LOD as 0.75 times the LOQ, whereas the QAPP and an earlier laboratory note use one half.
 
-### Nitrate and nitrite component rows {#app-q20-components}
+### Nitrate and nitrite component rows {#sec-app-q20-components}
 
 SGS reports each nitrate/nitrite QC record as three rows: Nitrate and Nitrite component rows, and the reported Total Nitrate/Nitrite-N row. In the laboratory file the component rows have an empty `analyte` and carry the name in `cas_number`; `ingest_sgs()` copies it into `analyte` so the rows are distinguishable. Component rows match no sample result (sample results are reported only as the total), so the total row does the rejecting.

@@ -531,3 +531,7 @@ Code and files to port to the template:
 **Pilot (Q20).** `chapters/appendix.qmd` ("Appendix: Supporting Detail") has `app-q20-llqc`, `-scans`, `-components`. Q20 keeps its outcome, scope, blank and LLQC bullets, with one pointer line each to the LLQC basis and the nitrate components; `blank_multiple` and the LLQC window print from `config$qc`.
 
 **Port to the template:** `chapters/appendix.qmd`; `appendices:` block in `_quarto-html.yml`; the Q20 text changes in `qaqc.qmd` (outcome, failed records, blanks, LLQC paragraphs, components pointer); `other/agent_context/topics/appendix_conventions.md`; the AGENTS.md rule and topic index row; README mention of the appendix. Not yet rendered: check that the `appendix.qmd#app-q20-*` links resolve in the HTML book.
+
+**Addendum to L2025-22: Q1 to Q19 pass (2026-12-28).** Moved only secondary detail to `appendix.qmd` (sections `app-q03` through `app-q19`, listed in `topics/appendix_conventions.md`); each question keeps its rules, tables and a one-line pointer. Q1, Q2, Q5 to Q7 and Q10 to Q15 needed no change. MANUAL answers were not touched. Port to the template: `chapters/appendix.qmd` and the matching pointer-text edits in Q3, Q4, Q8, Q9, Q16, Q17, Q18, Q19 of `qaqc.qmd`. The Q9 enforcement table (formerly a collapsed `<details>` block) now lives in the appendix. Q18 also lost a stray comma ("one row,.").
+
+**Addendum (cross-references):** appendix heading ids use the `sec-` prefix and `qaqc.qmd` cites them as `@sec-app-...`, so Quarto prints the section number dynamically (port both files together).
