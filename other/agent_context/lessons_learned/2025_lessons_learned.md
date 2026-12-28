@@ -353,6 +353,7 @@ dt_pairs |>
 | `config.yml` | `example_output: false`, `github_repo: "kenai-river-wqx-qaqc-2025"` | Real year, not a demonstration |
 | `config.yml` | `draft: true` (new field) | Marks the unfinished draft in the book title; set to false for the final render |
 | `config.yml` | `files: swwtp_coc` (new; spring and summer set) | Per-sample SWWTP receipt times from the chain of custody workbook (L2025-09) |
+| `reference/sgs_dissolved_metals_limits.csv` | New: SGS standard and low-level 200.8 dissolved metals scan limits (L2025-20) | Reference for Q8, Q20 and the proposed scan check |
 
 ## Open questions for the QAPP or for agencies
 
@@ -467,3 +468,66 @@ The decisions table was merged into the pairs table (`q16-in-situ-pairs` now car
 - `summarise_rpd_history()` drops non-detects (they have no WQP value), so the earlier lead pairs are detect-versus-detect pairs only and are not comparable to the 2025 detect-versus-non-detect pair. The answer states this.
 
 **Template port:** none needed beyond L2025-11 and L2025-14. Year-specific numbers stay in the year repo.
+
+## L2025-20: SGS dissolved metals scans: standard vs low-level, LLQC and reporting limits (2026-12-28)
+
+| Field | Value |
+|----|----|
+| Stage | Q1, Q8, Q20, Q41 (reporting limits and lab QC) |
+| Type | lab information, QAPP interpretation |
+| Scope | general (SGS offers both scans every year; which one is run is year-specific) |
+| Severity | minor |
+| Files affected | `reference/sgs_dissolved_metals_limits.csv` (new), `other/documents/md/SGS-Dissolved-Metals-Scan-Limits-2026.md` (new), `chapters/qaqc.qmd` (Q8 document list, Q20 LLQC sentence), `functions/assess_lab_qc.R` (comment only), `topics/known_issues.md`, `topics/qapp_revision_notes.md`, `topics/pending_tasks.md` |
+
+**What happened:** The open LLQC question (Q20) was put to the SGS project manager, who replied on 2026-08-24 and attached a reporting limit comparison (sheet dated 2026-09-03) of SGS's two EPA 200.8 dissolved metals scans: the standard scan (ACODE MMDSCNDW.1, method label "EP200.8 Dissolved") and the low-level scan (ACODE MM.SCNLLD1, "200.8 Low Level Di..."). Answers and findings:
+
+- The only QC difference between the scans is that the low-level scan has no LLQC. No LLQC acceptance limits were given for the standard scan, so Q20 still reports LLQC as Not evaluable.
+- The sheet lists recovery limits 85 to 115 % and an RPD limit of 20 % (standard scan only). These are the scan's general QC limits, not LLQC limits (project lead, 2026-12-28); the 2025 EDD LCS rows carry 85 to 115 %, consistent with them. Terminology: LLQC is a QC sample type; the low-level scan is an analysis method.
+- DL and LOQ of the six QAPP dissolved metals in the 2025 EDD (As, Cd, Cr, Cu, Pb, Zn) equal the standard scan values on the sheet (and QAPP v3 Table 4 for As, Cd and Zn). So 2025 used the standard scan (checked against `output/intermediate/2025_kwf_baseline_results_wqx.csv`). Zinc has the same limits in both scans; the other five are lower in the low-level scan, by about 6 to 10 times.
+- The sheet gives LOD = 0.75 x LOQ for every analyte of both scans, which settles the LOD question for these scans (the QAPP and the 2013 SGS note say 1/2).
+
+**Workaround used this year:** none needed; no data change. The sheet is stored as a reference table and a text version; Q8 lists it among the supporting documents; the Q20 text explains that no LLQC is expected with the low-level scan.
+
+**Requested template change (text and reference data now; code awaiting approval):**
+
+1. Port `reference/sgs_dissolved_metals_limits.csv` and the text version; port the Q8 bullet and the Q20 LLQC sentence (both year-agnostic). The SGS PDF is stored as `reference/lab_docs/SGS LLQC Vs Total Scan Limits 2025.pdf` and linked in Q8; copy it to the template too.
+2. Proposed code, not yet written: (a) a Q8 or Q41 check that compares each SGS dissolved metals row's DL, LOD and LOQ with the reference table and reports which scan the laboratory evidently ran (standard, low-level or neither); (b) add the low-level scan's method string to `accepted_methods` in `reference/qapp_methods.csv` once the EDD spelling is known (Q1 would otherwise show "differs from QAPP"; the sheet truncates it to "200.8 Low Level Di"); (c) if SGS supplies LLQC limits, a reference table read by `assess_lab_qc()` where the EDD limits are blank.
+3. Questions for SGS still open: LLQC acceptance limits for the standard scan; the exact method string the EDD uses for the low-level scan; whether the QAPP DL and LOQ values (standard scan) are the ones to keep if the project moves to the low-level scan.
+
+**QAPP notes:** three rows in `topics/qapp_revision_notes.md` (LLQC, dissolved metals scan, LOD definition).
+
+**Project decision to record (for the project lead):** whether KWF wants the low-level scan in future years (2026-12-28: KWF intends to run the standard scan unless project needs require the low-level scan; SGS may still deliver LLQC rows with standard runs, so LLQC interpretation must be ready). Lower limits would improve detection of arsenic, cadmium, copper and lead, but there would be no LLQC and no RPD limit on the sheet, and QAPP Table 4 limits would need revising.
+
+**Evidence:** `reference/sgs_dissolved_metals_limits.csv`; SGS email 2026-08-24 and sheet dated 2026-09-03.
+
+**Status in template:** open
+
+**Addendum to L2025-20 (2026-12-28): LLQC screen implemented.** Decision by the project lead: screen LLQC recoveries against 50 to 150 %, because the project uses EPA Method 200.8 under an EPA-approved QAPP and EPA drinking water practice for a fortified blank at or near the MRL under 200.8 is 50 to 150 %. Report only: `qc_result` stays Not evaluable and nothing is rejected (the QAPP is silent; a binding rule would be new). Sources are in `other/documents/md/SGS-Dissolved-Metals-Scan-Limits-2026.md` (UCMR 4 Laboratory Approval document, Standard Methods 6020 QA/QC, EPA Method 533, EPA Method 200.8) and in the QAPP revision row "LLQC".
+
+Code and files to port to the template:
+
+- `functions/assess_lab_qc.R`: new arguments `llqc_screen` and `llqc_limits`, new columns `llqc_screen`, `llqc_screen_low`, `llqc_screen_high`, `llqc_screen_basis`, new `read_llqc_limits()`. Precedence: limits on the row (EDD), then `reference/llqc_limits.csv`, then the project window. A spike below the LOQ is "Spike below LOQ (not assessed)".
+- `config.yml` (and `example_2025/config.yml`): `qc: llqc_screen_low: 50`, `llqc_screen_high: 150`, with a comment citing the practice.
+- `reference/llqc_limits.csv`: new, header only (analytical_method, analyte, rec_low, rec_high, source, note); fill it if SGS supplies limits.
+- `chapters/qaqc.qmd`: the `assess_lab_qc()` call passes the three settings; Q20 text explains the screen and cites the sources; new chunks `q20-llqc` (counts) and `q20-llqc-outside` (list for review).
+- `tests/test_assess_lab_qc.R`: six new tests (invented values); 19 tests pass.
+
+2025 example result (not an expectation): of 45 LLQC records, 18 (all 200.8, spiked at or above the LOQ) were within 50 to 150 %, none outside; the other 18 of the 36 200.8 records and all 9 nitrate/nitrite records were spiked below the LOQ and were not assessed, so 0 % recoveries there are not failures. Still to ask SGS: their own LLQC limits, and what a 0 % recovery means when the spike is below the LOQ.
+
+## L2025-21: SGS nitrate/nitrite QC component rows had an empty analyte (2026-12-28)
+
+**Problem.** In the SGS result files, each nitrate/nitrite QC record (blanks, LCS, CCV, ICV, LLQC and others) comes as three rows: Nitrate and Nitrite component rows with an empty `analyte` (the name sits in the `cas_number` column), and the reported Total Nitrate/Nitrite-N row. In Q20 the component rows looked like duplicates of the total row with a missing analyte. Sample rows are not affected: only QC rows carry the component layout.
+
+**Check before changing.** `assign_qc_status()` matches by `q_analyte == analyte`, so an NA analyte matched nothing; the empty-analyte rows never rejected a sample result. No sample result carries the analyte Nitrate or Nitrite on its own, so the filled names also match nothing. The ingest change does not alter any rejection, only the labelling.
+
+**Fix.** `functions/ingest_sgs.R` copies `cas_number` into `analyte` when `analyte` is empty and `cas_number` is "Nitrate" or "Nitrite" (guarded when the column is absent). Example result (not an expectation): no empty-analyte QC rows remain in either season, SGS QC row count and Fail count are unchanged, and all tests pass.
+
+**Port to the template:** the `ingest_sgs.R` block after `remove_empty()`. Q20 now carries a note after the failed-records table (chunk `q20-fails`) that SGS reports components beside the total; port it too. Not yet done: a unit test.
+
+## L2025-22: Appendix chapter for decision rules and rationale (2026-12-28)
+
+**Decision (project lead).** The appendix takes only secondary detail (sources, precedence, vendor quirks, limitations); the rules and rationale a reader needs stay in the question. A first pass moved too much of Q20 and was redone. Results stay in the question. The docx is the prelim report only, so the appendix is HTML-only.
+
+**Pilot (Q20).** `chapters/appendix.qmd` ("Appendix: Supporting Detail") has `app-q20-llqc`, `-scans`, `-components`. Q20 keeps its outcome, scope, blank and LLQC bullets, with one pointer line each to the LLQC basis and the nitrate components; `blank_multiple` and the LLQC window print from `config$qc`.
+
+**Port to the template:** `chapters/appendix.qmd`; `appendices:` block in `_quarto-html.yml`; the Q20 text changes in `qaqc.qmd` (outcome, failed records, blanks, LLQC paragraphs, components pointer); `other/agent_context/topics/appendix_conventions.md`; the AGENTS.md rule and topic index row; README mention of the appendix. Not yet rendered: check that the `appendix.qmd#app-q20-*` links resolve in the HTML book.

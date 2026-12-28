@@ -13,7 +13,7 @@ Phases A-E are done. Q1-Q42 are written and the template renders end to end thro
 3. Mark the repo as a GitHub template (Settings, "Template repository").
 4. First Pages publish: `render_example(publish = TRUE)`; one-time Pages source is branch `gh-pages`, `/ (root)` (not confirmed done).
 5. Visual checks never done: HTML in a browser (sidebar, search, Q cross-links, table captions), docx in Word (cover, table widths, `@tbl-dup-fails`, TOC field update).
-6. Historical 2014-2024 scan (read-only gap table by year); user arranges `data/<year>/` and says when ready. 2014-2018 PDF reconcile Decision 2 (`topics/pdf_extraction.md`). Ask SGS about LLQC limits, LOD 0.75 x LOQ vs 1/2, blank criterion.
+6. Historical 2014-2024 scan (read-only gap table by year); user arranges `data/<year>/` and says when ready. 2014-2018 PDF reconcile Decision 2 (`topics/pdf_extraction.md`). Ask SGS about their own LLQC limits (screen 50 to 150 % report-only in place since 2026-12-28; low-level scan has no LLQC, answered 2026-08-24), blank criterion. LOD 0.75 x LOQ confirmed by the SGS scan sheet (2026-12-28); QAPP says 1/2.
 7. Continue the `qaqc.qmd` review the user started: Q1-Q4 and Q9 done, Q5+ next.
 
 ## Open code and doc items

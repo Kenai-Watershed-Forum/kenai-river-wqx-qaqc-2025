@@ -18,7 +18,7 @@ scroll_css <- paste0(
   "<style>",
   ".kwf-scroll{max-height:480px;overflow:auto;margin:0 0 0.5em 0;border:1px solid #ccc;}",
   "table.kwf-table{border-collapse:separate;border-spacing:0;font-size:0.8em;width:auto;margin:0;}",
-  "table.kwf-table caption{caption-side:top;padding:0.3em 0.5em;}",
+  "table.kwf-table caption{caption-side:top;text-align:left;padding:0.3em 0.5em;}",
   "table.kwf-table thead th{position:sticky;top:0;z-index:3;background:#f2f2f2;text-align:left;",
   "padding:4px 8px;border-bottom:2px solid #888;white-space:nowrap;}",
   "table.kwf-table tbody td{padding:3px 8px;border-bottom:1px solid #e3e3e3;vertical-align:top;}",

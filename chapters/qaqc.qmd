@@ -2,6 +2,8 @@
 title: "Annual QA/QC Pipeline"
 ---
 
+------------------------------------------------------------------------
+
 ```{r example-callout}
 #| output: asis
 # Shown only while the template ships its demonstration year; the steps describe how to run the pipeline
@@ -107,7 +109,9 @@ planned_plan <- check_planned_samples(read_planned_samples(cfg$planned_samples_p
 planned <- expand_planned_samples(planned_plan)
 
 res <- combine_dat(config)
-lab_qc <- assess_lab_qc(res$lab_qc)
+lab_qc <- assess_lab_qc(res$lab_qc,
+                       llqc_screen = c(config$qc$llqc_screen_low %||% NA_real_, config$qc$llqc_screen_high %||% NA_real_),
+                       llqc_limits = read_llqc_limits())
 qc <- assign_qc_status(res$dat, res$sample_batches, lab_qc, config$qc$blank_multiple)
 dat <- qc$dat
 # Row key shared with format_wqx.R, which keeps an existing dat_row
@@ -400,6 +404,7 @@ Reporting limits and definitions come from two places. Laboratories that deliver
 Supporting documents (stored in `reference/lab_docs/`):
 
 - [SGS explainer: DL, LOD, LOQ Interpretation (PDF)](../reference/lab_docs/DL%2C%20LOD%2C%20LOQ%20Interpretation.pdf) defines the detection limit (DL), limit of detection (LOD) and limit of quantitation (LOQ) as SGS reports them.
+- [SGS 200.8 dissolved metals scans: standard vs low-level reporting limits (PDF)](../reference/lab_docs/SGS%20LLQC%20Vs%20Total%20Scan%20Limits%202025.pdf) gives the DL, LOD and LOQ of the two SGS scans, as sent by the SGS project manager (table form: `r gh_link("reference/sgs_dissolved_metals_limits.csv")`). The sheet gives general recovery and RPD limits for the scans but no LLQC acceptance limits. SGS states that the two scans differ in QC only in that the low-level scan has no LLQC (low-level quantitation check). Check that the limits in the laboratory file match the scan the laboratory ran.
 - [SOP 003 TSS (Word)](../reference/lab_docs/SOP%20003%20TSS.docx) gives the total suspended solids reporting limits and definitions for the wastewater laboratory.
 - [SOP 002 Fecal Coliform (Word)](../reference/lab_docs/SOP%20002%20Fecal%20Coliform.docx) gives the fecal coliform reporting limits and definitions for the wastewater laboratory.
 
@@ -433,7 +438,7 @@ Site names and dates are not left to a visual check alone. The pipeline enforces
 <summary>Review functions: where site names, dates and times are enforced</summary>
 
 | Stage | What it enforces | Where |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Label mapping | Every sample label from a laboratory file maps to a `monitoring_location_id` through the lab's matching table (`sgs_site_names_matching_table.xlsx`) or the label mapping in `config.yml`. An unmapped label stops the run. | `functions/ingest_*.R` |
 | Data contract | IDs are bare digits and exist in `reference/baseline_sites.csv`; the site code agrees with the reference river mile and mainstem or tributary class; collection dates fall on the configured sampling dates and in the configured year; run and receipt dates are not before the collection date. Errors stop the run. | `check_dat_contract()` |
 | Label audit | A river mile written in a lab's label is compared with the mapped site (Q4). | `audit_site_labels()` |
@@ -856,7 +861,7 @@ MANUAL: interpretation of any dissolved-above-total pairs and the decision ratio
 
 **19.) Are the duplicate sample(s) RPD (Relative Percent Difference) within range described in QAPP? \[MIXED\]**
 
-This is a long question, addressed in three parts.
+This question is addressed in three parts:
 
 - Part 1 sets the rules and shows the automatic results for every laboratory duplicate pair.
 
@@ -875,7 +880,7 @@ Each field duplicate pair is assessed under two rules side by side (`assess_rpd(
 A non-detect counts as 0. These rules cover laboratory results; in-situ field duplicates have no RPD rule and are assessed in Q16.
 
 |   | QAPP v3 | ADEC 2026 |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Evaluated | The higher result is at least 2x the LOQ. | Both results are at or above the LOQ (RPD), or one is below the LOQ and the other is at least 2x the LOQ (automatic fail). |
 | Not evaluable | All other pairs. | All other pairs, including one result below the LOQ and the other under 2x the LOQ. |
 
@@ -1032,17 +1037,13 @@ MANUAL: summarize the outcome, part by part. Part 1: the counts and, for each ch
 
 **20.) Were there any laboratory discrepancies, errors, data qualifiers, or QC failures (review laboratory duplicates, matrix spikes and blanks)? \[MIXED\]**
 
-The laboratory QC records (`lab_qc`: blanks, laboratory control and fortified samples, matrix spikes and duplicates, calibration checks, surrogates) are assessed by `assess_lab_qc()` against the limits the laboratory reports specified with each record; no values are hardcoded. A record is "Fail" if any applicable check fails, "Pass" if at least one check passes and none fail, and "Not evaluable" otherwise (including a missing limit). Low-level QC (LLQC) records carry no recovery limits from SGS, so they are "Not evaluable" here.
+The laboratory QC records (`lab_qc`: blanks, laboratory control and fortified samples, matrix spikes and duplicates, calibration checks, surrogates) are assessed by `assess_lab_qc()` against the limits the laboratory reports with each record. No limits are hardcoded.
 
-Blanks are assessed under two rules side by side: the QAPP v3 rule (primary; any detection above the detection limit fails) and the ADEC 2026 rule (fails at or above the LOQ). Only the QAPP rule sets the record's result.
+**Outcome per record.**
 
-A failed record rejects results through `assign_qc_status()`, by scope:
-
-- Batch controls (LCS, LCSD, CCV, ICV and similar): every result in the same batch with the same laboratory, method, analyte and fraction.
-- Blanks: detected results in the same batch, method, analyte and fraction that are below `blank_multiple` times the blank result. The multiple is a project convention set in `config.yml`; the QAPP does not state one.
-- Matrix spikes and duplicates: the parent sample only.
-
-The "Rejected" results themselves are reported under Q21.
+- Fail: any applicable check fails.
+- Pass: at least one check passes and none fail.
+- Not evaluable: otherwise, including a missing limit.
 
 ```{r q20-summary}
 lab_qc |>
@@ -1050,6 +1051,14 @@ lab_qc |>
   pivot_wider(names_from = qc_result, values_from = n, values_fill = 0) |>
   arrange(lab_name, qc_group)
 ```
+
+**Failed records and what they reject.** A failed record rejects results through `assign_qc_status()`, by scope:
+
+- Batch controls (LCS, LCSD, CCV, ICV and similar): every result in the same batch with the same laboratory, method, analyte and fraction.
+- Blanks: detected results in the same batch, method, analyte and fraction that are below `r config$qc$blank_multiple` times the blank result (the current setting of `blank_multiple` in `config.yml`). The multiple is a project convention; the QAPP does not state one.
+- Matrix spikes and duplicates: the parent sample only.
+
+The "Rejected" results themselves are reported under Q21.
 
 ```{r q20-fails}
 #| empty_what: "failed laboratory QC records"
@@ -1060,7 +1069,18 @@ lab_qc |>
          rec_limit_high, sample_rpd, rpd_limit_high, anl_batch)
 ```
 
-The table above lists every failed laboratory QC record; it is empty when there are none.
+The table above lists every failed laboratory QC record; it is empty when there are none. SGS reports nitrate and nitrite as component rows beside the total, so one failing blank can appear as several rows ([the appendix](appendix.qmd#app-q20-components)).
+
+```{r q20-actions}
+lab_qc_actions
+```
+
+The table above shows, for each failed record, its scope, how many results it matched (`n_matched`) and how many were "Rejected" (`n_rejected`).
+
+**Blanks.** Two rules are applied side by side; only the QAPP rule sets the record's result.
+
+- QAPP v3 (primary): any detection above the detection limit fails.
+- ADEC 2026: a result at or above the LOQ fails.
 
 ```{r q20-blank-rules}
 lab_qc |>
@@ -1069,20 +1089,43 @@ lab_qc |>
   arrange(lab_name, blank_qapp, blank_adec)
 ```
 
-```{r q20-actions}
-lab_qc_actions
+**Low-level quantitation checks (LLQC).** An LLQC is a control sample spiked near the LOQ.
+
+- SGS delivers LLQC records without acceptance limits, so their `qc_result` is "Not evaluable" and they never reject results.
+- They are screened, report only, in the `llqc_screen` column: recovery within `r config$qc$llqc_screen_low` to `r config$qc$llqc_screen_high` % (`config.yml`, `qc: llqc_screen_low` and `llqc_screen_high`). A spike below its LOQ is not assessed.
+- The window is a project choice, not a QAPP limit. Its basis, precedence and the SGS scan differences are in [the appendix](appendix.qmd#app-q20-llqc).
+
+```{r q20-llqc}
+#| empty_what: "LLQC records"
+lab_qc |>
+  filter(sample_type == "LLQC") |>
+  count(lab_name, analytical_method, llqc_screen, llqc_screen_basis)
 ```
 
-The table above shows, for each failed record, its scope, how many results it matched (`n_matched`) and how many were "Rejected" (`n_rejected`).
+The table above counts LLQC records by screening outcome (empty when the laboratory ran no LLQC). "Outside" records are listed below for review; none rejects a result.
+
+```{r q20-llqc-outside}
+#| empty_what: "LLQC records outside the screening window"
+lab_qc |>
+  filter(llqc_screen == "Outside") |>
+  select(lab_name, season, analyte, analytical_method, amount_spiked, loq, result, units,
+         percent_recovered, llqc_screen_low, llqc_screen_high, anl_batch)
+```
+
+**Result flags and laboratory narrative.**
 
 ```{r q20-qualifiers}
+# In-situ meter results (YSI, Hach) are not laboratory results and carry no laboratory flags.
+q20_in_situ <- read.csv(file.path(cfg$templates_dir, "in_situ_methods.csv"),
+                        colClasses = "character")$analytical_method
+
 dat |>
-  filter(!is.na(resultflag)) |>
+  filter(!is.na(resultflag), !analytical_method %in% q20_in_situ) |>
   count(lab_name, resultflag) |>
   arrange(lab_name, resultflag)
 ```
 
-Result flags above are the laboratory's own (`=` detected, `J` estimated between the detection limit and the LOQ, `U` not detected). Laboratory narrative notes, discrepancies and errors are not in the data tables; review the laboratory reports and record the finding below.
+Result flags above are the laboratory's own (`=` detected, `J` estimated between the detection limit and the LOQ, `U` not detected); in-situ meter results are left out because they carry no laboratory flags. Laboratory narrative notes, discrepancies and errors are not in the data tables; review the laboratory reports and record the finding below.
 
 MANUAL: laboratory discrepancies, errors and narrative review (not yet written for this year).
 
@@ -2284,7 +2327,7 @@ Nothing is rejected automatically, user edita are required at `year_files/{year}
 
 The pipeline stops before the export until each related primary result that is itself detected has a decision in `year_files/{year}_data_flag_decisions.csv` (`flag` Y rejects, N accepts, with `notes`). Non-detect primary results are listed but need no decision. A blank `monitoring_location_id` covers every site, a blank `result_sample_fraction` covers both fractions, and a Y row never changes a blank QC sample result. A rejected result is still uploaded and stays public: its Result Status ID is `Rejected`, its Result Qualifier carries `QCF`, and its Result Comment starts with "QC FAIL:" followed by your `notes`.
 
-**Deciding.** `ratio` is the primary result divided by the blank result. `below_multiple` is `TRUE` when the primary result is below `qc: blank_multiple` times the blank (the multiple Q20 uses for laboratory blanks; a project convention, not a QAPP rule, see `topics/qapp_revision_notes.md`). Use them as a guide, not a cutoff:
+**Deciding.** `ratio` is the primary result divided by the blank result. `below_multiple` is `TRUE` when the primary result is below `r config$qc$blank_multiple` times the blank (the current `blank_multiple` setting in `config.yml`, which Q20 also uses for laboratory blanks; a project convention, not a QAPP rule, see `topics/qapp_revision_notes.md`). Use them as a guide, not a cutoff:
 
 - `TRUE`: the primary result cannot be distinguished from contamination. Reject it unless you have a documented reason not to.
 - `FALSE`: accept it unless other evidence points to contamination.

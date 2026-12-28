@@ -45,6 +45,15 @@ ingest_sgs <- function(season,
     clean_names() |>
     remove_empty(which = c("rows", "cols"))
 
+  # SGS reports nitrate and nitrite QC records as component rows with an empty `analyte` and the
+  # name in `cas_number`, beside the Total Nitrate/Nitrite-N row. Filling the name keeps the
+  # component rows distinguishable in the QC tables; no sample rows are affected.
+  if ("cas_number" %in% names(raw)) {
+    raw <- raw |>
+      mutate(analyte = if_else(is.na(analyte) & cas_number %in% c("Nitrate", "Nitrite"),
+                               cas_number, analyte))
+  }
+
   # Stop on text such as "O.18" instead of letting it become a silent NA
   for (cn in intersect(sgs_numeric_cols, names(raw))) {
     raw[[cn]] <- to_numeric_strict(raw[[cn]], paste0(basename(path), " column ", cn), raw$sample_id)

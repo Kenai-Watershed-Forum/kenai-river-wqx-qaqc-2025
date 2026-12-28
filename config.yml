@@ -85,6 +85,13 @@ qc:
   # A failing lab blank rejects detected sample results below blank_multiple x the blank result
   # (same batch, analyte and method). The QAPP does not set a multiple; this is a project convention.
   blank_multiple: 5
+  # Q20: report-only screening window (percent recovery) for LLQC (low-level quantitation check)
+  # samples, which SGS delivers without acceptance limits. Follows EPA practice for a fortified
+  # blank at or near the minimum reporting level under Method 200.8 (EPA UCMR 4 laboratory approval
+  # document; Standard Methods 6020 QA/QC, low-level LFB). Not a QAPP limit; never rejects results.
+  # Lab-supplied limits in reference/llqc_limits.csv take precedence; blank both to turn the screen off.
+  llqc_screen_low: 50
+  llqc_screen_high: 150
   # Q3: QAPP B.5 asks for field duplicates on at least this fraction of samples (site-events) per
   # sampling event. Informational; a shortfall is explained in Q3, never stops the run.
   duplicate_min_fraction: 0.10

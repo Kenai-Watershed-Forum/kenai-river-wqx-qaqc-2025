@@ -91,3 +91,53 @@ test_that("non-blank rows have NA in the blank columns", {
 test_that("missing required columns stop with a message", {
   expect_error(assess_lab_qc(data.frame(qc_group = "blank")), "missing column")
 })
+
+# LLQC screen: invented values; report-only, never changes qc_result
+llqc <- function(percent_recovered, amount_spiked = 10, loq = 5, rec_low = NA_real_, rec_high = NA_real_,
+                 analytical_method = "M1", analyte = "A") {
+  d <- row(qc_group = "accuracy", loq = loq, percent_recovered = percent_recovered,
+           rec_limit_low = rec_low, rec_limit_high = rec_high)
+  d$sample_type <- "LLQC"; d$amount_spiked <- amount_spiked
+  d$analytical_method <- analytical_method; d$analyte <- analyte
+  d
+}
+
+test_that("LLQC screen: within, outside and edges of the 50 to 150 window", {
+  s <- function(p) assess_lab_qc(llqc(p), llqc_screen = c(50, 150))$llqc_screen
+  expect_equal(s(100), "Within")
+  expect_equal(s(50), "Within")
+  expect_equal(s(150), "Within")
+  expect_equal(s(49), "Outside")
+  expect_equal(s(151), "Outside")
+})
+
+test_that("LLQC screen never changes qc_result", {
+  out <- assess_lab_qc(llqc(20), llqc_screen = c(50, 150))
+  expect_equal(out$llqc_screen, "Outside")
+  expect_equal(out$qc_result, "Not evaluable")
+})
+
+test_that("LLQC spiked below the LOQ is not assessed", {
+  out <- assess_lab_qc(llqc(0, amount_spiked = 2, loq = 5), llqc_screen = c(50, 150))
+  expect_equal(out$llqc_screen, "Spike below LOQ (not assessed)")
+})
+
+test_that("LLQC screen is Not evaluable when disabled, and NA on other sample types", {
+  expect_equal(assess_lab_qc(llqc(100))$llqc_screen, "Not evaluable")
+  expect_true(is.na(assess(percent_recovered = 100)$llqc_screen))
+})
+
+test_that("lab-supplied limits override the project window; EDD limits override both", {
+  lim <- data.frame(analytical_method = "M1", analyte = "A", rec_low = 90, rec_high = 110)
+  out <- assess_lab_qc(llqc(120), llqc_screen = c(50, 150), llqc_limits = lim)
+  expect_equal(out$llqc_screen, "Outside")
+  expect_equal(out$llqc_screen_basis, "lab-supplied limits")
+  edd <- assess_lab_qc(llqc(120, rec_low = 70, rec_high = 130), llqc_screen = c(50, 150), llqc_limits = lim)
+  expect_equal(edd$llqc_screen_basis, "EDD limits")
+  expect_equal(edd$qc_result, "Pass")
+})
+
+test_that("read_llqc_limits returns NULL for a header-only file", {
+  f <- tempfile(fileext = ".csv"); writeLines("analytical_method,analyte,rec_low,rec_high", f)
+  expect_null(read_llqc_limits(f))
+})

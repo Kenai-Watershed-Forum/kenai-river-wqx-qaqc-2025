@@ -1,0 +1,30 @@
+---
+title: "Appendix: Supporting Detail"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+config <- yaml::read_yaml(here::here("config.yml"))
+```
+
+This appendix holds supporting detail for QA/QC questions that is useful for a reviewer or maintainer but not needed to follow the [QA/QC chapter](qaqc.qmd): sources, precedence rules, vendor data quirks and limitations. It reports no results; findings, tables and decisions stay in each question's own section. Settings from `config.yml` are printed from the file.
+
+## Q20: Laboratory QC {#app-q20}
+
+### LLQC screen: basis and precedence {#app-q20-llqc}
+
+**Basis for the window.** The screen is a recovery between `r config$qc$llqc_screen_low` and `r config$qc$llqc_screen_high` %. The QAPP is silent on LLQC limits and the laboratory supplies none, so the window follows EPA drinking water practice for a fortified blank at or near the minimum reporting level (EPA, UCMR 4 Laboratory Approval Requirements and Information Document; Standard Methods 6020 QA/QC; EPA Method 533). It is used because the project analyzes by EPA Method 200.8 under an EPA-approved QAPP; Method 200.8 itself has no near-LOQ check. Stricter windows exist (for example 80 to 120 % in some data validation guidance) and were not chosen.
+
+**Precedence.** Limits on the laboratory record come first, then a matching row in `reference/llqc_limits.csv` (method and analyte), then the project window. The `llqc_screen_basis` column shows which applied. Add rows to `llqc_limits.csv` if the laboratory supplies its own limits.
+
+**Spikes below the LOQ.** A recovery near zero there usually means the spike was not detected, not that the laboratory performed poorly. This is an inference from the spike amounts that the laboratory should confirm.
+
+**Limitations.** The cited practice comes from drinking water programs, not surface water monitoring, and the sources were read as summaries; check the tables before quoting specific values.
+
+### SGS dissolved metals scans {#app-q20-scans}
+
+SGS offers two EPA 200.8 dissolved metals scans: a standard scan and a low-level scan. The laboratory states (project manager email, 2026-08-24) that the only QC difference is that the low-level scan has no LLQC, so none is expected when it is used. The reporting limits differ; they are in `reference/sgs_dissolved_metals_limits.csv` and the laboratory's sheet is linked from Q8. The general QC limits on that sheet belong to the standard scan; they are not LLQC limits. The sheet defines the LOD as 0.75 times the LOQ, whereas the QAPP and an earlier laboratory note use one half.
+
+### Nitrate and nitrite component rows {#app-q20-components}
+
+SGS reports each nitrate/nitrite QC record as three rows: Nitrate and Nitrite component rows, and the reported Total Nitrate/Nitrite-N row. In the laboratory file the component rows have an empty `analyte` and carry the name in `cas_number`; `ingest_sgs()` copies it into `analyte` so the rows are distinguishable. Component rows match no sample result (sample results are reported only as the total), so the total row does the rejecting.

@@ -1,7 +1,7 @@
 lab_name,season,qc_group,sample_type,sample_id,analyte,analytical_method,qc_check,result,resultflag,units,loq,dl,percent_recovered,rec_limit_low,rec_limit_high,sample_rpd,rpd_limit_high,anl_batch
-SGS,spring,blank,CB,CB for HBN 1911780 (WFI/3187),NA,SM21 4500NO3-F,Blank,0.0685,J,mg/L,0.1,0.025,NA,NA,NA,NA,NA,WFI3187
+SGS,spring,blank,CB,CB for HBN 1911780 (WFI/3187),Nitrate,SM21 4500NO3-F,Blank,0.0685,J,mg/L,0.1,0.025,NA,NA,NA,NA,NA,WFI3187
 SGS,spring,blank,CB,CB for HBN 1911780 (WFI/3187),Total Nitrate/Nitrite-N,SM21 4500NO3-F,Blank,0.0685,J,mg/L,0.1,0.025,NA,NA,NA,NA,NA,WFI3187
-SGS,spring,blank,MB,MB for HBN 1911780 (WFI/3187),NA,SM21 4500NO3-F,Blank,0.137,J,mg/L,0.2,0.05,NA,NA,NA,NA,NA,WFI3187
+SGS,spring,blank,MB,MB for HBN 1911780 (WFI/3187),Nitrate,SM21 4500NO3-F,Blank,0.137,J,mg/L,0.2,0.05,NA,NA,NA,NA,NA,WFI3187
 SGS,spring,blank,MB,MB for HBN 1911780 (WFI/3187),Total Nitrate/Nitrite-N,SM21 4500NO3-F,Blank,0.137,J,mg/L,0.2,0.05,NA,NA,NA,NA,NA,WFI3187
 SGS,spring,accuracy,MS,1251731006MS,Total Nitrate/Nitrite-N,SM21 4500NO3-F,Recovery,5.93,=,mg/L,0.2,0.05,114,90,110,NA,NA,WFI3187
 SGS,spring,accuracy,MS,1251737001 MS FOR [WFI3187],Total Nitrate/Nitrite-N,SM21 4500NO3-F,Recovery,6.34,=,mg/L,0.2,0.05,125,90,110,NA,NA,WFI3187

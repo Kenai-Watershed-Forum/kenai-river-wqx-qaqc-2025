@@ -14,3 +14,5 @@ book:
       chapters:
       - chapters/cdx_upload.qmd
     - chapters/references.qmd
+  appendices:
+    - chapters/appendix.qmd

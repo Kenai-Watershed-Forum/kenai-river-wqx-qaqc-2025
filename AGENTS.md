@@ -25,7 +25,7 @@ data/<year>/      Raw lab files, TRACKED in git (never add data/* to .gitignore;
 year_files/       Year inputs: planned_samples.xlsx, sampled_locations.csv, unit_scale_reviewed.csv, _TEMPLATE_data_flag_decisions.csv, images/
 functions/        ingest_*.R, format_wqx.R, apply_qaqc_flags.R, generate_cdx_export.R, check_*.R, show_table.R, prelim_helpers.R, pdf_extract/
 reference/        dat_contract.md, wqx_templates/, wqx_domains/, baseline_sites.csv, wqx_station_snapshot.csv, thresholds, acronyms.csv, docx helpers
-chapters/         qaqc.qmd (pipeline + report), cdx_upload.qmd, intro.qmd, acronyms.qmd, references.qmd, prelim_report/
+chapters/         qaqc.qmd (pipeline + report), appendix.qmd (rules, rationale; no results), cdx_upload.qmd, intro.qmd, acronyms.qmd, references.qmd, prelim_report/
 output/           cdx/ (upload files), qaqc/ (assessed_results.csv, tables/), intermediate/, report/ (HTML), report_docx/ (Word); all TRACKED
 example_2025/     Filled-in example (config, year_files, 7 lab spreadsheets); README says how to recover the full 2025 set (commit 6ea0ae3)
 render_example.R  render_example(publish = FALSE, force = FALSE) swaps the example in, renders HTML then docx, restores the blanks
@@ -51,6 +51,7 @@ Never include the `KENAI_WQX-` prefix in any ID column (WQX Web prepends it; WQP
 | `topics/qapp_revision_notes.md` | Porting any QAPP-based question; every QAPP interpolation gets a row |
 | `topics/adec_and_docs.md` | ADEC/Integrated Report context, book and docs |
 | `topics/pdf_extraction.md` | PDF extraction, 2014-2018 reconcile |
+| `topics/appendix_conventions.md` | Moving rationale or rules out of a Q section into `chapters/appendix.qmd` |
 | `topics/pending_tasks_done.md` | History of a finished item |
 | `lessons_learned/README.md` | User points to a `{year}_lessons_learned.md` to apply to the template |
 
