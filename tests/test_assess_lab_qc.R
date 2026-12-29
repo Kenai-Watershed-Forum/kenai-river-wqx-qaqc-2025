@@ -57,9 +57,9 @@ test_that("blank: U/ND passes both rules", {
   expect_equal(assess(qc_group = "blank", result = 3, resultflag = "ND")$blank_qapp, "Pass")
 })
 
-test_that("blank: J detection between DL and LOQ fails QAPP, passes ADEC", {
+test_that("blank: J detection between DL and LOQ passes ADEC (primary), fails the QAPP-style rule", {
   out <- assess(qc_group = "blank", result = 5, resultflag = "J", loq = 10, dl = 3)
-  expect_equal(c(out$qc_result, out$blank_qapp, out$blank_adec), c("Fail", "Fail", "Pass"))
+  expect_equal(c(out$qc_result, out$blank_qapp, out$blank_adec), c("Pass", "Fail", "Pass"))
   expect_equal(out$qc_check, "Blank")
 })
 
@@ -140,4 +140,10 @@ test_that("lab-supplied limits override the project window; EDD limits override 
 test_that("read_llqc_limits returns NULL for a header-only file", {
   f <- tempfile(fileext = ".csv"); writeLines("analytical_method,analyte,rec_low,rec_high", f)
   expect_null(read_llqc_limits(f))
+})
+
+test_that("blank: qc_result follows the ADEC rule (fail only at or above the LOQ)", {
+  expect_equal(assess(qc_group = "blank", result = 10, resultflag = "=", loq = 10, dl = 3)$qc_result, "Fail")
+  expect_equal(assess(qc_group = "blank", result = 9.9, resultflag = "J", loq = 10, dl = 3)$qc_result, "Pass")
+  expect_equal(assess(qc_group = "blank", result = 5, resultflag = "J", loq = NA_real_)$qc_result, "Not evaluable")
 })

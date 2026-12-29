@@ -1038,7 +1038,7 @@ lab_qc |>
 
 - Batch controls (LCS, LCSD, CCV, ICV and similar): every result in the same batch with the same laboratory, method, analyte and fraction.
 - Blanks: detected results in the same batch, method, analyte and fraction that are below `r config$qc$blank_multiple` times the blank result (the current setting of `blank_multiple` in `config.yml`). The multiple is a project convention; the QAPP does not state one.
-- Matrix spikes and duplicates: the parent sample only.
+- Matrix spikes and duplicates: the parent sample only. A spike made on another client's sample in the same laboratory batch rejects nothing of ours (@sec-app-q20-spikes).
 
 The "Rejected" results themselves are reported under Q21.
 
@@ -1046,7 +1046,8 @@ The "Rejected" results themselves are reported under Q21.
 #| empty_what: "failed laboratory QC records"
 lab_qc |>
   filter(qc_result == "Fail") |>
-  select(lab_name, season, qc_group, sample_type, sample_id, analyte, analytical_method,
+  mutate(fraction = lab_qc_fraction(dissolved, analytical_method)) |>
+  select(lab_name, season, qc_group, sample_type, sample_id, analyte, fraction, analytical_method,
          qc_check, result, resultflag, units, loq, dl, percent_recovered, rec_limit_low,
          rec_limit_high, sample_rpd, rpd_limit_high, anl_batch)
 ```
@@ -1059,10 +1060,10 @@ lab_qc_actions
 
 The table above shows, for each failed record, its scope, how many results it matched (`n_matched`) and how many were "Rejected" (`n_rejected`).
 
-**Blanks.** Two rules are applied side by side; only the QAPP rule sets the record's result.
+**Blanks.** Two rules are applied side by side; only the ADEC rule sets the record's result (decided 2026-12-28).
 
-- QAPP v3 (primary): any detection above the detection limit fails.
-- ADEC 2026: a result at or above the LOQ fails.
+- ADEC 2026 (primary): a result at or above the LOQ fails; a J-flagged trace below the LOQ passes.
+- QAPP v3 style (comparison): any detection above the detection limit fails. The QAPP states no blank limit.
 
 ```{r q20-blank-rules}
 lab_qc |>
@@ -1090,7 +1091,8 @@ The table above counts LLQC records by screening outcome (empty when the laborat
 #| empty_what: "LLQC records outside the screening window"
 lab_qc |>
   filter(llqc_screen == "Outside") |>
-  select(lab_name, season, analyte, analytical_method, amount_spiked, loq, result, units,
+  mutate(fraction = lab_qc_fraction(dissolved, analytical_method)) |>
+  select(lab_name, season, analyte, fraction, analytical_method, amount_spiked, loq, result, units,
          percent_recovered, llqc_screen_low, llqc_screen_high, anl_batch)
 ```
 
@@ -1109,13 +1111,57 @@ dat |>
 
 Result flags above are the laboratory's own (`=` detected, `J` estimated between the detection limit and the LOQ, `U` not detected); in-situ meter results are left out because they carry no laboratory flags. Laboratory narrative notes, discrepancies and errors are not in the data tables; review the laboratory reports and record the finding below.
 
-MANUAL: laboratory discrepancies, errors and narrative review (not yet written for this year).
+MANUAL: laboratory discrepancies, errors and narrative review:
+
+**Response. Yes, there were laboratory QC failures. 17 of 858 laboratory results were rejected, all SGS total nitrate/nitrite: 16 by one failed summer blank and 1 by a failed matrix spike. No calibration, surrogate or laboratory control sample (LCS) check failed, so no whole batch was rejected. No sample was rerun at SGS; none was requested. No other discrepancies or errors were found in the laboratory reports.**
+
+**How failures are judged**
+
+- **Blank: fails at or above the LOQ (ADEC 2026). The QAPP sets no blank limit. A detected result below 5 times a failing blank in the same batch is rejected (project convention). This agrees with SGS's spring narrative, which finds no effect from a method blank below the LOQ.**
+
+- **Matrix spike: the acceptance window is 90 to 110 %. A failure rejects only its parent sample (@sec-app-q20-spikes).**
+
+- **Reading the checks: a blank is clean water that should read zero, so a detection suggests contamination. A matrix spike adds a known amount to a real sample; recovery above 100 % suggests the method reads high in that sample, below 100 % that it reads low.**
+
+**SGS (7 failed rows: 1 blank, 6 matrix spike)**
+
+- **Summer nitrate/nitrite calibration blank (batch WFI3200): 0.239 mg/L, above the LOQ (0.1). Results in the batch may read high, and all 16 were below 5 times the blank (1.2 mg/L), so all 16 are rejected.**
+
+- **Nitrate/nitrite matrix spikes (5 spring, 1 summer): four high recoveries (111 to 125 %) and two low (83.5 and 88 %). SGS flagged each spike and judges accuracy by the LCS, which passed, so the cause is likely the sample waters, not the method. Two spikes were made on field samples (spring 1251731006 and summer 1253728004), so those two results are rejected (the summer one is also covered by the blank). The other four were made on samples not in this project's report and reject nothing of ours (@sec-app-q20-spikes).**
+
+- **Calibration and surrogate checks all passed.**
+
+**Not failures**
+
+- **Blank traces below the LOQ pass: nitrate/nitrite (0.026 to 0.137 mg/L), SGS total zinc (2.06 and 2.24 ug/L, LOQ 4) and SWWTP total suspended solids (0.333 mg/L, spring BLANK 1 and BLANK 3, a 0.0001 g weight gain, the smallest step the balance reads). They fail the stricter QAPP-style test of any detection above the detection limit (12 of 329 blank rows) and are shown beside the ADEC result above. None of them rejected a result.**
+
+- **Counts are table rows, not independent events: SGS reports nitrate/nitrite as component rows beside the total (@sec-app-q20-components), so pass counts are inflated.**
+
+**Other**
+
+- **Result flags are only `=` (detected), `J` (estimated trace) and `U` (not detected).**
+
+- **LLQC records (SGS) have no laboratory limits and are not assessed in this question.**
+
+- **Rejections are reported under Q21; nothing was deleted.**
 
 <br>
 
 **21.) Is any laboratory data rejected and why? \[MIXED\]**
 
-This question covers laboratory results; whereas in-situ field readings are covered under Q16. A result is "Rejected" when any of these apply: a failed laboratory QC record (Q20), a blank fail (Q20), a field duplicate RPD fail under QAPP v3 (Q19), a decision recorded as Y in `year_files/{year}_data_flag_decisions.csv` (Q18, Q19), or a missed holding time (Q17). `finalize_qc_status()` combines them, so that `export_dat` holds each result's final `qc_status` and every reason in `qc_fail_reason`. "Rejected" results stay in the export with a flag; they are not deleted.
+This question covers grab samples collected in the field and brought to laboratories; whereas in-situ field readings are covered under Q16. A result is "Rejected" when any of these apply:
+
+- A failed laboratory QC record (Q20)
+
+- A blank fail (Q20)
+
+- A field duplicate RPD fail under QAPP v3 (Q19)
+
+- A decision recorded as Y in `year_files/{year}_data_flag_decisions.csv` (Q18, Q19)
+
+- A missed holding time (Q17)
+
+`finalize_qc_status()` combines them, so that `export_dat` holds each result's final `qc_status` and every reason in `qc_fail_reason`. "Rejected" results stay in the export with a flag; they are not deleted.
 
 ```{r q21-summary}
 q21_dat <- export_dat |>
@@ -1171,7 +1217,19 @@ rejected |>
 
 The table above lists every "Rejected" result with the reason(s); it is empty when none are rejected. Each blank-fail reason names the blank, its result and its batch.
 
-MANUAL: discussion of the rejected data (not yet written for this year).
+MANUAL: discussion of the rejected data
+
+**Response. Yes. 42 of 635 grab sample results (6.6 %) were rejected. They stay in the export with a flag and reason; none was deleted. Detail is in the tables above; the reasons are covered in the questions cited.**
+
+**By reason (a result can have more than one)**
+
+- **Laboratory QC (Q20): 17 results, all SGS total nitrate/nitrite. 16 were rejected by one failed summer calibration blank and 1 by a failed matrix spike on its own sample.**
+
+- **Manual decisions (25 results):**
+
+  - **Zinc, 23 results (16 dissolved, 7 total), from the field blank review (Q42).**
+
+  - **Dissolved lead, 2 results, the field duplicate pair with one detection (Q19).**
 
 <br>
 
@@ -1225,11 +1283,13 @@ The table above is empty when no values were corrected.
 
 MANUAL: corrections made outside the code (lab reissues, hand-edited files, corrected copies such as `<name>_corrected.xlsx` with their `corrections_log` sheet) and any change to methods during the season (not yet written for this year).
 
+- **See above tables within Q22 for miscellaneous updates to site names, units, and others.**
+
 <br>
 
 **23.) Is the dataset complete and did you receive the expected number of results? \[MIXED\]**
 
-Expected results come from `year_files/planned_samples.xlsx`, checked by the gate in the pipeline run. Expected = planned primary results plus planned field QC results (field duplicates, field blanks, trip blanks). Lab-internal QC (method blanks, LCS, matrix spikes) is not counted. The QAPP does not say whether planned field QC counts toward the expected total; see `topics/qapp_revision_notes.md`. Season is the sampling event nearest to each result's collection date. Every planned result not received counts as a shortfall.
+Expected results come from `year_files/planned_samples.xlsx`, checked by the gate in the pipeline run. Expected = planned primary results plus planned field QC results (field duplicates, field blanks, trip blanks). Lab-internal QC (method blanks, LCS, matrix spikes) is not counted. The current QAPP does not say whether planned field QC counts toward the expected total (see `topics/qapp_revision_notes.md)`. Season is the sampling event nearest to each result's collection date. Every planned result not received counts as a shortfall.
 
 For each planned analyte, site, sample type and season (one cell):
 
@@ -1305,6 +1365,18 @@ The table above is empty when every received result was planned.
 
 MANUAL: reasons for each shortfall (for example, sites the crews could not reach, lost or broken samples, lab omissions) and whether each unplanned result was deliberate (not yet written for this year).
 
+- **Rationale for the missing sample results include:**
+
+  - **Two site visits in spring 2025 did not occur due to inaccessible field conditions**
+
+  - **A dissolved metals grab sample was collected and analyzed at one additional site upstream beyond what was planned (RM31)**
+
+  - **A total metals grab sample collection bottle was missing from the RM82 spring kit**
+
+  - **A YSI ProQuatro was not available to accompany the crew traveling to RM50 in spring 2025**
+
+  - **A few dissolved oxygen observations were flagged as unrealistic earlier and therefore not considered in the data pipeline (see Q4)**
+
 <br>
 
 **24.) Was the data collected representative of environmental conditions? \[MIXED\]**
@@ -1318,7 +1390,9 @@ tibble(
 )
 ```
 
-MANUAL: whether the events represent typical conditions (for example, river stage and discharge on each sampling day, recent rain or flood events, unusual temperatures, and how the dates compare with the QAPP's target sampling windows). Not yet written for this year; the legacy `2025.qmd` also left this question to manual prose.
+MANUAL: whether the events represent typical conditions (for example, river stage and discharge on each sampling day, recent rain or flood events, unusual temperatures, and how the dates compare with the QAPP's target sampling windows).
+
+- **No meteorological or timing issues of the two sampling days were believed to be exceptional.**
 
 <br>
 
@@ -1357,7 +1431,9 @@ completeness_tbl(cma_primary, accepted, received, config$completeness$goal_a) |>
 
 The first table is the overall result and the second is by analyte and fraction. The goal is `goal_a` in `config.yml`; the ADEC range is shown there for comparison.
 
-MANUAL: discussion of any analyte below the goal (not yet written for this year).
+MANUAL: discussion of any analyte below the goal
+
+- **Three parameters for 2025 do not meet Completeness Goal A based on the criteria being applied in this document. Total Nitrate/Nitrite-N, as well as both fractions of zinc (dissolved and total) had enough samples rejected due to QC criteria that Goal A is not met in this dataset.**
 
 <br>
 
@@ -1390,13 +1466,19 @@ planned_cmp |>
 
 The first table is by sample type and overall; the second is by analyte and fraction, over all planned sample types.
 
-MANUAL: discussion of any analyte below the goal, and the causes of shortfalls already described in Q23 (not yet written for this year).
+MANUAL: discussion of any analyte below the goal, and the causes of shortfalls already described in Q23.
+
+- **Dissolved zinc fails the Completion Goal B criteria. Total Nitrate/Nitrite-N is borderline failure, but technically passes by just 0.4%.**
+
+- **The rationale for acceptance and rejection of individual parameters is discussed in other questions. Total Nitrate/Nitrite-N is related primarily to laboratory spike recovery rates outside of desired range, and dissolved zinc due to likely field blank contamination.**
 
 <br>
 
 **27.) Was the QA officer consulted for any data concerns? \[MANUAL\]**
 
-MANUAL: whether the QA officer was consulted about any data concerns this year, with the date, the concern, and the outcome (not yet written for this year).
+MANUAL: whether the QA officer was consulted about any data concerns this year, with the date, the concern, and the outcome.
+
+- **The current QAPP lists the project officer and the QA officer as being the same individual, the author of this report. Future project iterations aims to occupy the QA officer role with a separate individual.**
 
 <br>
 
@@ -1404,11 +1486,7 @@ MANUAL: whether the QA officer was consulted about any data concerns this year, 
 
 Project policy: all results are submitted under the monitoring locations already registered in CDX (the sites in the approved QAPP). New locations are not created, because that would require a modified and re-approved QAPP. When the place actually sampled differs slightly from a registered location, the difference is described in a note and the registered location is still used.
 
-`reference/baseline_sites.csv` is the single source of site coordinates for the whole pipeline: the locations and coordinates registered in CDX. The ingest contract check, the Activity Latitude and Longitude in the export, and this section all read it (its identifiers carry the `KENAI_WQX-` prefix, removed here to match the upload IDs; the contract check and `format_wqx.R` stop if a location is not in that file).
-
-Places the crews actually sample that differ from a registered location are recorded by the user in `year_files/sampled_locations.csv` (columns `monitoring_location_id`, `sampled_latitude`, `sampled_longitude`, `notes`; a header-only file means no differences). Nothing in the pipeline can detect a changed sampling location, so fill this file in each year from field records. Entries that differ from the registered coordinates by more than the tolerance below are listed for your attention. Assumption: `baseline_sites.csv` holds the coordinates registered in CDX; it was last checked against the Water Quality Portal listing of the organization's locations on `r config$sites$verified_date` (set in `config.yml`; update it when you re-check) and should be re-checked if sites change. Every ID in `sampled_locations.csv` must exist in `baseline_sites.csv` (the render stops otherwise); IDs with no results this year raise a warning.
-
-Format consistency: every coordinate in the export is taken from `baseline_sites.csv`, so all locations share one source and format. The checks below therefore test that each value is numeric, that longitude is negative, and that it matches the registered value, rather than comparing the number of decimal places.
+Coordinates come from `reference/baseline_sites.csv`, and places the crews actually sample that differ from a registered location are recorded in `year_files/sampled_locations.csv`. Nothing in the pipeline can detect a changed sampling location, so fill that file in each year from field records. Entries that differ from the registered coordinates by more than the tolerance below are listed for your attention. Sources, assumptions and the format checks are in @sec-app-q28.
 
 ```{r q28-check}
 # Differences below this distance are treated as rounding
@@ -1483,7 +1561,7 @@ site_check |>
   )
 ```
 
-Every count above should be zero except `sampled_location_differs_from_qapp`, which is informational (the registered location is still used for the upload). Each location with a problem or a sampled-location difference is listed below and written to `output/qaqc/q28_coordinate_differences.csv`. Use the blank `notes` column to describe each one (where the crew sampled and why); a difference is documented, not fixed by adding a new location. Notes already in that file are kept when the document is re-rendered (matched on location ID and issue).
+Every count above should be zero except `sampled_location_differs_from_qapp`, which is informational (the registered location is still used for the upload). Each location with a problem or a sampled-location difference is listed below and written to `output/qaqc/q28_coordinate_differences.csv`. Describe each sampled-location difference (where the crew sampled and why) in the `notes` column of `year_files/sampled_locations.csv`.
 
 ```{r q28-problems}
 #| empty_what: "location problems"
@@ -1520,10 +1598,12 @@ if (file.exists(q28_path)) {
     coord_diffs$notes <- coalesce(prior, "")
   }
 }
-# Seed empty notes from the user's sampled_locations.csv note
+# For a sampled-location difference, the note in sampled_locations.csv is the source of truth and
+# overrides any carried-over output note; a blank source note keeps the carried-over one
 coord_diffs <- coord_diffs |>
-  mutate(notes = if_else(notes == "" & issue == "Sampled location differs from QAPP-registered location",
-                         coalesce(sampled_note, ""), notes)) |>
+  mutate(notes = if_else(issue == "Sampled location differs from QAPP-registered location" &
+                           !is.na(sampled_note) & sampled_note != "",
+                         sampled_note, notes)) |>
   select(-sampled_note)
 
 write_csv(coord_diffs, q28_path)
@@ -1540,7 +1620,7 @@ if (knitr::is_html_output()) {
 }
 ```
 
-The link above downloads the table as a CSV that you can fill in; to keep notes in the repo, edit `output/qaqc/q28_coordinate_differences.csv` directly.
+The link above downloads the table as a CSV for reference. The output file is regenerated on each render, so record notes in `year_files/sampled_locations.csv`.
 
 ```{r q28-cue}
 #| results: asis
@@ -1549,7 +1629,7 @@ if (any(coord_diffs$issue == "Sampled location differs from QAPP-registered loca
       "For the location(s) below, the coordinates where crews sample differ from the coordinates ",
       "registered in CDX and listed in the QAPP. The upload uses the registered location. ",
       "Describe the difference where appropriate in this report (and in the `notes` column of ",
-      "the CSV above). The QAPP site coordinates should be updated at the next QAPP revision.\n\n",
+      "`year_files/sampled_locations.csv`). The QAPP site coordinates should be updated at the next QAPP revision.\n\n",
       paste0("- ", unique(coord_diffs$monitoring_location_id[
         coord_diffs$issue == "Sampled location differs from QAPP-registered location"]),
         collapse = "\n"),
@@ -1585,7 +1665,9 @@ if (knitr::is_html_output()) {
 }
 ```
 
-MANUAL: confirm the registered location list in CDX still matches the QAPP and that the map looks right; describe in `notes` (and here) any place where sampling differed from a registered location (not yet written for this year).
+MANUAL: confirm the registered location list in CDX still matches the QAPP and that the map looks right; describe in `notes` (and here) any place where sampling differed from a registered location.
+
+- **All sampled coordinates match the planned coordinates in QAPP, with the exception of Slikok Creek for reasons described above in the table.**
 
 <br>
 
@@ -1608,7 +1690,9 @@ cdx_docs
 
 `found_in_repo = FALSE` is informational only (the attachment is uploaded from wherever you keep it). The QAPP filename must be the currently approved version.
 
-MANUAL: confirm that the QAPP named above is the approved version and is attached to the project in CDX, and list any other supporting documents attached (not yet written for this year).
+MANUAL: confirm that the QAPP named above is the approved version and is attached to the project in CDX, and list any other supporting documents attached.
+
+- **We will ensure that the current QAPP will be uploaded to accompany the results upload to CDX.**
 
 <br>
 
@@ -1655,7 +1739,9 @@ if (any(project_checks$passed %in% FALSE)) {
 }
 ```
 
-MANUAL: confirm the project ID, name, QAPP approval status and agency, and description URL against the project record in WQX Web, and note any change since last year (not yet written for this year).
+MANUAL: confirm the project ID, name, QAPP approval status and agency, and description URL against the project record in WQX Web, and note any change since last year.
+
+- **All project metadata for 2025 is available and correct.**
 
 <br>
 
@@ -1699,13 +1785,15 @@ if (any(org_checks$passed %in% FALSE)) {
 }
 ```
 
-MANUAL: confirm that the organization ID matches the one shown in your WQX Web account (not yet written for this year).
+MANUAL: confirm that the organization ID matches the one shown in your WQX Web account.
+
+- **Confirmed**
 
 <br>
 
 **32.) Are the time zones consistent and correct (AKDT in summer)? \[MIXED\]**
 
-All sampling is in the Kenai watershed, so the correct zone follows from the date alone: AKDT from the second Sunday of March to the first Sunday of November, AKST otherwise (`akt_zone()` in `functions/clock_utils.R`, from the time zone database). The results file has no time zone columns. The WQX Web import configuration adds Activity Start and Analysis Start Time Zone as a constant (`cdx: import_config_time_zone` in `config.yml`, `AKDT` in the saved import configuration), so this check confirms that every activity and analysis date falls in that zone. If any date is AKST, the import configuration must be changed before upload.
+All sampling is in the Kenai watershed, so the correct zone follows from the date alone (AKDT in summer, AKST otherwise; rule in @sec-app-q32-rule). The results file has no time zone columns: the WQX Web import configuration adds the Activity Start and Analysis Start Time Zone as a constant (`cdx: import_config_time_zone` in `config.yml`). This check confirms that every activity and analysis date falls in that zone. If any date is AKST, the import configuration must be changed before upload.
 
 ```{r q32}
 zone_tbl <- bind_rows(
@@ -1756,7 +1844,7 @@ MANUAL: confirm that field and lab clocks were set to local Alaska time, and not
 
 **33.) Are all media types included? Media types appropriate to Characteristic? \[MIXED\]**
 
-Every upload row carries the Activity Media Name set in `config.yml` (`wqx: activity_media_name`), and each Characteristic Name is checked against EPA's WQX Characteristic domain list (accepted names only). Both lists are copies of EPA's downloads in `reference/wqx_domains/` (downloaded `r config$wqx$domain_download_date`; see the README there). This program samples surface water only, so one media type is expected; the check confirms that the configured value is valid and that no row is blank or different.
+Every upload row carries the configured Activity Media Name, and each Characteristic Name is checked against EPA's WQX domain list (sources and settings in @sec-app-q33-lists). This program samples surface water only, so one media type is expected; the check confirms that the configured value is valid and that no row is blank or different.
 
 ```{r q33}
 source(here("functions/check_wqx_domain.R"))
@@ -1838,7 +1926,9 @@ if (any(!q34_checks$passed)) {
 
 Sample Collection Method ID is optional; `r sum(!is.na(export_dat$sample_collection_method_id) & export_dat$sample_collection_method_id != "")` of `r nrow(export_dat)` rows carry one. The thermal preservative is a fixed value in `config.yml` (`wqx: thermal_preservative`), so the sample temperature at receipt is not verified here (Q17).
 
-MANUAL: confirm the container, preservative and equipment descriptions against the laboratory sample receipt and the field sampling log, and decide whether a Sample Collection Method ID should be supplied (not yet written for this year).
+MANUAL: confirm the container, preservative and equipment descriptions against the laboratory sample receipt and the field sampling log, and decide whether a Sample Collection Method ID should be supplied.
+
+- **Container, preservative, and equipment descriptions are all present and correct.**
 
 <br>
 
@@ -1913,7 +2003,9 @@ if (nrow(type_missing) > 0) {
 
 Whether each planned QC sample arrived is assessed in Q23. `received` counts only planned results; `rows_in_export` counts every export row of that Activity Type, so it also includes results that were not planned (listed in Q23).
 
-MANUAL: confirm that each QC sample type recorded in the field log (duplicates, field blanks, trip blanks) appears with the Activity Type shown above (not yet written for this year).
+MANUAL: confirm that each QC sample type recorded in the field log (duplicates, field blanks, trip blanks) appears with the Activity Type shown above.
+
+- **Duplicates, field blanks, and trip blanks all appear as their appropriate labels in the Activity Type column**
 
 <br>
 
@@ -1949,7 +2041,9 @@ if (any(!q36_checks$passed)) {
 }
 ```
 
-MANUAL: confirm that the subdivision matches the water body sampled (for example, a lake or estuary site would need a different value; not yet written for this year).
+MANUAL: confirm that the subdivision matches the water body sampled (for example, a lake or estuary site would need a different value)
+
+- **"Surface Water" appears as the activity media subdivision for all observations**
 
 <br>
 
@@ -1994,7 +2088,9 @@ if (any(!q37_checks$passed)) {
 }
 ```
 
-MANUAL: confirm that every sample was collected at the depth reported, and note any exception (not yet written for this year).
+MANUAL: confirm that every sample was collected at the depth reported, and note any exception.
+
+- **All grab samples and in-situ observations are taken from a depth of 15 cm**
 
 <br>
 
@@ -2106,9 +2202,9 @@ q39 |>
     max          = stat_or_na(detected_value, max),
     range_source = paste(sort(unique(range_source)), collapse = "; "),
     n_outside    = sum(outside),
-    .by = c(characteristic_name, result_unit)
+    .by = c(characteristic_name, result_sample_fraction, result_unit)
   ) |>
-  arrange(characteristic_name, result_unit)
+  arrange(characteristic_name, result_sample_fraction, result_unit)
 ```
 
 `n_no_value` counts results with no numeric value (for example non-detects reported blank); how non-detects are reported is checked in Q41. A result with no unit takes the unit of the other results of the same Characteristic when there is only one; a unit of `(missing)` remains only when that is not possible (Q40). Range rows that name a Characteristic are tied to its unit, so if a year reports a Characteristic in a different unit (for example mg/L instead of ug/L), only the default row for that unit applies until a specific row is added.
@@ -2117,7 +2213,7 @@ q39 |>
 #| empty_what: "detected results outside their plausible range"
 q39 |>
   filter(outside) |>
-  select(activity_id, characteristic_name, result_value, result_unit, min_plausible, max_plausible, qc_status) |>
+  select(activity_id, characteristic_name, result_sample_fraction, result_value, result_unit, min_plausible, max_plausible, qc_status) |>
   arrange(characteristic_name, result_value)
 ```
 
@@ -2279,10 +2375,10 @@ export_dat |>
     loq_max      = suppressWarnings(max(as.numeric(result_detection_limit_value_1), na.rm = TRUE)),
     mdl_min      = suppressWarnings(min(as.numeric(result_detection_limit_value_2), na.rm = TRUE)),
     mdl_max      = suppressWarnings(max(as.numeric(result_detection_limit_value_2), na.rm = TRUE)),
-    .by = c(characteristic_name, result_unit)
+    .by = c(characteristic_name, result_sample_fraction, result_unit)
   ) |>
   mutate(across(c(loq_min, loq_max, mdl_min, mdl_max), \(x) if_else(is.finite(x), x, NA_real_))) |>
-  arrange(characteristic_name)
+  arrange(characteristic_name, result_sample_fraction)
 ```
 
 ```{r q41-stop}

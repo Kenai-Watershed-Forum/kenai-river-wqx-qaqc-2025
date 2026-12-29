@@ -30,7 +30,17 @@
 #   blank_multiple  positive number (config$qc$blank_multiple)
 # Returns list(dat, lab_qc_actions)
 #   dat              input plus qc_status ("Accepted"/"Rejected") and qc_fail_reason
-#   lab_qc_actions   one row per failing lab QC row: scope, n_matched, n_rejected
+#   lab_qc_actions   one row per failing lab QC row: fraction, scope, n_matched, n_rejected
+
+# Sample fraction of a lab QC row, using the same rule as ingest_sgs.R (SGS codes 200.8 metals
+# as "L" = dissolved or "." = unfiltered; "." on other methods carries no fraction).
+lab_qc_fraction <- function(dissolved, analytical_method) {
+  dplyr::case_when(
+    analytical_method %in% "200.8" & dissolved %in% "L" ~ "Dissolved",
+    analytical_method %in% "200.8" & dissolved %in% "." ~ "Unfiltered",
+    TRUE ~ NA_character_
+  )
+}
 
 assign_qc_status <- function(dat, sample_batches, lab_qc, blank_multiple) {
   suppressPackageStartupMessages({ library(dplyr); library(stringr) })
@@ -156,8 +166,9 @@ assign_qc_status <- function(dat, sample_batches, lab_qc, blank_multiple) {
   actions <- f |>
     left_join(counts, by = ".qc_id") |>
     mutate(n_matched = coalesce(n_matched, 0L), n_rejected = coalesce(n_rejected, 0L)) |>
-    select(sample_type, qc_group, qc_check, analyte, analytical_method, sample_id, anl_batch,
-           prp_batch, scope, n_matched, n_rejected)
+    mutate(fraction = lab_qc_fraction(dissolved, analytical_method)) |>
+    select(sample_type, qc_group, qc_check, analyte, fraction, analytical_method, sample_id,
+           anl_batch, prp_batch, scope, n_matched, n_rejected)
 
   list(dat = out, lab_qc_actions = actions)
 }

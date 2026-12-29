@@ -94,3 +94,43 @@ SGS offers two EPA 200.8 dissolved metals scans: a standard scan and a low-level
 ### Nitrate and nitrite component rows {#sec-app-q20-components}
 
 SGS reports each nitrate/nitrite QC record as three rows: Nitrate and Nitrite component rows, and the reported Total Nitrate/Nitrite-N row. In the laboratory file the component rows have an empty `analyte` and carry the name in `cas_number`; `ingest_sgs()` copies it into `analyte` so the rows are distinguishable. Component rows match no sample result (sample results are reported only as the total), so the total row does the rejecting.
+
+### Matrix spikes on samples from other projects {#sec-app-q20-spikes}
+
+A laboratory analyzes samples from many clients together in one analytical batch. Batch-level QC (blanks, control samples, matrix spikes) is run once per batch, and a matrix spike is made on one sample chosen from the batch, which can belong to any client. The laboratory report and file for a project therefore carry the QC records of the whole batch, including spikes made on other clients' samples. Those parent samples are not in the project's results: their lab sample ID belongs to a different work order (the first seven digits of an SGS sample ID) and they are absent from the report's sample list. This is an inference from the IDs; the laboratory does not state it.
+
+A matrix spike failure reflects the chemistry of its parent sample, so `assign_qc_status()` rejects only the parent. A spike whose parent is not in the project data matches nothing (`n_matched` is 0 in the Q20 actions table) and rejects no project result. The record stays in the Q20 tables because it is part of the laboratory report for the batch; read it as information about the method in that batch, not as a finding about project samples.
+
+## Q28: Monitoring locations and coordinates {#sec-app-q28}
+
+### Source of coordinates {#sec-app-q28-source}
+
+`reference/baseline_sites.csv` is the single source of site coordinates for the whole pipeline: the locations and coordinates registered in CDX. The ingest contract check, the Activity Latitude and Longitude in the export, and Q28 all read it. Its identifiers carry the `KENAI_WQX-` prefix, which Q28 removes to match the upload IDs; the contract check and `format_wqx.R` stop if a location is not in that file.
+
+### Sampled locations file {#sec-app-q28-sampled}
+
+`year_files/sampled_locations.csv` has the columns `monitoring_location_id`, `sampled_latitude`, `sampled_longitude` and `notes`; a header-only file means no differences. Every ID in it must exist in `baseline_sites.csv` (the render stops otherwise); IDs with no results this year raise a warning.
+
+**Notes.** The `notes` column is the durable place to record why a site was sampled away from its registered location. Q28 fills the `notes` column of `output/qaqc/q28_coordinate_differences.csv` from it, and overrides any earlier note there for a sampled-location difference; the output is regenerated on each render. Notes typed directly into the output are carried over only while the same location and issue are still flagged, so they are lost if the row stops being flagged or the file is cleared. Problems other than a sampled-location difference (an unregistered location, non-numeric coordinates, a wrong sign or an export mismatch) have no entry in `sampled_locations.csv`; fix them rather than annotate them.
+
+**Assumption.** `baseline_sites.csv` holds the coordinates registered in CDX. It was last checked against the Water Quality Portal listing of the organization's locations on `r config$sites$verified_date` (set in `config.yml`; update it when you re-check) and should be re-checked if sites change.
+
+### Format consistency {#sec-app-q28-format}
+
+Every coordinate in the export is taken from `baseline_sites.csv`, so all locations share one source and format. The checks therefore test that each value is numeric, that longitude is negative, and that it matches the registered value, rather than comparing the number of decimal places.
+
+## Q32: Time zones {#sec-app-q32}
+
+### Expected zone by date {#sec-app-q32-rule}
+
+The expected zone is AKDT from the second Sunday of March to the first Sunday of November and AKST otherwise. `akt_zone()` in `functions/clock_utils.R` applies this rule using the time zone database, so it follows the date alone and needs no time zone column in the data.
+
+### Import configuration constant {#sec-app-q32-import}
+
+WQX Web applies the Activity Start and Analysis Start Time Zone from the saved import configuration, not from the results file. The value is stored in `config.yml` (`cdx: import_config_time_zone`, currently `r config$cdx$import_config_time_zone`) and must match the zone in the saved WQX Web import configuration. Q32 compares each date's expected zone with this constant.
+
+## Q33: Media types and characteristics {#sec-app-q33}
+
+### WQX domain lists {#sec-app-q33-lists}
+
+The Activity Media Name written to every upload row is set in `config.yml` (`wqx: activity_media_name`). Each Characteristic Name is checked against EPA's WQX Characteristic domain list, accepting listed names only. The Activity Media and Characteristic lists are copies of EPA's downloads in `reference/wqx_domains/` (downloaded `r config$wqx$domain_download_date`; see the README there). The same folder holds the lists used by other checks, so refresh them together; a stale copy can reject a name EPA has since added.

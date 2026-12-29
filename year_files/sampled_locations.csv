@@ -1,2 +1,2 @@
 monitoring_location_id,sampled_latitude,sampled_longitude,notes
-10000020,60.48175453,-151.1306816,"2025 test-fixture entry: crews sample here, about 208 m from the registered location; describe the reason when writing the report"
+10000020,60.48175453,-151.1306816,"Crews sample here, about 208 m from the registered location. Original coordinates were close to where Slikok Creek meets Kenai River main stem. New site is where foot bridge crosses Slikok Creek. Modification made for access convenience and to avoid potential of influence from main stem"

@@ -535,3 +535,146 @@ Code and files to port to the template:
 **Addendum to L2025-22: Q1 to Q19 pass (2026-12-28).** Moved only secondary detail to `appendix.qmd` (sections `app-q03` through `app-q19`, listed in `topics/appendix_conventions.md`); each question keeps its rules, tables and a one-line pointer. Q1, Q2, Q5 to Q7 and Q10 to Q15 needed no change. MANUAL answers were not touched. Port to the template: `chapters/appendix.qmd` and the matching pointer-text edits in Q3, Q4, Q8, Q9, Q16, Q17, Q18, Q19 of `qaqc.qmd`. The Q9 enforcement table (formerly a collapsed `<details>` block) now lives in the appendix. Q18 also lost a stray comma ("one row,.").
 
 **Addendum (cross-references):** appendix heading ids use the `sec-` prefix and `qaqc.qmd` cites them as `@sec-app-...`, so Quarto prints the section number dynamically (port both files together).
+
+## L2025-23: Q20 answer: SGS narrative vs the project 5x blank rule (2026-12-28)
+
+| Field | Value |
+|----|----|
+| Stage | Q20 (laboratory QC), Q21 (rejections) |
+| Type | QAPP interpretation, lab information |
+| Scope | general (the blank multiple applies every year) |
+| Severity | minor |
+| Files affected | none changed; `config.yml` `qc: blank_multiple: 5` kept |
+
+**What happened:** While drafting the Q20 MANUAL answer, the SGS case narratives were read for the first time. They flag the spring nitrate/nitrite method blank and say all associated sample results are below the LOQ or more than 10 times the blank. Other blanks (spring calibration blank, summer nitrate/nitrite, zinc) have no narrative. The narrative flagged every failed matrix spike (nitrate/nitrite, spring and summer) and says to refer to the LCS for accuracy; no LCS failed.
+
+**Decision (project lead, 2026-12-28):** keep the 5x multiple. Not yet confirmed: whether the 10x wording is SGS's standard blank acceptance rule (SGS not contacted; deferred). The 2026-11-16 decision found no published source for either multiple.
+
+**Two differences from SGS practice (2025 example results, not expectations):**
+
+- Multiple: SGS narrative 10x, project 5x.
+- LOQ floor: SGS treats results below the LOQ as unaffected; the project rejects any detected result below the multiple, including J-flagged traces below the LOQ.
+
+Sensitivity of blank-rule rejections (all from nitrate/nitrite, TSS, zinc): 3x 45; 5x 49 (current); 10x 56; 5x with results below the LOQ kept 24; 10x with results below the LOQ kept 31. Going from 5x to 10x adds 7 rejections (2 nitrate/nitrite, 5 TSS) and no zinc. Of the 49 rejected at 5x, 25 are J-flagged, including all 8 zinc results. The LOQ floor changes the count more than the multiple does.
+
+**Facts for the Q20 answer:** no sample was rerun at SGS (project lead). Matrix spikes are run on one sample per batch, and some parents belong to other SGS clients (spring 1251737001 and 1251876001); `n_matched` is 0 for those. Counts in Q20 tables are rows: SGS nitrate/nitrite QC records come as component rows plus the total (L2025-21), so the 10 failed SGS blank rows are 8 distinct blank results (hand count from the failed-record table; verify against `lab_qc`).
+
+**Requested template change:** none now. If the rule is revisited: an optional LOQ floor in `assign_qc_status()` (off by default, tests with invented values), and updates to `topics/qapp_revision_notes.md` (blank criterion row), `topics/known_issues.md` (2026-11-16 decision) and `config.yml`.
+
+**Status in template:** superseded by L2025-25 (blank failure now at or above the LOQ; 5x multiple kept)
+
+**Addendum to L2025-22 (2026-12-28): Q20 appendix section on matrix spikes.** New `### Matrix spikes on samples from other projects {#sec-app-q20-spikes}` at the end of `chapters/appendix.qmd`, with a pointer sentence in the Q20 "Matrix spikes and duplicates" scope bullet of `qaqc.qmd` (`@sec-app-q20-spikes`) and an updated `app-q20` row in `topics/appendix_conventions.md`. Year-agnostic text; the 2025 MANUAL wording stays in the year repo. Port all three with the other appendix files.
+
+## L2025-24: Sample fraction missing from Q20, Q39 and Q41 tables (2026-12-28)
+
+| Field | Value |
+|----|----|
+| Stage | Q20 (laboratory QC), Q39 (plausible ranges), Q41 (detection limits) |
+| Type | report clarity |
+| Scope | general (any metal measured as both dissolved and total) |
+| Severity | minor |
+| Files affected | `functions/assign_qc_status.R`, `tests/test_assign_qc_status.R`, `chapters/qaqc.qmd` |
+
+**What happened:** While writing the Q20 answer, it was unclear whether the rejected zinc was dissolved or total, because the Q20 tables showed `analyte` without the sample fraction. A survey of the saved Q1 to Q42 tables found two more places that pool dissolved and total results of the same metal under one Characteristic: Q39 and Q41.
+
+**Fraction rule (SGS):** metals by method 200.8 carry `dissolved` = `L` (Dissolved) or `.` (Unfiltered, i.e. total). The code `.` also appears on other methods (for example nitrate) and carries no fraction there, so the mapping must be limited to method 200.8, as `ingest_sgs.R` does. A first version of the Q20 chunk missed this and labelled nitrate rows "Unfiltered".
+
+**Port to the template:**
+
+- `functions/assign_qc_status.R`: new `lab_qc_fraction(dissolved, analytical_method)`; `lab_qc_actions` gains a `fraction` column after `analyte` (header comment updated).
+- `tests/test_assign_qc_status.R`: one new test for the mapping and the actions column (14 tests pass).
+- `chapters/qaqc.qmd`: Q20 chunks `q20-fails` and `q20-llqc-outside` add `fraction = lab_qc_fraction(dissolved, analytical_method)`; Q39 summary and `q39-outside` group and select by `result_sample_fraction`; Q41 `q41-limits` groups and sorts by `result_sample_fraction`.
+
+**Reviewed, no change:** Q4, Q6 (analyte lists), Q16, Q17.3 and Q17.4, Q22.3 (in-situ, FC, TSS: no fraction); Q18 (compares fractions by design); Q19, Q21, Q23 to Q26, Q38 (already show a fraction); Q40 (groups by unit, and feeds the unit-scale stop check, so left alone).
+
+**Year-specific text (stays in the year repo):** the Q20 MANUAL wording that names total zinc and says no dissolved zinc was rejected.
+
+**Status in template:** open
+
+## L2025-25: Q20 blank failure now follows the ADEC rule (2026-12-28)
+
+| Field | Value |
+|----|----|
+| Stage | Q20 (laboratory QC), Q21 (rejections) |
+| Type | QAPP interpretation |
+| Scope | general (every year) |
+| Severity | moderate (changes which results are rejected) |
+| Files affected | `functions/assess_lab_qc.R`, `tests/test_assess_lab_qc.R`, `chapters/qaqc.qmd` (Q20 Blanks text and MANUAL response), `topics/qapp_revision_notes.md` |
+
+**Decision (project lead, 2026-12-28), supersedes the "keep" decision in L2025-23:** a laboratory blank fails only at or above the LOQ (ADEC 2026). The QAPP-style any-detection result stays in `blank_qapp` for comparison and no longer drives `qc_result`. The `blank_multiple` (5x) still sets which results a failing blank rejects. Reason: the goal is to reject as few results as reasonably possible, the QAPP sets no blank limit, ADEC uses the LOQ, and SGS's spring narrative treats blanks below the LOQ as having no effect.
+
+**Effect (2025 example results, not expectations):** Q20 rejections fell from 49 to 17 of 858 (all SGS total nitrate/nitrite: 16 by the summer calibration blank at 0.239 mg/L, above its 0.1 LOQ; 1 by a failed matrix spike on a field sample that the blank rule no longer covers). Total zinc and TSS blank traces (below the LOQ) now pass. Failed blank rows: 1 under ADEC, 12 under the QAPP-style rule.
+
+**Requested template change:** port the one-line change in `assess_lab_qc()` (`blk <- blk_adec`) with its comments, the updated and new tests, the Q20 "Blanks" bullets, and the `qapp_revision_notes.md` row. Rewrite any year's MANUAL response accordingly. A blank with a missing LOQ is Not evaluable and never rejects.
+
+**Status in template:** open
+
+## L2025-26: Q28 site notes: sampled_locations.csv is the source of truth (2026-12-28)
+
+| Field | Value |
+|----|----|
+| Stage | Q28 (monitoring locations and coordinates) |
+| Type | Bug fix and workflow decision |
+| Scope | general (every year) |
+| Severity | minor (a note typed in `year_files/sampled_locations.csv` did not appear in the Q28 table) |
+| Files affected | `chapters/qaqc.qmd` (Q28 text, chunks `q28-problems` and `q28-cue`), `chapters/appendix.qmd` (new Q28 section) |
+
+**Problem:** `output/qaqc/q28_coordinate_differences.csv` carries its `notes` forward between renders, and `q28-problems` only seeded a note from `sampled_locations.csv` when the carried-over note was empty. A placeholder note already in the output file therefore hid the note the user later wrote in `sampled_locations.csv`. The output file is regenerated each render, and a typed note is also lost if its row stops being flagged or the file is cleared, so it was a poor place for site notes.
+
+**Decision:** `year_files/sampled_locations.csv` (`notes` column) is the durable place for site notes. For the issue "Sampled location differs from QAPP-registered location", a non-blank note there overrides any carried-over output note; a blank source note keeps the carried-over one. Other issue types (unregistered location, non-numeric coordinates, wrong sign, export mismatch) have no source file; they are fixed, not annotated.
+
+**Port to the template:**
+
+- `chapters/qaqc.qmd`, chunk `q28-problems`: replace the "Seed empty notes" `mutate()` with one that sets `notes` to `sampled_note` when the issue is the sampled-location difference and `sampled_note` is non-blank (comment: the source note overrides the carried-over one).
+- `chapters/qaqc.qmd`, Q28 text: the opening now has two paragraphs (policy; a short source and `sampled_locations.csv` paragraph linking `@sec-app-q28`); the paragraph after the counts table names `sampled_locations.csv` as the durable place for notes; the text under the download link says the output is regenerated; the `q28-cue` callout points to `sampled_locations.csv`.
+- `chapters/appendix.qmd`: add the "Q28: Monitoring locations and coordinates" section (`#sec-app-q28`, subsections source, sampled, format, with the Notes paragraph) and the matching row in `topics/appendix_conventions.md`.
+- The template's `year_files/sampled_locations.csv` stays header-only; the 2025 placeholder note belongs to the example only.
+
+**Year-specific text (stays in the year repo):** the Slikok Creek note in this year's `sampled_locations.csv`.
+
+**Status in template:** open
+
+## L2025-27: Q28 and Q32 static text moved to the appendix (2026-12-28)
+
+| Field | Value |
+|----|----|
+| Stage | Q28 (monitoring locations), Q32 (time zones) |
+| Type | Report structure |
+| Scope | general (every year) |
+| Severity | minor (no change to results or checks) |
+| Files affected | `chapters/qaqc.qmd` (Q28 and Q32 opening text), `chapters/appendix.qmd` (new Q28 and Q32 sections), `topics/appendix_conventions.md` |
+
+**Change:** following the rule in L2025-22 (rules and rationale a reader does not need to read the result move to the appendix), secondary static text left the two question openings. No code, table or finding moved.
+
+- **Q28:** the `baseline_sites.csv` source paragraph, the `sampled_locations.csv` column layout and ID rules, the `config$sites$verified_date` assumption and the format-consistency rationale moved to `## Q28` (`#sec-app-q28`, subsections `-source`, `-sampled`, `-format`). The question keeps the project policy and a short paragraph that links `@sec-app-q28`.
+- **Q32:** the daylight-saving date rule and the `akt_zone()` reference moved to `## Q32` (`#sec-app-q32-rule`), and the explanation of the WQX Web import configuration constant to `#sec-app-q32-import`. The question keeps what the check compares and what to do if a date is AKST.
+- Left in place on purpose: Q28 count interpretation and the notes instructions; the Q32 `n_outside_window` definition.
+
+**Port to the template:**
+
+- `chapters/qaqc.qmd`: replace the Q28 opening (three paragraphs) with the policy paragraph and the short source paragraph ending in `@sec-app-q28`; replace the Q32 opening with the shortened paragraph linking `@sec-app-q32-rule`.
+- `chapters/appendix.qmd`: add the Q28 and Q32 sections (inline R prints `config$sites$verified_date` and `config$cdx$import_config_time_zone`; the appendix loads `config` in its own setup chunk).
+- `topics/appendix_conventions.md`: add the `app-q28` and `app-q32` rows to "Sections so far".
+- No `qapp_revision_notes.md` rows: none of the moved text interpolates the QAPP.
+
+**Year-specific text:** none.
+
+**Status in template:** open
+
+## L2025-28: Q33 domain-list sources moved to the appendix (2026-12-28)
+
+| Field | Value |
+|----|----|
+| Stage | Q33 (media types and characteristics) |
+| Type | Report structure |
+| Scope | general (every year) |
+| Severity | minor (no change to results or checks) |
+| Files affected | `chapters/qaqc.qmd` (Q33 opening), `chapters/appendix.qmd` (new Q33 section), `topics/appendix_conventions.md` |
+
+**Change:** continuing L2025-22 and L2025-27, the detail on where the WQX domain lists come from left the Q33 opening: the `config.yml` setting name, the "accepted names only" rule, the copies in `reference/wqx_domains/`, the download date (`config$wqx$domain_download_date`) and the README pointer. It is now in `## Q33` (`#sec-app-q33-lists`). The question keeps what is checked and the single-media expectation, with a link to `@sec-app-q33-lists`. The Q34 paragraph that also cites the lists was left alone.
+
+**Port to the template:** replace the Q33 opening paragraph in `chapters/qaqc.qmd` with the shortened one; add the Q33 section to `chapters/appendix.qmd` (inline R prints `config$wqx$domain_download_date`); add the `app-q33` row to `topics/appendix_conventions.md`. No `qapp_revision_notes.md` row (no QAPP interpolation).
+
+**Year-specific text:** none.
+
+**Status in template:** open

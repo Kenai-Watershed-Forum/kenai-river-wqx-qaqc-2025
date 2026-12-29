@@ -1,5 +1,5 @@
 activity_type,Accepted,Rejected,percent_rejected
-Field Msr/Obs,444,63,12.4
-Quality Control Field Replicate Msr/Obs,52,8,13.3
+Field Msr/Obs,474,33,6.5
+Quality Control Field Replicate Msr/Obs,54,6,10
 Quality Control Sample-Field Blank,41,3,6.8
 Quality Control Sample-Trip Blank,24,0,0

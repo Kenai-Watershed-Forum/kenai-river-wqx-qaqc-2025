@@ -15,13 +15,13 @@ Magnesium,Unfiltered,41,41,100,TRUE
 P & M -Xylene,NA,4,4,100,TRUE
 Specific Conductance,NA,41,41,100,TRUE
 Toluene,NA,4,4,100,TRUE
-Total Nitrate/Nitrite-N,NA,10,42,23.8,FALSE
+Total Nitrate/Nitrite-N,NA,28,42,66.7,FALSE
 Total Phosphorus,NA,42,42,100,TRUE
-Total suspended solids,NA,37,42,88.1,TRUE
+Total suspended solids,NA,42,42,100,TRUE
 Turbidity,NA,42,42,100,TRUE
 Water Temperature,NA,41,41,100,TRUE
 Xylenes (total),NA,4,4,100,TRUE
 Zinc,Dissolved,12,24,50,FALSE
-Zinc,Unfiltered,11,24,45.8,FALSE
+Zinc,Unfiltered,18,24,75,FALSE
 o-Xylene,NA,4,4,100,TRUE
 pH,NA,41,41,100,TRUE

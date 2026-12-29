@@ -6,8 +6,9 @@
 # Checks (a check applies when its data column is present on the row)
 #   Recovery  percent_recovered vs rec_limit_low/high (inclusive); covers (surr) analytes
 #   RPD       sample_rpd vs rpd_limit_high
-#   Blank     qc_group "blank": QAPP rule (primary, drives qc_result): Fail on any detection (flag not U/ND;
-#             if the flag is missing, result above dl). ADEC rule (blank_adec, shown beside it): Fail at or above loq.
+#   Blank     qc_group "blank": ADEC 2026 rule (primary, drives qc_result): Fail at or above loq; a detection
+#             below the loq (J) passes. QAPP rule (blank_qapp, shown beside it): Fail on any detection (flag
+#             not U/ND; if the flag is missing, result above dl). The QAPP sets no blank limit (decided 2026-12-28).
 # A check whose limit is missing is not evaluable. A row is Fail if any check fails,
 # Pass if at least one check passes and none fail, otherwise Not evaluable (including
 # rows with no applicable check). A missing limit never counts as a pass.
@@ -65,8 +66,8 @@ assess_lab_qc <- function(lab_qc, llqc_screen = c(NA_real_, NA_real_), llqc_limi
               ifelse(is.na(lab_qc$result) | is.na(lab_qc$loq), "Not evaluable",
               ifelse(lab_qc$result >= lab_qc$loq, "Fail", "Pass"))))
 
-  # Only the QAPP outcome enters qc_result; the ADEC outcome is for comparison
-  blk <- blk_qapp
+  # Only the ADEC outcome enters qc_result; the QAPP-style outcome is for comparison
+  blk <- blk_adec
 
   outcomes <- cbind(Recovery = rec, RPD = rpd, Blank = blk)
   applied <- apply(outcomes, 1, function(x) {

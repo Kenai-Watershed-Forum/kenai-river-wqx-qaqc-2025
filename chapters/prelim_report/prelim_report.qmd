@@ -77,7 +77,8 @@ cat("*", format(Sys.Date(), "%B %Y"), "*\n\n", sep = "")
 if (img_ok(pr$fieldwork_image)) {
   cat("![*", pr$fieldwork_caption, "*](", here_rel(pr$fieldwork_image), "){fig-align=\"center\" width=\"50%\"}\n\n", sep = "")
 }
-cat("------------------------------------------------------------------------\n")
+# "***" not "---": knitr trims the trailing newline, and a dash rule directly before the closing ":::" is read by pandoc as a YAML block start, which turned the rest of the page into raw code
+cat("***\n")
 ```
 
 ```{r heading-docx}

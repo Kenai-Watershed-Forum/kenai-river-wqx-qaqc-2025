@@ -133,3 +133,14 @@ test_that("duplicate batch keys and missing columns stop with a message", {
   expect_error(run(dat, mk_qc(), sb = bind_rows(mk_sb(dat), mk_sb(dat))), "more than one row")
   expect_error(run(dat, mk_qc()[, -1]), "missing column")
 })
+
+test_that("lab_qc_fraction maps 200.8 codes only and the actions table carries the fraction", {
+  expect_equal(lab_qc_fraction(c("L", ".", ".", NA), c("200.8", "200.8", "M1", "200.8")),
+               c("Dissolved", "Unfiltered", NA, NA))
+  dat <- mk_dat(lab_sample = "S1", analyte = "Zinc", analytical_method = "200.8", result = 2)
+  qc <- mk_qc(sample_type = "MB", qc_group = "blank", result = 1, qc_check = "Blank",
+              analyte = "Zinc", analytical_method = "200.8") |> mutate(dissolved = ".")
+  act <- run(dat, qc)$lab_qc_actions
+  expect_equal(act$fraction, "Unfiltered")
+  expect_true("fraction" %in% names(act))
+})
