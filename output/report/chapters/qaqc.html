@@ -912,7 +912,7 @@ window.Quarto = {
 </div>
 </div>
 <p>The first table lists every planned QC sample, so check its <code>status</code> column; the second is empty when every QC sample was planned.</p>
-<p><em>Field duplicate frequency -</em> QAPP section B.5 calls for field duplicates on a minimum fraction of samples at each sampling event (<code>qc: duplicate_min_fraction</code> in <code>config.yml</code>). The table counts site-events, which is our interpolation of the QAPP’s unit of “samples” (the QAPP is also inconsistent on how many replicates are required per event; see <code>topics/qapp_revision_notes.md</code>). Column definitions are in <a href="appendix.html#sec-app-q03-frequency" class="quarto-xref"><span>Section A.1.1</span></a>. The table is informational and never stops the run.</p>
+<p><em>Field duplicate frequency -</em> QAPP section B.5 calls for field duplicates on a minimum fraction of samples at each sampling event (<code>qc: duplicate_min_fraction</code> in <code>config.yml</code>). The table counts site-events, which is our interpolation of the QAPP’s unit of “samples” (the QAPP is also inconsistent on how many replicates are required per event; see <code>topics/qapp_revision_notes.md</code>). Column definitions are in <a href="appendix.html#sec-app-q03-frequency" class="quarto-xref"><span>Section A.2.1</span></a>. The table is informational and never stops the run.</p>
 <div class="cell" data-original.code="[&quot;season_of <- function(d) {&quot;,&quot;  d <- as.Date(d)&quot;,&quot;  ifelse(abs(as.numeric(d - as.Date(config$sampling$spring_date))) <=&quot;,&quot;           abs(as.numeric(d - as.Date(config$sampling$summer_date))),&quot;,&quot;         &quot;spring&quot;, &quot;summer&quot;)&quot;,&quot;}&quot;,&quot;&quot;,&quot;dat |>&quot;,&quot;  mutate(season = season_of(collect_date)) |>&quot;,&quot;  summarise(&quot;,&quot;    primary_sites   = n_distinct(monitoring_location_id[is.na(sample_condition)]),&quot;,&quot;    duplicate_sites = n_distinct(monitoring_location_id[sample_condition %in% &quot;Field Duplicate&quot;]),&quot;,&quot;    .by = season&quot;,&quot;  ) |>&quot;,&quot;  mutate(&quot;,&quot;    duplicate_pct = round(100 * duplicate_sites / primary_sites, 1),&quot;,&quot;    min_required  = ceiling(config$qc$duplicate_min_fraction * primary_sites),&quot;,&quot;    meets_minimum = duplicate_sites >= min_required&quot;,&quot;  ) |>&quot;,&quot;  arrange(season)&quot;]">
 <div class="cell-output-display">
 <style>.kwf-scroll{max-height:480px;overflow:auto;margin:0 0 0.5em 0;border:1px solid #ccc;}table.kwf-table{border-collapse:separate;border-spacing:0;font-size:0.8em;width:auto;margin:0;}table.kwf-table caption{caption-side:top;text-align:left;padding:0.3em 0.5em;}table.kwf-table thead th{position:sticky;top:0;z-index:3;background:#f2f2f2;text-align:left;padding:4px 8px;border-bottom:2px solid #888;white-space:nowrap;}table.kwf-table tbody td{padding:3px 8px;border-bottom:1px solid #e3e3e3;vertical-align:top;}table.kwf-table .num{text-align:right;}.kwf-empty{border:1px dashed #aaa;color:#666;font-size:0.85em;font-style:italic;padding:0.5em 0.8em;margin:0 0 0.8em 0;}</style>
@@ -958,7 +958,7 @@ window.Quarto = {
 <p><br></p>
 <p><strong>4.) Do the laboratory reports provide results for all sites and parameters? [MIXED]</strong></p>
 <p>Q4 shows each laboratory’s report, and each field instrument’s records, against the sampling plan. <code>source_type</code> separates laboratories (which report analytical results) from field instruments (meters read in the field, such as a multiparameter probe or a turbidimeter); <code>source</code> is the laboratory or the instrument model. Missing results by analyte and site are in Q23 and the sites sampled are in Q2, so neither is repeated here. Primary results and field QC samples (duplicates, field blanks, trip blanks) are both counted, because a report that lacks a planned QC sample is also incomplete. The tables are informational and never stop automated aspects of this script.</p>
-<p>Each planned analyte is assigned to the source (laboratory or field instrument) that reported it, and <code>received</code> is capped at <code>planned</code>, so extra results never offset a missing one (extras are listed in Q23). <code>(no lab identified)</code> appears when no source can be inferred. How the source is assigned and the <code>pct_received</code> formula are in <a href="appendix.html#sec-app-q04-source" class="quarto-xref"><span>Section A.2.1</span></a>.</p>
+<p>Each planned analyte is assigned to the source (laboratory or field instrument) that reported it, and <code>received</code> is capped at <code>planned</code>, so extra results never offset a missing one (extras are listed in Q23). <code>(no lab identified)</code> appears when no source can be inferred. How the source is assigned and the <code>pct_received</code> formula are in <a href="appendix.html#sec-app-q04-source" class="quarto-xref"><span>Section A.3.1</span></a>.</p>
 <div class="cell" data-empty_what="partial laboratory reports" data-original.code="[&quot;source(here(&quot;functions&quot;, &quot;check_lab_completeness.R&quot;))&quot;,&quot;&quot;,&quot;q04_in_situ <- read.csv(file.path(cfg$templates_dir, &quot;in_situ_methods.csv&quot;),&quot;,&quot;                       colClasses = &quot;character&quot;)$analytical_method&quot;,&quot;&quot;,&quot;lab_completeness(planned_cmp, dat, q04_in_situ)&quot;]">
 <div class="cell-output-display">
 <style>.kwf-scroll{max-height:480px;overflow:auto;margin:0 0 0.5em 0;border:1px solid #ccc;}table.kwf-table{border-collapse:separate;border-spacing:0;font-size:0.8em;width:auto;margin:0;}table.kwf-table caption{caption-side:top;text-align:left;padding:0.3em 0.5em;}table.kwf-table thead th{position:sticky;top:0;z-index:3;background:#f2f2f2;text-align:left;padding:4px 8px;border-bottom:2px solid #888;white-space:nowrap;}table.kwf-table tbody td{padding:3px 8px;border-bottom:1px solid #e3e3e3;vertical-align:top;}table.kwf-table .num{text-align:right;}.kwf-empty{border:1px dashed #aaa;color:#666;font-size:0.85em;font-style:italic;padding:0.5em 0.8em;margin:0 0 0.8em 0;}</style>
@@ -1106,9 +1106,9 @@ window.Quarto = {
 <td>spring</td>
 <td>Total metals</td>
 <td>Primary</td>
-<td class="num">80</td>
-<td class="num">68</td>
-<td class="num">85</td>
+<td class="num">90</td>
+<td class="num">77</td>
+<td class="num">85.6</td>
 <td>partial</td>
 </tr>
 <tr class="odd">
@@ -1216,8 +1216,8 @@ window.Quarto = {
 <td>summer</td>
 <td>Total metals</td>
 <td>Primary</td>
-<td class="num">80</td>
-<td class="num">80</td>
+<td class="num">90</td>
+<td class="num">90</td>
 <td class="num">100</td>
 <td>complete</td>
 </tr>
@@ -1384,9 +1384,9 @@ window.Quarto = {
 <td>spring</td>
 <td>10000425</td>
 <td>Primary</td>
-<td class="num">4</td>
+<td class="num">5</td>
 <td class="num">2</td>
-<td>Calcium (Unfiltered); Magnesium (Unfiltered); Total Nitrate/Nitrite-N; Total Phosphorus</td>
+<td>Calcium (Unfiltered); Iron (Unfiltered); Magnesium (Unfiltered); Total Nitrate/Nitrite-N; Total Phosphorus</td>
 </tr>
 <tr class="even">
 <td>Field instrument</td>
@@ -1423,7 +1423,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Site name mapping. The table lists every label as the laboratory wrote it, the site it was mapped to, and the site name from <code>reference/baseline_sites.csv</code>. <code>label_rm_agrees</code> compares a river mile written in the label with the mapped site’s river mile (<code>NA</code> when the label names none, so check those by eye). <code>FALSE</code> is a possible mapping error: confirm the label against the chain of custody and the lab’s matching table. How labels are mapped is in <a href="appendix.html#sec-app-q04-labels" class="quarto-xref"><span>Section A.2.2</span></a>.</p>
+<p>Site name mapping. The table lists every label as the laboratory wrote it, the site it was mapped to, and the site name from <code>reference/baseline_sites.csv</code>. <code>label_rm_agrees</code> compares a river mile written in the label with the mapped site’s river mile (<code>NA</code> when the label names none, so check those by eye). <code>FALSE</code> is a possible mapping error: confirm the label against the chain of custody and the lab’s matching table. How labels are mapped is in <a href="appendix.html#sec-app-q04-labels" class="quarto-xref"><span>Section A.3.2</span></a>.</p>
 <div class="cell" data-original.code="[&quot;q04_sites_ref <- read.csv(here(&quot;reference/baseline_sites.csv&quot;), colClasses = &quot;character&quot;)&quot;,&quot;&quot;,&quot;audit_site_labels(dat, q04_sites_ref, q04_in_situ)&quot;]">
 <div class="cell-output-display">
 <style>.kwf-scroll{max-height:480px;overflow:auto;margin:0 0 0.5em 0;border:1px solid #ccc;}table.kwf-table{border-collapse:separate;border-spacing:0;font-size:0.8em;width:auto;margin:0;}table.kwf-table caption{caption-side:top;text-align:left;padding:0.3em 0.5em;}table.kwf-table thead th{position:sticky;top:0;z-index:3;background:#f2f2f2;text-align:left;padding:4px 8px;border-bottom:2px solid #888;white-space:nowrap;}table.kwf-table tbody td{padding:3px 8px;border-bottom:1px solid #e3e3e3;vertical-align:top;}table.kwf-table .num{text-align:right;}.kwf-empty{border:1px dashed #aaa;color:#666;font-size:0.85em;font-style:italic;padding:0.5em 0.8em;margin:0 0 0.8em 0;}</style>
@@ -5360,7 +5360,7 @@ window.Quarto = {
 <p>Supporting documents (stored in <code>reference/lab_docs/</code>):</p>
 <ul>
 <li><a href="../reference/lab_docs/DL%2C LOD%2C LOQ Interpretation.pdf">SGS explainer: DL, LOD, LOQ Interpretation (PDF)</a> defines the detection limit (DL), limit of detection (LOD) and limit of quantitation (LOQ) as SGS reports them.</li>
-<li><a href="../reference/lab_docs/SGS LLQC Vs Total Scan Limits 2025.pdf">SGS 200.8 dissolved metals scans: standard vs low-level reporting limits (PDF)</a> gives the DL, LOD and LOQ of the two SGS scans, as sent by the SGS project manager (table form: <a href="https://github.com/Kenai-Watershed-Forum/kenai-river-wqx-qaqc-2025/blob/main/reference/sgs_dissolved_metals_limits.csv"><code>reference/sgs_dissolved_metals_limits.csv</code></a>). Check that the limits in the laboratory file match the scan the laboratory ran; the scan differences are in <a href="appendix.html#sec-app-q20-scans" class="quarto-xref"><span>Section A.8.2</span></a>.</li>
+<li><a href="../reference/lab_docs/SGS LLQC Vs Total Scan Limits 2025.pdf">SGS 200.8 dissolved metals scans: standard vs low-level reporting limits (PDF)</a> gives the DL, LOD and LOQ of the two SGS scans, as sent by the SGS project manager (table form: <a href="https://github.com/Kenai-Watershed-Forum/kenai-river-wqx-qaqc-2025/blob/main/reference/sgs_dissolved_metals_limits.csv"><code>reference/sgs_dissolved_metals_limits.csv</code></a>). Check that the limits in the laboratory file match the scan the laboratory ran; the scan differences are in <a href="appendix.html#sec-app-q20-scans" class="quarto-xref"><span>Section A.9.2</span></a>.</li>
 <li><a href="../reference/lab_docs/SOP 003 TSS.docx">SOP 003 TSS (Word)</a> gives the total suspended solids reporting limits and definitions for the wastewater laboratory.</li>
 <li><a href="../reference/lab_docs/SOP 002 Fecal Coliform.docx">SOP 002 Fecal Coliform (Word)</a> gives the fecal coliform reporting limits and definitions for the wastewater laboratory.</li>
 </ul>
@@ -5469,7 +5469,7 @@ window.Quarto = {
 </ul>
 <p><br></p>
 <p><strong>9.) Are site names, dates, and times correct and as expected? [MIXED]</strong></p>
-<p>The pipeline also enforces site names and dates at several stages (label mapping, the data contract, the label audit, the plan comparison and the export guard); the stages are listed in <a href="appendix.html#sec-app-q09-enforcement" class="quarto-xref"><span>Section A.3.1</span></a>.</p>
+<p>The pipeline also enforces site names and dates at several stages (label mapping, the data contract, the label audit, the plan comparison and the export guard); the stages are listed in <a href="appendix.html#sec-app-q09-enforcement" class="quarto-xref"><span>Section A.4.1</span></a>.</p>
 <p>The grid below shows each site in river-mile order (names from <code>reference/baseline_sites.csv</code>) with one column per collection date found in the data. A cell holds the earliest collection time (HH:MM) among the site’s primary results that day; field QC samples are left out. A blank cell means no primary result for that site and date, and <code>(no time)</code> means results exist but none has a collection time.</p>
 <div class="cell" data-empty_what="results missing a collection time" data-original.code="[&quot;source(here(&quot;functions&quot;, &quot;check_site_times.R&quot;))&quot;,&quot;&quot;,&quot;site_event_times(dat, q04_sites_ref)&quot;]">
 <div class="cell-output-display">
@@ -5786,7 +5786,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p><strong>In-situ field duplicates.</strong> In-situ results have no LOQ, so the laboratory RPD rules of Q19 do not apply, and the current QAPP sets no pass or fail rule for in-situ replicates. Each pair is therefore screened as an absolute difference against the meter manufacturer’s stated accuracy at the original’s reading. This is a project interpolation, not a QAPP criterion (<code>topics/qapp_revision_notes.md</code>); the limits and their sources are in <a href="appendix.html#sec-app-q16-tolerances" class="quarto-xref"><span>Section A.4.1</span></a>. A pair over the limit rejects both results only if the reviewer records Y in <code>year_files/{year}_data_flag_decisions.csv</code>; N accepts both. The pipeline stops before the export until every such pair has a decision.</p>
+<p><strong>In-situ field duplicates.</strong> In-situ results have no LOQ, so the laboratory RPD rules of Q19 do not apply, and the current QAPP sets no pass or fail rule for in-situ replicates. Each pair is therefore screened as an absolute difference against the meter manufacturer’s stated accuracy at the original’s reading. This is a project interpolation, not a QAPP criterion (<code>topics/qapp_revision_notes.md</code>); the limits and their sources are in <a href="appendix.html#sec-app-q16-tolerances" class="quarto-xref"><span>Section A.5.1</span></a>. A pair over the limit rejects both results only if the reviewer records Y in <code>year_files/{year}_data_flag_decisions.csv</code>; N accepts both. The pipeline stops before the export until every such pair has a decision.</p>
 <p>20 pairs were compared: 10 within the limit, 10 over the limit and 0 not evaluable. The pairs over the limit and their decisions:</p>
 <div class="cell" data-empty_what="in-situ duplicate pairs over the limit" data-original.code="[&quot;q16_pairs |>&quot;,&quot;  filter(status == &quot;Exceeds limit&quot;) |>&quot;,&quot;  select(monitoring_location_id, activity_start_date, characteristic_name,&quot;,&quot;         result_orig, result_rep, abs_diff, earlier_p05, earlier_p95, outside_history,&quot;,&quot;         decision, notes)&quot;]">
 <div class="cell-output-display">
@@ -5945,7 +5945,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p><code>earlier_p05</code>, <code>earlier_p95</code> and <code>outside_history</code> give the project’s earlier range for the characteristic, as context only; they never change a status (<a href="appendix.html#sec-app-q16-history" class="quarto-xref"><span>Section A.4.2</span></a>). The limit for each pair is in the full pair table.</p>
+<p><code>earlier_p05</code>, <code>earlier_p95</code> and <code>outside_history</code> give the project’s earlier range for the characteristic, as context only; they never change a status (<a href="appendix.html#sec-app-q16-history" class="quarto-xref"><span>Section A.5.2</span></a>). The limit for each pair is in the full pair table.</p>
 <p>The full pair table (with the spread of the readings behind each mean) and the within-visit reading-spread table are saved as <code>output/qaqc/tables/q16-in-situ-pairs-all.csv</code> and <code>q16-in-situ-readings.csv</code>.</p>
 <p>MANUAL: yes or no, is any in-situ field data rejected, and why? Route 1: refer to the log above. Route 2: list each reading blanked by hand in the source workbook (date, site, parameter, the value the crew recorded, reason), from the workbook’s General Notes or QC Notes. Route 3: confirm that every reading to be rejected for a field-side reason the pipeline cannot see (for example a meter fault noted on the field sheet) has a Y row in <code>year_files/{year}_data_flag_decisions.csv</code>; then give how many duplicate pairs were decided Y and N, and the reason for each.</p>
 <ul>
@@ -6130,7 +6130,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>At the local wastewater treatment plants, collection and receipt times are transcribed by hand from the chain of custody form into one workbook per season, so they may contain transcription errors and can differ slightly from the lab files (see the comparison below); how the receipt is set is in <a href="appendix.html#sec-app-q17-swwtp" class="quarto-xref"><span>Section A.5.1</span></a>. “Not recorded” above means no receipt was entered for the sample. The table below shows the hold time for every SWWTP sample, from collection to receipt and from collection to the start of analysis, against the limit for its method.</p>
+<p>At the local wastewater treatment plants, collection and receipt times are transcribed by hand from the chain of custody form into one workbook per season, so they may contain transcription errors and can differ slightly from the lab files (see the comparison below); how the receipt is set is in <a href="appendix.html#sec-app-q17-swwtp" class="quarto-xref"><span>Section A.6.1</span></a>. “Not recorded” above means no receipt was entered for the sample. The table below shows the hold time for every SWWTP sample, from collection to receipt and from collection to the start of analysis, against the limit for its method.</p>
 <div class="cell" data-original.code="[&quot;holding_times |>&quot;,&quot;  filter(lab_name == &quot;SWWTP&quot;) |>&quot;,&quot;  left_join(dat |> select(dat_row, collect_date, collect_time, rec_time), by = &quot;dat_row&quot;) |>&quot;,&quot;  transmute(&quot;,&quot;    sample, analyte, collect_date, collect_time, rec_time,&quot;,&quot;    hours_to_receipt = round(receipt_elapsed_hours, 2),&quot;,&quot;    hours_to_analysis = round(elapsed_hours, 2),&quot;,&quot;    limit_hours = max_hold_hours,&quot;,&quot;    receipt_hold_status, hold_status&quot;,&quot;  ) |>&quot;,&quot;  arrange(analyte, collect_date, sample)&quot;]">
 <div class="cell-output-display">
 <style>.kwf-scroll{max-height:480px;overflow:auto;margin:0 0 0.5em 0;border:1px solid #ccc;}table.kwf-table{border-collapse:separate;border-spacing:0;font-size:0.8em;width:auto;margin:0;}table.kwf-table caption{caption-side:top;text-align:left;padding:0.3em 0.5em;}table.kwf-table thead th{position:sticky;top:0;z-index:3;background:#f2f2f2;text-align:left;padding:4px 8px;border-bottom:2px solid #888;white-space:nowrap;}table.kwf-table tbody td{padding:3px 8px;border-bottom:1px solid #e3e3e3;vertical-align:top;}table.kwf-table .num{text-align:right;}.kwf-empty{border:1px dashed #aaa;color:#666;font-size:0.85em;font-style:italic;padding:0.5em 0.8em;margin:0 0 0.8em 0;}</style>
@@ -7399,7 +7399,7 @@ window.Quarto = {
 <p><br></p>
 <p><strong>18.) Are dissolved metal quantities less than total metals quantities? [MIXED]</strong></p>
 <p>For every characteristic measured in both dissolved and total fractions at the same location and date (primary samples only), the dissolved result is compared with the total result. A “total” fraction is always inclusive of dissolved substances, so the dissolved result should by definition be smaller than the total result.</p>
-<p>A dissolved result comes from a filtered sample and a total result from an unfiltered one (how fractions are identified: <a href="appendix.html#sec-app-q18-fractions" class="quarto-xref"><span>Section A.6.1</span></a>). Results are compared in ug/L. A pair is “Not comparable” when either result is a non-detect or below the quantification limit.</p>
+<p>A dissolved result comes from a filtered sample and a total result from an unfiltered one (how fractions are identified: <a href="appendix.html#sec-app-q18-fractions" class="quarto-xref"><span>Section A.7.1</span></a>). Results are compared in ug/L. A pair is “Not comparable” when either result is a non-detect or below the quantification limit.</p>
 <p>Small differences in the wrong direction can occur from ordinary analytical imprecision, so when dissolved is greater than total, the size of the difference is checked against the duplicate RPD limit for that characteristic (<code>rpd_threshold()</code>). The relative percent difference (RPD) between the two results places the dissolved/total pair in one of two tiers:</p>
 <ul>
 <li><p>Within tolerance: the RPD is no larger than the limit specified in the QAPP, so the difference is within what is expected from analytical imprecision. No action is needed.</p></li>
@@ -8112,7 +8112,7 @@ window.Quarto = {
 <li><p>Fecal coliform has no precision criterion, so its pairs show the RPD with the status “No criterion” and never reject.</p></li>
 <li><p>A suspended solids pair is assessed against 5% and shows “Fail” when it exceeds it, but a fail does not reject.</p>
 <ul>
-<li>Rationale: the 5% limit is a laboratory-duplicate criterion, so it is not descriptive of field sampling variability, and low-concentration field duplicates cannot be expected to meet it; sources are in <a href="appendix.html#sec-app-q19-tss" class="quarto-xref"><span>Section A.7.1</span></a>.</li>
+<li>Rationale: the 5% limit is a laboratory-duplicate criterion, so it is not descriptive of field sampling variability, and low-concentration field duplicates cannot be expected to meet it; sources are in <a href="appendix.html#sec-app-q19-tss" class="quarto-xref"><span>Section A.8.1</span></a>.</li>
 </ul></li>
 </ul>
 <p>What a result does to the data:</p>
@@ -8640,7 +8640,7 @@ window.Quarto = {
 <p><strong>Part 3 of 3: Annual context in long-term project results.</strong> To help judge whether a limit may be unusually strict for this project, each characteristic with a failed pair is compared with the project’s earlier Water Quality Portal (WQP) results, excluding the current year.</p>
 <ul>
 <li><p>The first table gives the RPD of earlier duplicate pairs and the share within this year’s limit.</p></li>
-<li><p>The second table compares this year’s primary results with the earlier 5th to 95th percentile by season. This is context only and never changes a status (details in <a href="appendix.html#sec-app-q19-history" class="quarto-xref"><span>Section A.7.2</span></a>).</p></li>
+<li><p>The second table compares this year’s primary results with the earlier 5th to 95th percentile by season. This is context only and never changes a status (details in <a href="appendix.html#sec-app-q19-history" class="quarto-xref"><span>Section A.8.2</span></a>).</p></li>
 </ul>
 <div class="cell" data-empty_what="earlier duplicate pairs (no failed pair, or no WQP history available)" data-original.code="summarise_rpd_history(rpd_pairs, wqp_history, year, config$cdx$organization_id)">
 <div class="cell-output-display">
@@ -8858,7 +8858,7 @@ window.Quarto = {
 <ul>
 <li>Batch controls (LCS, LCSD, CCV, ICV and similar): every result in the same batch with the same laboratory, method, analyte and fraction.</li>
 <li>Blanks: detected results in the same batch, method, analyte and fraction that are below 5 times the blank result (the current setting of <code>blank_multiple</code> in <code>config.yml</code>). The multiple is a project convention; the QAPP does not state one.</li>
-<li>Matrix spikes and duplicates: the parent sample only. A spike made on another client’s sample in the same laboratory batch rejects nothing of ours (<a href="appendix.html#sec-app-q20-spikes" class="quarto-xref"><span>Section A.8.4</span></a>).</li>
+<li>Matrix spikes and duplicates: the parent sample only. A spike made on another client’s sample in the same laboratory batch rejects nothing of ours (<a href="appendix.html#sec-app-q20-spikes" class="quarto-xref"><span>Section A.9.4</span></a>).</li>
 </ul>
 <p>The “Rejected” results themselves are reported under Q21.</p>
 <div class="cell" data-empty_what="failed laboratory QC records" data-original.code="[&quot;lab_qc |>&quot;,&quot;  filter(qc_result == &quot;Fail&quot;) |>&quot;,&quot;  mutate(fraction = lab_qc_fraction(dissolved, analytical_method)) |>&quot;,&quot;  select(lab_name, season, qc_group, sample_type, sample_id, analyte, fraction, analytical_method,&quot;,&quot;         qc_check, result, resultflag, units, loq, dl, percent_recovered, rec_limit_low,&quot;,&quot;         rec_limit_high, sample_rpd, rpd_limit_high, anl_batch)&quot;]">
@@ -9051,7 +9051,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>The table above lists every failed laboratory QC record; it is empty when there are none. SGS reports nitrate and nitrite as component rows beside the total, so one failing blank can appear as several rows (<a href="appendix.html#sec-app-q20-components" class="quarto-xref"><span>Section A.8.3</span></a>).</p>
+<p>The table above lists every failed laboratory QC record; it is empty when there are none. SGS reports nitrate and nitrite as component rows beside the total, so one failing blank can appear as several rows (<a href="appendix.html#sec-app-q20-components" class="quarto-xref"><span>Section A.9.3</span></a>).</p>
 <div class="cell" data-original.code="lab_qc_actions">
 <div class="cell-output-display">
 <style>.kwf-scroll{max-height:480px;overflow:auto;margin:0 0 0.5em 0;border:1px solid #ccc;}table.kwf-table{border-collapse:separate;border-spacing:0;font-size:0.8em;width:auto;margin:0;}table.kwf-table caption{caption-side:top;text-align:left;padding:0.3em 0.5em;}table.kwf-table thead th{position:sticky;top:0;z-index:3;background:#f2f2f2;text-align:left;padding:4px 8px;border-bottom:2px solid #888;white-space:nowrap;}table.kwf-table tbody td{padding:3px 8px;border-bottom:1px solid #e3e3e3;vertical-align:top;}table.kwf-table .num{text-align:right;}.kwf-empty{border:1px dashed #aaa;color:#666;font-size:0.85em;font-style:italic;padding:0.5em 0.8em;margin:0 0 0.8em 0;}</style>
@@ -9238,7 +9238,7 @@ window.Quarto = {
 <ul>
 <li>SGS delivers LLQC records without acceptance limits, so their <code>qc_result</code> is “Not evaluable” and they never reject results.</li>
 <li>They are screened, report only, in the <code>llqc_screen</code> column: recovery within 50 to 150 % (<code>config.yml</code>, <code>qc: llqc_screen_low</code> and <code>llqc_screen_high</code>). A spike below its LOQ is not assessed.</li>
-<li>The window is a project choice, not a QAPP limit. Its basis, precedence and the SGS scan differences are in <a href="appendix.html#sec-app-q20-llqc" class="quarto-xref"><span>Section A.8.1</span></a>.</li>
+<li>The window is a project choice, not a QAPP limit. Its basis, precedence and the SGS scan differences are in <a href="appendix.html#sec-app-q20-llqc" class="quarto-xref"><span>Section A.9.1</span></a>.</li>
 </ul>
 <div class="cell" data-empty_what="LLQC records" data-original.code="[&quot;lab_qc |>&quot;,&quot;  filter(sample_type == &quot;LLQC&quot;) |>&quot;,&quot;  count(lab_name, analytical_method, llqc_screen, llqc_screen_basis)&quot;]">
 <div class="cell-output-display">
@@ -9345,19 +9345,19 @@ window.Quarto = {
 <p><strong>How failures are judged</strong></p>
 <ul>
 <li><p><strong>Blank: fails at or above the LOQ (ADEC 2026). The QAPP sets no blank limit. A detected result below 5 times a failing blank in the same batch is rejected (project convention). This agrees with SGS’s spring narrative, which finds no effect from a method blank below the LOQ.</strong></p></li>
-<li><p><strong>Matrix spike: the acceptance window is 90 to 110 %. A failure rejects only its parent sample (<a href="appendix.html#sec-app-q20-spikes" class="quarto-xref"><span>Section A.8.4</span></a>).</strong></p></li>
+<li><p><strong>Matrix spike: the acceptance window is 90 to 110 %. A failure rejects only its parent sample (<a href="appendix.html#sec-app-q20-spikes" class="quarto-xref"><span>Section A.9.4</span></a>).</strong></p></li>
 <li><p><strong>Reading the checks: a blank is clean water that should read zero, so a detection suggests contamination. A matrix spike adds a known amount to a real sample; recovery above 100 % suggests the method reads high in that sample, below 100 % that it reads low.</strong></p></li>
 </ul>
 <p><strong>SGS (7 failed rows: 1 blank, 6 matrix spike)</strong></p>
 <ul>
 <li><p><strong>Summer nitrate/nitrite calibration blank (batch WFI3200): 0.239 mg/L, above the LOQ (0.1). Results in the batch may read high, and all 16 were below 5 times the blank (1.2 mg/L), so all 16 are rejected.</strong></p></li>
-<li><p><strong>Nitrate/nitrite matrix spikes (5 spring, 1 summer): four high recoveries (111 to 125 %) and two low (83.5 and 88 %). SGS flagged each spike and judges accuracy by the LCS, which passed, so the cause is likely the sample waters, not the method. Two spikes were made on field samples (spring 1251731006 and summer 1253728004), so those two results are rejected (the summer one is also covered by the blank). The other four were made on samples not in this project’s report and reject nothing of ours (<a href="appendix.html#sec-app-q20-spikes" class="quarto-xref"><span>Section A.8.4</span></a>).</strong></p></li>
+<li><p><strong>Nitrate/nitrite matrix spikes (5 spring, 1 summer): four high recoveries (111 to 125 %) and two low (83.5 and 88 %). SGS flagged each spike and judges accuracy by the LCS, which passed, so the cause is likely the sample waters, not the method. Two spikes were made on field samples (spring 1251731006 and summer 1253728004), so those two results are rejected (the summer one is also covered by the blank). The other four were made on samples not in this project’s report and reject nothing of ours (<a href="appendix.html#sec-app-q20-spikes" class="quarto-xref"><span>Section A.9.4</span></a>).</strong></p></li>
 <li><p><strong>Calibration and surrogate checks all passed.</strong></p></li>
 </ul>
 <p><strong>Not failures</strong></p>
 <ul>
 <li><p><strong>Blank traces below the LOQ pass: nitrate/nitrite (0.026 to 0.137 mg/L), SGS total zinc (2.06 and 2.24 ug/L, LOQ 4) and SWWTP total suspended solids (0.333 mg/L, spring BLANK 1 and BLANK 3, a 0.0001 g weight gain, the smallest step the balance reads). They fail the stricter QAPP-style test of any detection above the detection limit (12 of 329 blank rows) and are shown beside the ADEC result above. None of them rejected a result.</strong></p></li>
-<li><p><strong>Counts are table rows, not independent events: SGS reports nitrate/nitrite as component rows beside the total (<a href="appendix.html#sec-app-q20-components" class="quarto-xref"><span>Section A.8.3</span></a>), so pass counts are inflated.</strong></p></li>
+<li><p><strong>Counts are table rows, not independent events: SGS reports nitrate/nitrite as component rows beside the total (<a href="appendix.html#sec-app-q20-components" class="quarto-xref"><span>Section A.9.3</span></a>), so pass counts are inflated.</strong></p></li>
 </ul>
 <p><strong>Other</strong></p>
 <ul>
@@ -10654,9 +10654,9 @@ window.Quarto = {
 <tr class="odd">
 <td>spring</td>
 <td>Primary</td>
-<td class="num">350</td>
-<td class="num">301</td>
-<td class="num">49</td>
+<td class="num">360</td>
+<td class="num">310</td>
+<td class="num">50</td>
 </tr>
 <tr class="even">
 <td>spring</td>
@@ -10675,8 +10675,8 @@ window.Quarto = {
 <tr class="even">
 <td>summer</td>
 <td>Primary</td>
-<td class="num">374</td>
-<td class="num">374</td>
+<td class="num">384</td>
+<td class="num">384</td>
 <td class="num">0</td>
 </tr>
 <tr class="odd">
@@ -10723,9 +10723,9 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>Primary</td>
-<td class="num">724</td>
-<td class="num">675</td>
-<td class="num">49</td>
+<td class="num">744</td>
+<td class="num">694</td>
+<td class="num">50</td>
 </tr>
 <tr class="even">
 <td>Field Duplicate</td>
@@ -10747,9 +10747,9 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td>All planned</td>
-<td class="num">872</td>
-<td class="num">823</td>
-<td class="num">49</td>
+<td class="num">892</td>
+<td class="num">842</td>
+<td class="num">50</td>
 </tr>
 </tbody>
 </table>
@@ -10793,7 +10793,7 @@ window.Quarto = {
 <tr class="odd">
 <td>spring</td>
 <td>Primary</td>
-<td>Magnesium</td>
+<td>Iron</td>
 <td>Unfiltered</td>
 <td class="num">3</td>
 <td>6.5; 10.1; 82</td>
@@ -10801,12 +10801,20 @@ window.Quarto = {
 <tr class="even">
 <td>spring</td>
 <td>Primary</td>
+<td>Magnesium</td>
+<td>Unfiltered</td>
+<td class="num">3</td>
+<td>6.5; 10.1; 82</td>
+</tr>
+<tr class="odd">
+<td>spring</td>
+<td>Primary</td>
 <td>Specific Conductance</td>
 <td></td>
 <td class="num">3</td>
 <td>6.5; 10.1; 50</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>spring</td>
 <td>Primary</td>
 <td>Water Temperature</td>
@@ -10814,7 +10822,7 @@ window.Quarto = {
 <td class="num">3</td>
 <td>6.5; 10.1; 50</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>spring</td>
 <td>Primary</td>
 <td>pH</td>
@@ -10822,7 +10830,7 @@ window.Quarto = {
 <td class="num">3</td>
 <td>6.5; 10.1; 50</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>spring</td>
 <td>Primary</td>
 <td>Arsenic</td>
@@ -10830,7 +10838,7 @@ window.Quarto = {
 <td class="num">2</td>
 <td>6.5; 10.1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>spring</td>
 <td>Primary</td>
 <td>Cadmium</td>
@@ -10838,7 +10846,7 @@ window.Quarto = {
 <td class="num">2</td>
 <td>6.5; 10.1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>spring</td>
 <td>Primary</td>
 <td>Chromium</td>
@@ -10846,7 +10854,7 @@ window.Quarto = {
 <td class="num">2</td>
 <td>6.5; 10.1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>spring</td>
 <td>Primary</td>
 <td>Copper</td>
@@ -10854,7 +10862,7 @@ window.Quarto = {
 <td class="num">2</td>
 <td>6.5; 10.1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>spring</td>
 <td>Primary</td>
 <td>Copper</td>
@@ -10862,19 +10870,11 @@ window.Quarto = {
 <td class="num">2</td>
 <td>6.5; 10.1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>spring</td>
 <td>Primary</td>
 <td>Fecal Coliform</td>
 <td></td>
-<td class="num">2</td>
-<td>6.5; 10.1</td>
-</tr>
-<tr class="odd">
-<td>spring</td>
-<td>Primary</td>
-<td>Iron</td>
-<td>Unfiltered</td>
 <td class="num">2</td>
 <td>6.5; 10.1</td>
 </tr>
@@ -11002,19 +11002,11 @@ window.Quarto = {
 <td>spring</td>
 <td>Primary</td>
 <td class="num">31</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="odd">
-<td>spring</td>
-<td>Primary</td>
-<td class="num">31</td>
 <td>Lead</td>
 <td>Dissolved</td>
 <td class="num">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>spring</td>
 <td>Primary</td>
 <td class="num">31</td>
@@ -11022,7 +11014,7 @@ window.Quarto = {
 <td>Dissolved</td>
 <td class="num">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>spring</td>
 <td>Primary</td>
 <td class="num">31</td>
@@ -11030,71 +11022,7 @@ window.Quarto = {
 <td>Unfiltered</td>
 <td class="num">1</td>
 </tr>
-<tr class="even">
-<td>spring</td>
-<td>Primary</td>
-<td class="num">36</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
 <tr class="odd">
-<td>spring</td>
-<td>Primary</td>
-<td class="num">40</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="even">
-<td>spring</td>
-<td>Primary</td>
-<td class="num">43</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="odd">
-<td>spring</td>
-<td>Primary</td>
-<td class="num">44</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="even">
-<td>spring</td>
-<td>Primary</td>
-<td class="num">50</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="odd">
-<td>spring</td>
-<td>Primary</td>
-<td class="num">70</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="even">
-<td>spring</td>
-<td>Primary</td>
-<td class="num">74</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="odd">
-<td>spring</td>
-<td>Primary</td>
-<td class="num">79.5</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="even">
 <td>summer</td>
 <td>Primary</td>
 <td class="num">31</td>
@@ -11102,7 +11030,7 @@ window.Quarto = {
 <td>Dissolved</td>
 <td class="num">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>summer</td>
 <td>Primary</td>
 <td class="num">31</td>
@@ -11110,7 +11038,7 @@ window.Quarto = {
 <td>Dissolved</td>
 <td class="num">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>summer</td>
 <td>Primary</td>
 <td class="num">31</td>
@@ -11118,28 +11046,20 @@ window.Quarto = {
 <td>Dissolved</td>
 <td class="num">1</td>
 </tr>
-<tr class="odd">
-<td>summer</td>
-<td>Primary</td>
-<td class="num">31</td>
-<td>Copper</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
 <tr class="even">
 <td>summer</td>
 <td>Primary</td>
 <td class="num">31</td>
 <td>Copper</td>
-<td>Dissolved</td>
+<td>Unfiltered</td>
 <td class="num">1</td>
 </tr>
 <tr class="odd">
 <td>summer</td>
 <td>Primary</td>
 <td class="num">31</td>
-<td>Iron</td>
-<td>Unfiltered</td>
+<td>Copper</td>
+<td>Dissolved</td>
 <td class="num">1</td>
 </tr>
 <tr class="even">
@@ -11163,78 +11083,6 @@ window.Quarto = {
 <td>Primary</td>
 <td class="num">31</td>
 <td>Zinc</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="odd">
-<td>summer</td>
-<td>Primary</td>
-<td class="num">36</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="even">
-<td>summer</td>
-<td>Primary</td>
-<td class="num">40</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="odd">
-<td>summer</td>
-<td>Primary</td>
-<td class="num">43</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="even">
-<td>summer</td>
-<td>Primary</td>
-<td class="num">44</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="odd">
-<td>summer</td>
-<td>Primary</td>
-<td class="num">50</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="even">
-<td>summer</td>
-<td>Primary</td>
-<td class="num">70</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="odd">
-<td>summer</td>
-<td>Primary</td>
-<td class="num">74</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="even">
-<td>summer</td>
-<td>Primary</td>
-<td class="num">79.5</td>
-<td>Iron</td>
-<td>Unfiltered</td>
-<td class="num">1</td>
-</tr>
-<tr class="odd">
-<td>summer</td>
-<td>Primary</td>
-<td class="num">82</td>
-<td>Iron</td>
 <td>Unfiltered</td>
 <td class="num">1</td>
 </tr>
@@ -11579,9 +11427,9 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>Primary</td>
-<td class="num">644</td>
-<td class="num">724</td>
-<td class="num">89</td>
+<td class="num">663</td>
+<td class="num">744</td>
+<td class="num">89.1</td>
 <td class="num">60</td>
 <td>TRUE</td>
 </tr>
@@ -11611,9 +11459,9 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td>All planned</td>
-<td class="num">783</td>
-<td class="num">872</td>
-<td class="num">89.8</td>
+<td class="num">802</td>
+<td class="num">892</td>
+<td class="num">89.9</td>
 <td class="num">60</td>
 <td>TRUE</td>
 </tr>
@@ -11720,9 +11568,9 @@ window.Quarto = {
 <tr class="odd">
 <td>Iron</td>
 <td>Unfiltered</td>
-<td class="num">30</td>
-<td class="num">32</td>
-<td class="num">93.8</td>
+<td class="num">49</td>
+<td class="num">52</td>
+<td class="num">94.2</td>
 <td>TRUE</td>
 </tr>
 <tr class="even">
@@ -11865,7 +11713,7 @@ window.Quarto = {
 <p><br></p>
 <p><strong>28.) Are the correct monitoring locations associated with the project? Are latitude and longitude filled out in a consistent format? [MIXED]</strong></p>
 <p>Project policy: all results are submitted under the monitoring locations already registered in CDX (the sites in the approved QAPP). New locations are not created, because that would require a modified and re-approved QAPP. When the place actually sampled differs slightly from a registered location, the difference is described in a note and the registered location is still used.</p>
-<p>Coordinates come from <code>reference/baseline_sites.csv</code>, and places the crews actually sample that differ from a registered location are recorded in <code>year_files/sampled_locations.csv</code>. Nothing in the pipeline can detect a changed sampling location, so fill that file in each year from field records. Entries that differ from the registered coordinates by more than the tolerance below are listed for your attention. Sources, assumptions and the format checks are in <a href="appendix.html#sec-app-q28" class="quarto-xref"><span>Section A.9</span></a>.</p>
+<p>Coordinates come from <code>reference/baseline_sites.csv</code>, and places the crews actually sample that differ from a registered location are recorded in <code>year_files/sampled_locations.csv</code>. Nothing in the pipeline can detect a changed sampling location, so fill that file in each year from field records. Entries that differ from the registered coordinates by more than the tolerance below are listed for your attention. Sources, assumptions and the format checks are in <a href="appendix.html#sec-app-q28" class="quarto-xref"><span>Section A.10</span></a>.</p>
 <div class="cell" data-original.code="[&quot;# Differences below this distance are treated as rounding&quot;,&quot;tolerance_m <- 10&quot;,&quot;&quot;,&quot;haversine_m <- function(lat1, lon1, lat2, lon2) {&quot;,&quot;  rad <- pi / 180&quot;,&quot;  a <- sin((lat2 - lat1) * rad / 2)^2 +&quot;,&quot;    cos(lat1 * rad) * cos(lat2 * rad) * sin((lon2 - lon1) * rad / 2)^2&quot;,&quot;  round(2 * 6371000 * asin(sqrt(a)), 1)&quot;,&quot;}&quot;,&quot;&quot;,&quot;ref_sites <- read_csv(here(&quot;reference/baseline_sites.csv&quot;), show_col_types = FALSE) |>&quot;,&quot;  transmute(&quot;,&quot;    monitoring_location_id = str_remove(MonitoringLocationIdentifier, &quot;^KENAI_WQX-&quot;),&quot;,&quot;    ref_lat = latitude, ref_lon = longitude, river_mile&quot;,&quot;  )&quot;,&quot;&quot;,&quot;sampled_path <- here(&quot;year_files/sampled_locations.csv&quot;)&quot;,&quot;sampled_sites <- if (file.exists(sampled_path)) {&quot;,&quot;  read_csv(sampled_path, show_col_types = FALSE,&quot;,&quot;           col_types = cols(monitoring_location_id = col_character(),&quot;,&quot;                            sampled_latitude = col_double(), sampled_longitude = col_double(),&quot;,&quot;                            .default = col_character())) |>&quot;,&quot;    transmute(monitoring_location_id, sampled_lat = sampled_latitude, sampled_lon = sampled_longitude,&quot;,&quot;              sampled_note = notes)&quot;,&quot;} else {&quot;,&quot;  tibble(monitoring_location_id = character(), sampled_lat = double(), sampled_lon = double(),&quot;,&quot;         sampled_note = character())&quot;,&quot;}&quot;,&quot;&quot;,&quot;unknown_sampled <- setdiff(sampled_sites$monitoring_location_id, ref_sites$monitoring_location_id)&quot;,&quot;if (length(unknown_sampled) > 0) {&quot;,&quot;  stop(&quot;year_files/sampled_locations.csv has IDs not in reference/baseline_sites.csv: &quot;,&quot;,&quot;       paste(unknown_sampled, collapse = &quot;, &quot;))&quot;,&quot;}&quot;,&quot;&quot;,&quot;site_check <- export_dat |>&quot;,&quot;  distinct(monitoring_location_id, activity_latitude, activity_longitude) |>&quot;,&quot;  mutate(&quot;,&quot;    monitoring_location_id = as.character(monitoring_location_id),&quot;,&quot;    lat = suppressWarnings(as.numeric(activity_latitude)),&quot;,&quot;    lon = suppressWarnings(as.numeric(activity_longitude))&quot;,&quot;  ) |>&quot;,&quot;  left_join(ref_sites, by = &quot;monitoring_location_id&quot;) |>&quot;,&quot;  left_join(sampled_sites, by = &quot;monitoring_location_id&quot;) |>&quot;,&quot;  mutate(&quot;,&quot;    in_reference   = !is.na(ref_lat),&quot;,&quot;    numeric_ok     = !is.na(lat) &amp; !is.na(lon),&quot;,&quot;    # Kenai Peninsula, longitude west of Greenwich is negative&quot;,&quot;    sign_ok        = numeric_ok &amp; lon < 0,&quot;,&quot;    export_matches = in_reference &amp; numeric_ok &amp; haversine_m(lat, lon, ref_lat, ref_lon) <= tolerance_m,&quot;,&quot;    sampled_differs = in_reference &amp; !is.na(sampled_lat) &amp;&quot;,&quot;      haversine_m(sampled_lat, sampled_lon, ref_lat, ref_lon) > tolerance_m&quot;,&quot;  )&quot;,&quot;&quot;,&quot;sampled_no_results <- setdiff(sampled_sites$monitoring_location_id, site_check$monitoring_location_id)&quot;,&quot;if (length(sampled_no_results) > 0) {&quot;,&quot;  warning(&quot;sampled_locations.csv lists locations with no results this year (ignored): &quot;,&quot;,&quot;          paste(sampled_no_results, collapse = &quot;, &quot;), call. = FALSE)&quot;,&quot;}&quot;,&quot;&quot;,&quot;site_check |>&quot;,&quot;  summarise(&quot;,&quot;    locations                          = n_distinct(monitoring_location_id),&quot;,&quot;    not_in_reference                   = sum(!in_reference),&quot;,&quot;    non_numeric_coords                 = sum(!numeric_ok),&quot;,&quot;    wrong_longitude_sign               = sum(!sign_ok),&quot;,&quot;    export_differs_from_registered     = sum(in_reference &amp; !export_matches),&quot;,&quot;    sampled_location_differs_from_qapp = sum(sampled_differs),&quot;,&quot;    locations_with_several_coord_pairs = sum(duplicated(monitoring_location_id))&quot;,&quot;  )&quot;]">
 <div class="cell-output-display">
 <style>.kwf-scroll{max-height:480px;overflow:auto;margin:0 0 0.5em 0;border:1px solid #ccc;}table.kwf-table{border-collapse:separate;border-spacing:0;font-size:0.8em;width:auto;margin:0;}table.kwf-table caption{caption-side:top;text-align:left;padding:0.3em 0.5em;}table.kwf-table thead th{position:sticky;top:0;z-index:3;background:#f2f2f2;text-align:left;padding:4px 8px;border-bottom:2px solid #888;white-space:nowrap;}table.kwf-table tbody td{padding:3px 8px;border-bottom:1px solid #e3e3e3;vertical-align:top;}table.kwf-table .num{text-align:right;}.kwf-empty{border:1px dashed #aaa;color:#666;font-size:0.85em;font-style:italic;padding:0.5em 0.8em;margin:0 0 0.8em 0;}</style>
@@ -11980,8 +11828,8 @@ Action needed: sampled location differs from the QAPP
 <p>Map of the registered locations used in the export (blue markers); red circles mark where crews actually sample when that differs from the registered location.</p>
 <div class="cell" data-original.code="[&quot;if (knitr::is_html_output()) {&quot;,&quot;  site_check |>&quot;,&quot;    filter(numeric_ok) |>&quot;,&quot;    distinct(monitoring_location_id, lat, lon) |>&quot;,&quot;    leaflet::leaflet() |>&quot;,&quot;    leaflet::addTiles() |>&quot;,&quot;    leaflet::addMarkers(~lon, ~lat,&quot;,&quot;                        popup = ~monitoring_location_id, label = ~monitoring_location_id) |>&quot;,&quot;    leaflet::addCircleMarkers(&quot;,&quot;      data = filter(site_check, sampled_differs),&quot;,&quot;      lng = ~sampled_lon, lat = ~sampled_lat, color = &quot;red&quot;,&quot;,&quot;      label = ~paste(monitoring_location_id, &quot;(sampled location)&quot;))&quot;,&quot;} else {&quot;,&quot;  site_check |> distinct(monitoring_location_id, lat, lon)&quot;,&quot;}&quot;]">
 <div class="cell-output-display">
-<div class="leaflet html-widget html-fill-item" id="htmlwidget-b49ab01fd43a798054bc" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-b49ab01fd43a798054bc">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"https://openstreetmap.org/copyright/\">OpenStreetMap<\/a>,  <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL<\/a>"}]},{"method":"addMarkers","args":[[60.482318,60.483364,60.550888,60.54368,60.548029,60.502005,60.476634,60.480338,60.489963,60.498284,60.515441,60.481518,60.467517,60.489844,60.481392,60.484622,60.533743,60.489,60.492007,60.53687,60.539279,60.54081],[-151.127053,-151.057656,-151.268417,-151.22294,-151.14324,-151.106973,-151.082099,-151.030847,-150.860982,-150.863121,-150.702069,-150.632498,-150.507789,-150.636905,-150.11502,-149.993955,-151.099258,-149.877,-149.810844,-150.754724,-151.142263,-151.18278],null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],null,null,null,["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[60.48175453,-151.1306816,10,null,null,{"interactive":true,"className":"","stroke":true,"color":"red","weight":5,"opacity":0.5,"fill":true,"fillColor":"red","fillOpacity":0.2},null,null,null,null,"10000020 (sampled location)",{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[60.467517,60.550888],"lng":[-151.268417,-149.810844]}},"evals":[],"jsHooks":[]}</script>
+<div class="leaflet html-widget html-fill-item" id="htmlwidget-88df5172c8bbe492516d" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-88df5172c8bbe492516d">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"https://openstreetmap.org/copyright/\">OpenStreetMap<\/a>,  <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL<\/a>"}]},{"method":"addMarkers","args":[[60.482318,60.483364,60.550888,60.54368,60.548029,60.502005,60.476634,60.480338,60.489963,60.498284,60.515441,60.481518,60.467517,60.489844,60.481392,60.484622,60.533743,60.489,60.492007,60.53687,60.539279,60.54081],[-151.127053,-151.057656,-151.268417,-151.22294,-151.14324,-151.106973,-151.082099,-151.030847,-150.860982,-150.863121,-150.702069,-150.632498,-150.507789,-150.636905,-150.11502,-149.993955,-151.099258,-149.877,-149.810844,-150.754724,-151.142263,-151.18278],null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],null,null,null,["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[60.48175453,-151.1306816,10,null,null,{"interactive":true,"className":"","stroke":true,"color":"red","weight":5,"opacity":0.5,"fill":true,"fillColor":"red","fillOpacity":0.2},null,null,null,null,"10000020 (sampled location)",{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[60.467517,60.550888],"lng":[-151.268417,-149.810844]}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>MANUAL: confirm the registered location list in CDX still matches the QAPP and that the map looks right; describe in <code>notes</code> (and here) any place where sampling differed from a registered location.</p>
@@ -12174,7 +12022,7 @@ Action needed: sampled location differs from the QAPP
 </ul>
 <p><br></p>
 <p><strong>32.) Are the time zones consistent and correct (AKDT in summer)? [MIXED]</strong></p>
-<p>All sampling is in the Kenai watershed, so the correct zone follows from the date alone (AKDT in summer, AKST otherwise; rule in <a href="appendix.html#sec-app-q32-rule" class="quarto-xref"><span>Section A.10.1</span></a>). The results file has no time zone columns: the WQX Web import configuration adds the Activity Start and Analysis Start Time Zone as a constant (<code>cdx: import_config_time_zone</code> in <code>config.yml</code>). This check confirms that every activity and analysis date falls in that zone. If any date is AKST, the import configuration must be changed before upload.</p>
+<p>All sampling is in the Kenai watershed, so the correct zone follows from the date alone (AKDT in summer, AKST otherwise; rule in <a href="appendix.html#sec-app-q32-rule" class="quarto-xref"><span>Section A.11.1</span></a>). The results file has no time zone columns: the WQX Web import configuration adds the Activity Start and Analysis Start Time Zone as a constant (<code>cdx: import_config_time_zone</code> in <code>config.yml</code>). This check confirms that every activity and analysis date falls in that zone. If any date is AKST, the import configuration must be changed before upload.</p>
 <div class="cell" data-original.code="[&quot;zone_tbl <- bind_rows(&quot;,&quot;  tibble(date_type = &quot;Activity start&quot;, date = as.Date(export_dat$activity_start_date)),&quot;,&quot;  tibble(date_type = &quot;Analysis start&quot;, date = ymd(export_dat$analysis_start_date))&quot;,&quot;) |>&quot;,&quot;  filter(!is.na(date)) |>&quot;,&quot;  distinct() |>&quot;,&quot;  mutate(expected_zone = akt_zone(date),&quot;,&quot;         import_config_zone = config$cdx$import_config_time_zone,&quot;,&quot;         consistent = expected_zone == import_config_zone) |>&quot;,&quot;  arrange(date_type, date)&quot;,&quot;zone_tbl&quot;,&quot;&quot;,&quot;# Zone labels cannot show that the recorded clock times are local (a logger set to UTC would&quot;,&quot;# shift times by 8-9 hours), so activity start times are checked against a daytime window.&quot;,&quot;window_start_h <- 5&quot;,&quot;window_end_h <- 22&quot;,&quot;&quot;,&quot;time_window <- export_dat |>&quot;,&quot;  mutate(start_hour = suppressWarnings(lubridate::hour(lubridate::hms(as.character(activity_start_time))))) |>&quot;,&quot;  filter(!is.na(start_hour)) |>&quot;,&quot;  summarise(n_with_time = n(),&quot;,&quot;            earliest_hour = min(start_hour), latest_hour = max(start_hour),&quot;,&quot;            n_outside_window = sum(start_hour < window_start_h | start_hour >= window_end_h),&quot;,&quot;            .by = activity_start_date) |>&quot;,&quot;  arrange(activity_start_date)&quot;,&quot;time_window&quot;]">
 <div class="cell-output-display">
 <style>.kwf-scroll{max-height:480px;overflow:auto;margin:0 0 0.5em 0;border:1px solid #ccc;}table.kwf-table{border-collapse:separate;border-spacing:0;font-size:0.8em;width:auto;margin:0;}table.kwf-table caption{caption-side:top;text-align:left;padding:0.3em 0.5em;}table.kwf-table thead th{position:sticky;top:0;z-index:3;background:#f2f2f2;text-align:left;padding:4px 8px;border-bottom:2px solid #888;white-space:nowrap;}table.kwf-table tbody td{padding:3px 8px;border-bottom:1px solid #e3e3e3;vertical-align:top;}table.kwf-table .num{text-align:right;}.kwf-empty{border:1px dashed #aaa;color:#666;font-size:0.85em;font-style:italic;padding:0.5em 0.8em;margin:0 0 0.8em 0;}</style>
@@ -12352,7 +12200,7 @@ Action needed: sampled location differs from the QAPP
 <p>MANUAL: confirm that field and lab clocks were set to local Alaska time, and note any event close to a daylight-saving change (not yet written for this year).</p>
 <p><br></p>
 <p><strong>33.) Are all media types included? Media types appropriate to Characteristic? [MIXED]</strong></p>
-<p>Every upload row carries the configured Activity Media Name, and each Characteristic Name is checked against EPA’s WQX domain list (sources and settings in <a href="appendix.html#sec-app-q33-lists" class="quarto-xref"><span>Section A.11.1</span></a>). This program samples surface water only, so one media type is expected; the check confirms that the configured value is valid and that no row is blank or different.</p>
+<p>Every upload row carries the configured Activity Media Name, and each Characteristic Name is checked against EPA’s WQX domain list (sources and settings in <a href="appendix.html#sec-app-q33-lists" class="quarto-xref"><span>Section A.12.1</span></a>). This program samples surface water only, so one media type is expected; the check confirms that the configured value is valid and that no row is blank or different.</p>
 <div class="cell" data-original.code="[&quot;source(here(&quot;functions/check_wqx_domain.R&quot;))&quot;,&quot;&quot;,&quot;media_cfg <- config$wqx$activity_media_name&quot;,&quot;media_bad <- check_wqx_domain(export_dat$activity_media_name, &quot;ActivityMedia&quot;)&quot;,&quot;char_bad <- check_wqx_domain(export_dat$characteristic_name, &quot;Characteristic&quot;)&quot;,&quot;&quot;,&quot;q33_checks <- tibble(&quot;,&quot;  check = c(&quot;Configured media name is in the WQX Activity Media list&quot;,&quot;,&quot;            &quot;Every export row has a valid Activity Media Name&quot;,&quot;,&quot;            &quot;Every export row has the configured media name&quot;,&quot;,&quot;            &quot;Every Characteristic Name is an accepted WQX name&quot;),&quot;,&quot;  passed = c(!is.null(media_cfg) &amp;&amp; media_cfg %in% read_wqx_domain(&quot;ActivityMedia&quot;),&quot;,&quot;             nrow(media_bad) == 0,&quot;,&quot;             all(export_dat$activity_media_name == media_cfg, na.rm = TRUE),&quot;,&quot;             nrow(char_bad) == 0)&quot;,&quot;)&quot;,&quot;q33_checks&quot;,&quot;&quot;,&quot;export_dat |> count(activity_media_name, name = &quot;n_results&quot;)&quot;]">
 <div class="cell-output-display">
 <style>.kwf-scroll{max-height:480px;overflow:auto;margin:0 0 0.5em 0;border:1px solid #ccc;}table.kwf-table{border-collapse:separate;border-spacing:0;font-size:0.8em;width:auto;margin:0;}table.kwf-table caption{caption-side:top;text-align:left;padding:0.3em 0.5em;}table.kwf-table thead th{position:sticky;top:0;z-index:3;background:#f2f2f2;text-align:left;padding:4px 8px;border-bottom:2px solid #888;white-space:nowrap;}table.kwf-table tbody td{padding:3px 8px;border-bottom:1px solid #e3e3e3;vertical-align:top;}table.kwf-table .num{text-align:right;}.kwf-empty{border:1px dashed #aaa;color:#666;font-size:0.85em;font-style:italic;padding:0.5em 0.8em;margin:0 0 0.8em 0;}</style>
@@ -12664,8 +12512,8 @@ Action needed: sampled location differs from the QAPP
 <tbody>
 <tr class="odd">
 <td>Primary</td>
-<td class="num">724</td>
-<td class="num">675</td>
+<td class="num">744</td>
+<td class="num">694</td>
 <td>(none)</td>
 <td>Field Msr/Obs</td>
 <td class="num">710</td>
@@ -13214,13 +13062,13 @@ Action needed: sampled location differs from the QAPP
 <td>Iron</td>
 <td>Unfiltered</td>
 <td>Primary</td>
-<td class="num">24</td>
+<td class="num">44</td>
 <td class="num">41</td>
 <td class="num">41</td>
 <td class="num">41</td>
 <td class="num">0</td>
 <td class="num">0</td>
-<td class="num">17</td>
+<td class="num">-3</td>
 </tr>
 <tr class="even">
 <td>Iron</td>
@@ -13705,9 +13553,9 @@ Action needed: sampled location differs from the QAPP
 <td>Iron</td>
 <td>Unfiltered</td>
 <td>Primary</td>
-<td class="num">24</td>
+<td class="num">44</td>
 <td class="num">41</td>
-<td class="num">17</td>
+<td class="num">-3</td>
 </tr>
 <tr class="odd">
 <td>Magnesium</td>
@@ -16941,7 +16789,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-862"><a href="#cb1-862" aria-hidden="true" tabindex="-1"></a>A non-detect counts as 0. These rules cover laboratory results; in-situ field duplicates have no RPD rule and are assessed in Q16.</span>
 <span id="cb1-863"><a href="#cb1-863" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-864"><a href="#cb1-864" aria-hidden="true" tabindex="-1"></a>|   | QAPP v3 | ADEC 2026 |</span>
-<span id="cb1-865"><a href="#cb1-865" aria-hidden="true" tabindex="-1"></a>|------------------------|------------------------|------------------------|</span>
+<span id="cb1-865"><a href="#cb1-865" aria-hidden="true" tabindex="-1"></a>|----|----|----|</span>
 <span id="cb1-866"><a href="#cb1-866" aria-hidden="true" tabindex="-1"></a>| Evaluated | The higher result is at least 2x the LOQ. | Both results are at or above the LOQ (RPD), or one is below the LOQ and the other is at least 2x the LOQ (automatic fail). |</span>
 <span id="cb1-867"><a href="#cb1-867" aria-hidden="true" tabindex="-1"></a>| Not evaluable | All other pairs. | All other pairs, including one result below the LOQ and the other under 2x the LOQ. |</span>
 <span id="cb1-868"><a href="#cb1-868" aria-hidden="true" tabindex="-1"></a></span>

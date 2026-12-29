@@ -1,6 +1,6 @@
 sample_type,accepted_planned,planned,measure_b_pct,goal_pct,meets_goal
-Primary,644,724,89,60,TRUE
+Primary,663,744,89.1,60,TRUE
 Field Duplicate,74,80,92.5,60,TRUE
 Field Blank,41,44,93.2,60,TRUE
 Trip Blank,24,24,100,60,TRUE
-All planned,783,872,89.8,60,TRUE
+All planned,802,892,89.9,60,TRUE

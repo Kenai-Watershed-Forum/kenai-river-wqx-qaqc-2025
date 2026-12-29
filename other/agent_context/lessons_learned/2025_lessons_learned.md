@@ -678,3 +678,25 @@ Sensitivity of blank-rule rejections (all from nitrate/nitrite, TSS, zinc): 3x 4
 **Year-specific text:** none.
 
 **Status in template:** open
+
+## L2025-29: Total iron planned at RM 30 and downstream only in the default plan (2026-12-28)
+
+| Field | Value |
+|----|----|
+| Stage | Q38 (results per Characteristic vs the plan), Q23 |
+| Type | Plan default did not match the sampling design |
+| Scope | likely general (the template default and `example_2025/` carry the same row) |
+| Severity | minor (no change to results; it inflated the "unplanned" counts) |
+| Files affected | `year_files/planned_samples.xlsx` (`analyte_rules` sheet), `example_2025/year_files/planned_samples.xlsx`, `functions/` plan builder (`build_planned_samples_template()`) |
+
+**What happened:** Q38 reported total (unfiltered) iron as a surplus against the plan, although iron was collected at every site. The `analyte_rules` row for Iron (Unfiltered) had `site_rule = range` and `rm_max = 30`, the same rule as the dissolved metals, while total calcium and magnesium were `all`. Nobody had edited the row, so the plan understated iron by the sites above RM 30. In the 2025 example results this made the primary iron results above RM 30 count as unplanned (19 results, 10 sites across both events); after the fix, iron is short of the plan by the same count as calcium and magnesium (the missed site visits and a missing bottle).
+
+**Workaround used this year:** in `year_files/planned_samples.xlsx`, set Iron (Unfiltered) `site_rule` to `all` and cleared `rm_max`; no other cell changed. Backup of the original kept outside the repo. Re-rendered; Q38 shows iron at the same shortfall as calcium and magnesium.
+
+**Not changed (decision):** total copper and zinc stay `range` with `rm_max = 30`, planned only where dissolved copper and zinc are planned (the QAPP design as understood by the project manager; confirm against the QAPP). In 2025 both fractions of both metals were collected at one extra site above RM 30 (RM 31) in both events, so they appear as unplanned in Q23 and Q38. The Q23 MANUAL answer currently names only dissolved metals at that site; it should also name total copper and zinc.
+
+**Requested template change:** decide whether the default Iron (Unfiltered) row should be `all` (matching calcium and magnesium) or stay `range` with a `needs_confirm = Y` flag so the user must answer it each year; apply the same in `example_2025/` and the plan builder. Add a README note that `planned_samples.xlsx` should be checked against Q23 and Q38 surplus lines in the first render, since an unexpected surplus usually means the plan, not the data, is wrong.
+
+**Evidence:** `year_files/planned_samples.xlsx` (`analyte_rules`, rows Iron, Copper and Zinc Unfiltered); Q23 and Q38 tables (`output/qaqc/tables/q38.3-differences.csv`).
+
+**Status in template:** open

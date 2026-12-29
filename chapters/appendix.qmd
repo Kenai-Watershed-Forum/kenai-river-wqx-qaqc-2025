@@ -9,6 +9,42 @@ config <- yaml::read_yaml(here::here("config.yml"))
 
 This appendix holds supporting detail for QA/QC questions that is useful for a reviewer or maintainer but not needed to follow the [QA/QC chapter](qaqc.qmd): sources, precedence rules, vendor data quirks and limitations. It reports no results; findings, tables and decisions stay in each question's own section. Settings from `config.yml` are printed from the file.
 
+## Original Lab Files
+
+The unmodified lab reports, chain-of-custody forms, field forms and calibration records for the project year are listed below, grouped by folder. Each link downloads the file from this project's GitHub repository (`data/<year>/`). Hand corrections, if any, are saved beside the original as `<name>_corrected.xlsx`; the original is never changed.
+
+```{r lab-file-links}
+#| output: asis
+# Links are built from config.yml and the files on disk, so the list tracks whatever is in data/<year>/.
+# Segments are encoded separately because names contain spaces and "#"; /raw/ makes GitHub serve the file itself.
+library(dplyr)
+library(tibble)
+pc <- config$prelim_report
+year <- config$year
+data_dir <- here::here("data", year)
+files <- list.files(data_dir, recursive = TRUE, all.files = FALSE)
+files <- files[grepl("\\.(pdf|xlsx?|csv)$", files, ignore.case = TRUE)]
+
+if (length(files) == 0 || is.null(pc$github_org) || is.null(pc$github_repo)) {
+  cat("*No lab files were found in `data/", year, "/`, or the GitHub repository is not set in `config.yml`.*\n", sep = "")
+} else {
+  enc <- function(p) vapply(strsplit(p, "/", fixed = TRUE), \(s)
+    paste(vapply(s, utils::URLencode, character(1), reserved = TRUE), collapse = "/"), character(1))
+  tibble(path = files) |>
+    mutate(folder = ifelse(dirname(path) == ".", "(top level)", dirname(path)),
+           file = basename(path),
+           url = sprintf("https://github.com/%s/%s/raw/main/data/%s/%s",
+                         pc$github_org, pc$github_repo, year, enc(path))) |>
+    arrange(folder, file) |>
+    group_by(folder) |>
+    group_walk(\(d, k) {
+      cat("**`", k$folder, "`**\n\n", sep = "")
+      cat(sprintf("- [%s](%s)\n", d$file, d$url), sep = "")
+      cat("\n")
+    })
+}
+```
+
 ## Q3: Field duplicate frequency {#sec-app-q03}
 
 ### Counting unit {#sec-app-q03-frequency}
