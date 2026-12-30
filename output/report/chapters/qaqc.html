@@ -11683,8 +11683,8 @@ Action needed: sampled location differs from the QAPP
 <p>Map of the registered locations used in the export (blue markers); red circles mark where crews actually sample when that differs from the registered location.</p>
 <div class="cell" data-original.code="[&quot;if (knitr::is_html_output()) {&quot;,&quot;  site_check |>&quot;,&quot;    filter(numeric_ok) |>&quot;,&quot;    distinct(monitoring_location_id, lat, lon) |>&quot;,&quot;    leaflet::leaflet() |>&quot;,&quot;    leaflet::addTiles() |>&quot;,&quot;    leaflet::addMarkers(~lon, ~lat,&quot;,&quot;                        popup = ~monitoring_location_id, label = ~monitoring_location_id) |>&quot;,&quot;    leaflet::addCircleMarkers(&quot;,&quot;      data = filter(site_check, sampled_differs),&quot;,&quot;      lng = ~sampled_lon, lat = ~sampled_lat, color = &quot;red&quot;,&quot;,&quot;      label = ~paste(monitoring_location_id, &quot;(sampled location)&quot;))&quot;,&quot;} else {&quot;,&quot;  site_check |> distinct(monitoring_location_id, lat, lon)&quot;,&quot;}&quot;]">
 <div class="cell-output-display">
-<div class="leaflet html-widget html-fill-item" id="htmlwidget-988026038049172cae9b" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-988026038049172cae9b">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"https://openstreetmap.org/copyright/\">OpenStreetMap<\/a>,  <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL<\/a>"}]},{"method":"addMarkers","args":[[60.482318,60.483364,60.550888,60.54368,60.548029,60.502005,60.476634,60.480338,60.489963,60.498284,60.515441,60.481518,60.467517,60.489844,60.481392,60.484622,60.533743,60.489,60.492007,60.53687,60.539279,60.54081],[-151.127053,-151.057656,-151.268417,-151.22294,-151.14324,-151.106973,-151.082099,-151.030847,-150.860982,-150.863121,-150.702069,-150.632498,-150.507789,-150.636905,-150.11502,-149.993955,-151.099258,-149.877,-149.810844,-150.754724,-151.142263,-151.18278],null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],null,null,null,["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[60.48175453,-151.1306816,10,null,null,{"interactive":true,"className":"","stroke":true,"color":"red","weight":5,"opacity":0.5,"fill":true,"fillColor":"red","fillOpacity":0.2},null,null,null,null,"10000020 (sampled location)",{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[60.467517,60.550888],"lng":[-151.268417,-149.810844]}},"evals":[],"jsHooks":[]}</script>
+<div class="leaflet html-widget html-fill-item" id="htmlwidget-982315228ea74959c65c" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-982315228ea74959c65c">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"https://openstreetmap.org/copyright/\">OpenStreetMap<\/a>,  <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL<\/a>"}]},{"method":"addMarkers","args":[[60.482318,60.483364,60.550888,60.54368,60.548029,60.502005,60.476634,60.480338,60.489963,60.498284,60.515441,60.481518,60.467517,60.489844,60.481392,60.484622,60.533743,60.489,60.492007,60.53687,60.539279,60.54081],[-151.127053,-151.057656,-151.268417,-151.22294,-151.14324,-151.106973,-151.082099,-151.030847,-150.860982,-150.863121,-150.702069,-150.632498,-150.507789,-150.636905,-150.11502,-149.993955,-151.099258,-149.877,-149.810844,-150.754724,-151.142263,-151.18278],null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],null,null,null,["10000020","10000022","10000008","10000002","10000015","10000018","10000021","10000023","10000024","10000025","10000027","10000029","10000030","10000028","10000031","10000032","10000017","10000424","10000425","10000026","10000016","10000005"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[60.48175453,-151.1306816,10,null,null,{"interactive":true,"className":"","stroke":true,"color":"red","weight":5,"opacity":0.5,"fill":true,"fillColor":"red","fillOpacity":0.2},null,null,null,null,"10000020 (sampled location)",{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[60.467517,60.550888],"lng":[-151.268417,-149.810844]}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>MANUAL: confirm the registered location list in CDX still matches the QAPP and that the map looks right; describe in <code>notes</code> (and here) any place where sampling differed from a registered location.</p>
@@ -13980,7 +13980,7 @@ Action needed: sampled location differs from the QAPP
 <ol type="1">
 <li><strong>Valid unit.</strong> Every unit is in the WQX unit list (capitalization is ignored).</li>
 <li><strong>One unit per Characteristic.</strong> No Characteristic is reported in two units.</li>
-<li><strong>Consistent scale.</strong> A unit label can hide a mix-up, such as mS/cm and uS/cm results both labeled <code>uS/cm</code>. The check looks for a large jump between the values of one Characteristic in one sampling event. A jump of 2 orders of magnitude or more (a factor of 10<sup>2</sup>; for 2, a 100-fold difference; set by <code>qc: unit_scale_gap_orders</code> in <code>config.yml</code>) stops the render and lists the results on each side.</li>
+<li><strong>Consistent scale.</strong> A unit label can hide a mix-up, such as mS/cm and uS/cm results both labeled <code>uS/cm</code>. The check looks for a large jump between the values of one Characteristic in one sampling event. A jump of 2 orders of magnitude or more (a factor of 10^2^; for 2, a 100-fold difference; set by <code>qc: unit_scale_gap_orders</code> in <code>config.yml</code>) stops the render and lists the results on each side.</li>
 </ol>
 <p><strong>If the render stops on a scale gap:</strong></p>
 <ul>
@@ -14401,7 +14401,10 @@ Action needed: sampled location differs from the QAPP
 </div>
 </div>
 <p>If the table above is empty, no gap needs review. <code>origin</code> shows who can fix a problem: an external laboratory (it corrects or explains its file) or project field data (edit the source spreadsheet).</p>
-<p>MANUAL: for any unit error found, record what was changed in the source file (the <code>Corrected Value</code> entries and their QC Notes) and what the crew reported (not yet written for this year).</p>
+<p>MANUAL: for any unit error found, record what was changed in the source file (the <code>Corrected Value</code> entries and their QC Notes) and what the crew reported.</p>
+<ul>
+<li><strong>No additional unit corrections or conversions are needed at this stage.</strong></li>
+</ul>
 <p><br></p>
 <p><strong>41.) Are detection limits and laboratory qualifiers included for analytical results? [MIXED]</strong></p>
 <p>Laboratory results need a limit of quantitation (LOQ), a method detection limit (MDL) and a correct qualifier. A failed check stops the render; a missing MDL is only a warning. Field-meter results have no detection limits and are skipped.</p>
@@ -14458,7 +14461,7 @@ Action needed: sampled location differs from the QAPP
 </div>
 </div>
 </div>
-<p>Limits in use by Characteristic (laboratory rows):</p>
+<p>Limits in use by Characteristic (laboratory rows). A range between the minimum and maximum limit usually reflects diluted samples (see <a href="appendix.html#sec-app-q41-varying" class="quarto-xref"><span>Section A.14.3</span></a>).</p>
 <div class="cell" data-original.code="[&quot;export_dat |>&quot;,&quot;  left_join(distinct(dat, dat_row, analytical_method), by = &quot;dat_row&quot;) |>&quot;,&quot;  filter(!analytical_method %in% in_situ_methods) |>&quot;,&quot;  summarise(&quot;,&quot;    n            = n(),&quot;,&quot;    non_detects  = sum(result_detection_condition %in% &quot;Not Detected&quot;),&quot;,&quot;    j_results    = sum(result_qualifier %in% &quot;J&quot;),&quot;,&quot;    loq_min      = suppressWarnings(min(as.numeric(result_detection_limit_value_1), na.rm = TRUE)),&quot;,&quot;    loq_max      = suppressWarnings(max(as.numeric(result_detection_limit_value_1), na.rm = TRUE)),&quot;,&quot;    mdl_min      = suppressWarnings(min(as.numeric(result_detection_limit_value_2), na.rm = TRUE)),&quot;,&quot;    mdl_max      = suppressWarnings(max(as.numeric(result_detection_limit_value_2), na.rm = TRUE)),&quot;,&quot;    .by = c(characteristic_name, result_sample_fraction, result_unit)&quot;,&quot;  ) |>&quot;,&quot;  mutate(across(c(loq_min, loq_max, mdl_min, mdl_max), \(x) if_else(is.finite(x), x, NA_real_))) |>&quot;,&quot;  arrange(characteristic_name, result_sample_fraction)&quot;]">
 <div class="cell-output-display">
 <style>.kwf-scroll{max-height:480px;overflow:auto;margin:0 0 0.5em 0;border:1px solid #ccc;}table.kwf-table{border-collapse:separate;border-spacing:0;font-size:0.8em;width:auto;margin:0;}table.kwf-table caption{caption-side:top;text-align:left;padding:0.3em 0.5em;}table.kwf-table thead th{position:sticky;top:0;z-index:3;background:#f2f2f2;text-align:left;padding:4px 8px;border-bottom:2px solid #888;white-space:nowrap;}table.kwf-table tbody td{padding:3px 8px;border-bottom:1px solid #e3e3e3;vertical-align:top;}table.kwf-table .num{text-align:right;}.kwf-empty{border:1px dashed #aaa;color:#666;font-size:0.85em;font-style:italic;padding:0.5em 0.8em;margin:0 0 0.8em 0;}</style>
@@ -14737,7 +14740,7 @@ Action needed: sampled location differs from the QAPP
 </div>
 </div>
 </div>
-<p>MANUAL: confirm the limits against the laboratory reports and QAPP Table 5, and record any laboratory file defect (and the lab’s response) found above. Not yet written for this year.</p>
+<p>MANUAL: confirm the limits against the laboratory reports and QAPP Table 5. For any Characteristic with a range of limits, confirm with the lab that dilution explains it (<a href="appendix.html#sec-app-q41-varying" class="quarto-xref"><span>Section A.14.3</span></a>). Record any laboratory file defect and the lab’s response. Not yet written for this year.</p>
 <p><br></p>
 <p><strong>42.) Are results trip blanks and/or field blanks above detection limits, and is any related data flagged as a result? [MIXED]</strong></p>
 <p>A blank result is a <strong>detection</strong> if its detection condition is anything other than <code>Not Detected</code>. A J-flagged result (<code>Present Below Quantification Limit</code>) counts. Blanks prepared and measured inside the laboratory are covered in Q20.</p>
@@ -18255,7 +18258,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-2287"><a href="#cb1-2287" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-2288"><a href="#cb1-2288" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Valid unit.** Every unit is in the WQX unit list (capitalization is ignored).</span>
 <span id="cb1-2289"><a href="#cb1-2289" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**One unit per Characteristic.** No Characteristic is reported in two units.</span>
-<span id="cb1-2290"><a href="#cb1-2290" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Consistent scale.** A unit label can hide a mix-up, such as mS/cm and uS/cm results both labeled <span class="in">`uS/cm`</span>. The check looks for a large jump between the values of one Characteristic in one sampling event. A jump of <span class="in">`r config$qc$unit_scale_gap_orders`</span> orders of magnitude or more (a factor of 10^<span class="in">`r config$qc$unit_scale_gap_orders`</span>^; for 2, a 100-fold difference; set by <span class="in">`qc: unit_scale_gap_orders`</span> in <span class="in">`config.yml`</span>) stops the render and lists the results on each side.</span>
+<span id="cb1-2290"><a href="#cb1-2290" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Consistent scale.** A unit label can hide a mix-up, such as mS/cm and uS/cm results both labeled <span class="in">`uS/cm`</span>. The check looks for a large jump between the values of one Characteristic in one sampling event. A jump of <span class="in">`r config$qc$unit_scale_gap_orders`</span> orders of magnitude or more (a factor of 10\^<span class="in">`r config$qc$unit_scale_gap_orders`</span>\^; for 2, a 100-fold difference; set by <span class="in">`qc: unit_scale_gap_orders`</span> in <span class="in">`config.yml`</span>) stops the render and lists the results on each side.</span>
 <span id="cb1-2291"><a href="#cb1-2291" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-2292"><a href="#cb1-2292" aria-hidden="true" tabindex="-1"></a>**If the render stops on a scale gap:**</span>
 <span id="cb1-2293"><a href="#cb1-2293" aria-hidden="true" tabindex="-1"></a></span>
@@ -18327,223 +18330,225 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-2359"><a href="#cb1-2359" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
 <span id="cb1-2360"><a href="#cb1-2360" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-2361"><a href="#cb1-2361" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2362"><a href="#cb1-2362" aria-hidden="true" tabindex="-1"></a>MANUAL: for any unit error found, record what was changed in the source file (the <span class="in">`Corrected Value`</span> entries and their QC Notes) and what the crew reported (not yet written for this year).</span>
+<span id="cb1-2362"><a href="#cb1-2362" aria-hidden="true" tabindex="-1"></a>MANUAL: for any unit error found, record what was changed in the source file (the <span class="in">`Corrected Value`</span> entries and their QC Notes) and what the crew reported.</span>
 <span id="cb1-2363"><a href="#cb1-2363" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2364"><a href="#cb1-2364" aria-hidden="true" tabindex="-1"></a>&lt;br&gt;</span>
+<span id="cb1-2364"><a href="#cb1-2364" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**No additional unit corrections or conversions are needed at this stage.**</span>
 <span id="cb1-2365"><a href="#cb1-2365" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2366"><a href="#cb1-2366" aria-hidden="true" tabindex="-1"></a>**41.) Are detection limits and laboratory qualifiers included for analytical results? \[MIXED\]**</span>
+<span id="cb1-2366"><a href="#cb1-2366" aria-hidden="true" tabindex="-1"></a>&lt;br&gt;</span>
 <span id="cb1-2367"><a href="#cb1-2367" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2368"><a href="#cb1-2368" aria-hidden="true" tabindex="-1"></a>Laboratory results need a limit of quantitation (LOQ), a method detection limit (MDL) and a correct qualifier. A failed check stops the render; a missing MDL is only a warning. Field-meter results have no detection limits and are skipped.</span>
+<span id="cb1-2368"><a href="#cb1-2368" aria-hidden="true" tabindex="-1"></a>**41.) Are detection limits and laboratory qualifiers included for analytical results? \[MIXED\]**</span>
 <span id="cb1-2369"><a href="#cb1-2369" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2370"><a href="#cb1-2370" aria-hidden="true" tabindex="-1"></a>**Checks on each laboratory result:**</span>
+<span id="cb1-2370"><a href="#cb1-2370" aria-hidden="true" tabindex="-1"></a>Laboratory results need a limit of quantitation (LOQ), a method detection limit (MDL) and a correct qualifier. A failed check stops the render; a missing MDL is only a warning. Field-meter results have no detection limits and are skipped.</span>
 <span id="cb1-2371"><a href="#cb1-2371" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2372"><a href="#cb1-2372" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Detection condition, qualifier and limit type are in the WQX lists.</span>
-<span id="cb1-2373"><a href="#cb1-2373" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>An LOQ is present, with a value and unit. An MDL is expected.</span>
-<span id="cb1-2374"><a href="#cb1-2374" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>Limit units are in the WQX unit list and match the result unit.</span>
-<span id="cb1-2375"><a href="#cb1-2375" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>Qualifier <span class="in">`U`</span> goes with <span class="in">`Not Detected`</span>, and <span class="in">`J`</span> with <span class="in">`Present Below Quantification Limit`</span>.</span>
-<span id="cb1-2376"><a href="#cb1-2376" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>Values are consistent with the limits:</span>
-<span id="cb1-2377"><a href="#cb1-2377" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>a <span class="in">`=`</span> result is at or above the LOQ;</span>
-<span id="cb1-2378"><a href="#cb1-2378" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>a <span class="in">`J`</span> result is below the LOQ and at or above the MDL;</span>
-<span id="cb1-2379"><a href="#cb1-2379" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>a non-detect has a blank value.</span>
-<span id="cb1-2380"><a href="#cb1-2380" aria-hidden="true" tabindex="-1"></a><span class="ss">6.  </span>LOQs for one Characteristic and sampling event do not jump by <span class="in">`r config$qc$unit_scale_gap_orders`</span> orders of magnitude or more (the Q40 method), which would suggest a limit in the wrong unit.</span>
-<span id="cb1-2381"><a href="#cb1-2381" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2382"><a href="#cb1-2382" aria-hidden="true" tabindex="-1"></a>**Source of each problem.** Every problem is labeled with where it likely started: External lab, Project (limits entered by the project), Project field data, or Pipeline. This is a guide for where to look, not a finding of fault. Definitions, and why the LOQ is exported as <span class="in">`Practical Quantitation Limit`</span>, are in @sec-app-q41-sources.</span>
+<span id="cb1-2372"><a href="#cb1-2372" aria-hidden="true" tabindex="-1"></a>**Checks on each laboratory result:**</span>
+<span id="cb1-2373"><a href="#cb1-2373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2374"><a href="#cb1-2374" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Detection condition, qualifier and limit type are in the WQX lists.</span>
+<span id="cb1-2375"><a href="#cb1-2375" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>An LOQ is present, with a value and unit. An MDL is expected.</span>
+<span id="cb1-2376"><a href="#cb1-2376" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>Limit units are in the WQX unit list and match the result unit.</span>
+<span id="cb1-2377"><a href="#cb1-2377" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>Qualifier <span class="in">`U`</span> goes with <span class="in">`Not Detected`</span>, and <span class="in">`J`</span> with <span class="in">`Present Below Quantification Limit`</span>.</span>
+<span id="cb1-2378"><a href="#cb1-2378" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>Values are consistent with the limits:</span>
+<span id="cb1-2379"><a href="#cb1-2379" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>a <span class="in">`=`</span> result is at or above the LOQ;</span>
+<span id="cb1-2380"><a href="#cb1-2380" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>a <span class="in">`J`</span> result is below the LOQ and at or above the MDL;</span>
+<span id="cb1-2381"><a href="#cb1-2381" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>a non-detect has a blank value.</span>
+<span id="cb1-2382"><a href="#cb1-2382" aria-hidden="true" tabindex="-1"></a><span class="ss">6.  </span>LOQs for one Characteristic and sampling event do not jump by <span class="in">`r config$qc$unit_scale_gap_orders`</span> orders of magnitude or more (the Q40 method), which would suggest a limit in the wrong unit.</span>
 <span id="cb1-2383"><a href="#cb1-2383" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2384"><a href="#cb1-2384" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q41}</span></span>
-<span id="cb1-2385"><a href="#cb1-2385" aria-hidden="true" tabindex="-1"></a><span class="in">#| empty_what: "failed checks"</span></span>
-<span id="cb1-2386"><a href="#cb1-2386" aria-hidden="true" tabindex="-1"></a><span class="in">source(here("functions/check_detection_limits.R"))</span></span>
-<span id="cb1-2387"><a href="#cb1-2387" aria-hidden="true" tabindex="-1"></a><span class="in">uom_codes &lt;- read.csv(here("reference/wqx_templates/wqx_uom_codes.csv"), colClasses = "character")$code</span></span>
-<span id="cb1-2388"><a href="#cb1-2388" aria-hidden="true" tabindex="-1"></a><span class="in">in_situ_methods &lt;- read.csv(here("reference/wqx_templates/in_situ_methods.csv"), colClasses = "character")$analytical_method</span></span>
-<span id="cb1-2389"><a href="#cb1-2389" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2390"><a href="#cb1-2390" aria-hidden="true" tabindex="-1"></a><span class="in">q41 &lt;- assess_detection_limits(</span></span>
-<span id="cb1-2391"><a href="#cb1-2391" aria-hidden="true" tabindex="-1"></a><span class="in">  export_dat, dat, in_situ_methods,</span></span>
-<span id="cb1-2392"><a href="#cb1-2392" aria-hidden="true" tabindex="-1"></a><span class="in">  project_limit_labs = config$qc$project_entered_limit_labs,</span></span>
-<span id="cb1-2393"><a href="#cb1-2393" aria-hidden="true" tabindex="-1"></a><span class="in">  loq_type = cfg$loq_limit_type, mdl_type = cfg$mdl_limit_type,</span></span>
-<span id="cb1-2394"><a href="#cb1-2394" aria-hidden="true" tabindex="-1"></a><span class="in">  uom_codes = uom_codes,</span></span>
-<span id="cb1-2395"><a href="#cb1-2395" aria-hidden="true" tabindex="-1"></a><span class="in">  reviewed = read_unit_scale_reviewed(here("year_files/unit_scale_reviewed.csv")),</span></span>
-<span id="cb1-2396"><a href="#cb1-2396" aria-hidden="true" tabindex="-1"></a><span class="in">  gap_orders = config$qc$unit_scale_gap_orders</span></span>
-<span id="cb1-2397"><a href="#cb1-2397" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb1-2398"><a href="#cb1-2398" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2399"><a href="#cb1-2399" aria-hidden="true" tabindex="-1"></a><span class="in">q41 |&gt;</span></span>
-<span id="cb1-2400"><a href="#cb1-2400" aria-hidden="true" tabindex="-1"></a><span class="in">  count(check, severity, source, name = "rows") |&gt;</span></span>
-<span id="cb1-2401"><a href="#cb1-2401" aria-hidden="true" tabindex="-1"></a><span class="in">  arrange(severity, check, source)</span></span>
-<span id="cb1-2402"><a href="#cb1-2402" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2403"><a href="#cb1-2403" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2404"><a href="#cb1-2404" aria-hidden="true" tabindex="-1"></a>If the table above is empty, every check passed. Individual rows:</span>
+<span id="cb1-2384"><a href="#cb1-2384" aria-hidden="true" tabindex="-1"></a>**Source of each problem.** Every problem is labeled with where it likely started: External lab, Project (limits entered by the project), Project field data, or Pipeline. This is a guide for where to look, not a finding of fault. Definitions, and why the LOQ is exported as <span class="in">`Practical Quantitation Limit`</span>, are in @sec-app-q41-sources.</span>
+<span id="cb1-2385"><a href="#cb1-2385" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2386"><a href="#cb1-2386" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q41}</span></span>
+<span id="cb1-2387"><a href="#cb1-2387" aria-hidden="true" tabindex="-1"></a><span class="in">#| empty_what: "failed checks"</span></span>
+<span id="cb1-2388"><a href="#cb1-2388" aria-hidden="true" tabindex="-1"></a><span class="in">source(here("functions/check_detection_limits.R"))</span></span>
+<span id="cb1-2389"><a href="#cb1-2389" aria-hidden="true" tabindex="-1"></a><span class="in">uom_codes &lt;- read.csv(here("reference/wqx_templates/wqx_uom_codes.csv"), colClasses = "character")$code</span></span>
+<span id="cb1-2390"><a href="#cb1-2390" aria-hidden="true" tabindex="-1"></a><span class="in">in_situ_methods &lt;- read.csv(here("reference/wqx_templates/in_situ_methods.csv"), colClasses = "character")$analytical_method</span></span>
+<span id="cb1-2391"><a href="#cb1-2391" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2392"><a href="#cb1-2392" aria-hidden="true" tabindex="-1"></a><span class="in">q41 &lt;- assess_detection_limits(</span></span>
+<span id="cb1-2393"><a href="#cb1-2393" aria-hidden="true" tabindex="-1"></a><span class="in">  export_dat, dat, in_situ_methods,</span></span>
+<span id="cb1-2394"><a href="#cb1-2394" aria-hidden="true" tabindex="-1"></a><span class="in">  project_limit_labs = config$qc$project_entered_limit_labs,</span></span>
+<span id="cb1-2395"><a href="#cb1-2395" aria-hidden="true" tabindex="-1"></a><span class="in">  loq_type = cfg$loq_limit_type, mdl_type = cfg$mdl_limit_type,</span></span>
+<span id="cb1-2396"><a href="#cb1-2396" aria-hidden="true" tabindex="-1"></a><span class="in">  uom_codes = uom_codes,</span></span>
+<span id="cb1-2397"><a href="#cb1-2397" aria-hidden="true" tabindex="-1"></a><span class="in">  reviewed = read_unit_scale_reviewed(here("year_files/unit_scale_reviewed.csv")),</span></span>
+<span id="cb1-2398"><a href="#cb1-2398" aria-hidden="true" tabindex="-1"></a><span class="in">  gap_orders = config$qc$unit_scale_gap_orders</span></span>
+<span id="cb1-2399"><a href="#cb1-2399" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb1-2400"><a href="#cb1-2400" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2401"><a href="#cb1-2401" aria-hidden="true" tabindex="-1"></a><span class="in">q41 |&gt;</span></span>
+<span id="cb1-2402"><a href="#cb1-2402" aria-hidden="true" tabindex="-1"></a><span class="in">  count(check, severity, source, name = "rows") |&gt;</span></span>
+<span id="cb1-2403"><a href="#cb1-2403" aria-hidden="true" tabindex="-1"></a><span class="in">  arrange(severity, check, source)</span></span>
+<span id="cb1-2404"><a href="#cb1-2404" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-2405"><a href="#cb1-2405" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2406"><a href="#cb1-2406" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q41-rows}</span></span>
-<span id="cb1-2407"><a href="#cb1-2407" aria-hidden="true" tabindex="-1"></a><span class="in">q41 |&gt;</span></span>
-<span id="cb1-2408"><a href="#cb1-2408" aria-hidden="true" tabindex="-1"></a><span class="in">  arrange(severity, check, source, characteristic_name, activity_id) |&gt;</span></span>
-<span id="cb1-2409"><a href="#cb1-2409" aria-hidden="true" tabindex="-1"></a><span class="in">  select(severity, source, check, characteristic_name, activity_id, detail)</span></span>
-<span id="cb1-2410"><a href="#cb1-2410" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2411"><a href="#cb1-2411" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2412"><a href="#cb1-2412" aria-hidden="true" tabindex="-1"></a>Values the lab files gave for non-detects (informational only). SGS reports <span class="in">`0`</span>; the upload writes the value blank, so a non-blank value here is a lab formatting convention, not an error.</span>
+<span id="cb1-2406"><a href="#cb1-2406" aria-hidden="true" tabindex="-1"></a>If the table above is empty, every check passed. Individual rows:</span>
+<span id="cb1-2407"><a href="#cb1-2407" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2408"><a href="#cb1-2408" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q41-rows}</span></span>
+<span id="cb1-2409"><a href="#cb1-2409" aria-hidden="true" tabindex="-1"></a><span class="in">q41 |&gt;</span></span>
+<span id="cb1-2410"><a href="#cb1-2410" aria-hidden="true" tabindex="-1"></a><span class="in">  arrange(severity, check, source, characteristic_name, activity_id) |&gt;</span></span>
+<span id="cb1-2411"><a href="#cb1-2411" aria-hidden="true" tabindex="-1"></a><span class="in">  select(severity, source, check, characteristic_name, activity_id, detail)</span></span>
+<span id="cb1-2412"><a href="#cb1-2412" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-2413"><a href="#cb1-2413" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2414"><a href="#cb1-2414" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q41-lab-nondetects}</span></span>
-<span id="cb1-2415"><a href="#cb1-2415" aria-hidden="true" tabindex="-1"></a><span class="in">lab_nondetect_values(dat)</span></span>
-<span id="cb1-2416"><a href="#cb1-2416" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2417"><a href="#cb1-2417" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2418"><a href="#cb1-2418" aria-hidden="true" tabindex="-1"></a>Limits in use by Characteristic (laboratory rows):</span>
+<span id="cb1-2414"><a href="#cb1-2414" aria-hidden="true" tabindex="-1"></a>Values the lab files gave for non-detects (informational only). SGS reports <span class="in">`0`</span>; the upload writes the value blank, so a non-blank value here is a lab formatting convention, not an error.</span>
+<span id="cb1-2415"><a href="#cb1-2415" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2416"><a href="#cb1-2416" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q41-lab-nondetects}</span></span>
+<span id="cb1-2417"><a href="#cb1-2417" aria-hidden="true" tabindex="-1"></a><span class="in">lab_nondetect_values(dat)</span></span>
+<span id="cb1-2418"><a href="#cb1-2418" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-2419"><a href="#cb1-2419" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2420"><a href="#cb1-2420" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q41-limits}</span></span>
-<span id="cb1-2421"><a href="#cb1-2421" aria-hidden="true" tabindex="-1"></a><span class="in">export_dat |&gt;</span></span>
-<span id="cb1-2422"><a href="#cb1-2422" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(distinct(dat, dat_row, analytical_method), by = "dat_row") |&gt;</span></span>
-<span id="cb1-2423"><a href="#cb1-2423" aria-hidden="true" tabindex="-1"></a><span class="in">  filter(!analytical_method %in% in_situ_methods) |&gt;</span></span>
-<span id="cb1-2424"><a href="#cb1-2424" aria-hidden="true" tabindex="-1"></a><span class="in">  summarise(</span></span>
-<span id="cb1-2425"><a href="#cb1-2425" aria-hidden="true" tabindex="-1"></a><span class="in">    n            = n(),</span></span>
-<span id="cb1-2426"><a href="#cb1-2426" aria-hidden="true" tabindex="-1"></a><span class="in">    non_detects  = sum(result_detection_condition %in% "Not Detected"),</span></span>
-<span id="cb1-2427"><a href="#cb1-2427" aria-hidden="true" tabindex="-1"></a><span class="in">    j_results    = sum(result_qualifier %in% "J"),</span></span>
-<span id="cb1-2428"><a href="#cb1-2428" aria-hidden="true" tabindex="-1"></a><span class="in">    loq_min      = suppressWarnings(min(as.numeric(result_detection_limit_value_1), na.rm = TRUE)),</span></span>
-<span id="cb1-2429"><a href="#cb1-2429" aria-hidden="true" tabindex="-1"></a><span class="in">    loq_max      = suppressWarnings(max(as.numeric(result_detection_limit_value_1), na.rm = TRUE)),</span></span>
-<span id="cb1-2430"><a href="#cb1-2430" aria-hidden="true" tabindex="-1"></a><span class="in">    mdl_min      = suppressWarnings(min(as.numeric(result_detection_limit_value_2), na.rm = TRUE)),</span></span>
-<span id="cb1-2431"><a href="#cb1-2431" aria-hidden="true" tabindex="-1"></a><span class="in">    mdl_max      = suppressWarnings(max(as.numeric(result_detection_limit_value_2), na.rm = TRUE)),</span></span>
-<span id="cb1-2432"><a href="#cb1-2432" aria-hidden="true" tabindex="-1"></a><span class="in">    .by = c(characteristic_name, result_sample_fraction, result_unit)</span></span>
-<span id="cb1-2433"><a href="#cb1-2433" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb1-2434"><a href="#cb1-2434" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(across(c(loq_min, loq_max, mdl_min, mdl_max), \(x) if_else(is.finite(x), x, NA_real_))) |&gt;</span></span>
-<span id="cb1-2435"><a href="#cb1-2435" aria-hidden="true" tabindex="-1"></a><span class="in">  arrange(characteristic_name, result_sample_fraction)</span></span>
-<span id="cb1-2436"><a href="#cb1-2436" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2437"><a href="#cb1-2437" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2438"><a href="#cb1-2438" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q41-stop}</span></span>
-<span id="cb1-2439"><a href="#cb1-2439" aria-hidden="true" tabindex="-1"></a><span class="in">if (any(q41$severity == "error")) {</span></span>
-<span id="cb1-2440"><a href="#cb1-2440" aria-hidden="true" tabindex="-1"></a><span class="in">  by_src &lt;- q41 |&gt; filter(severity == "error") |&gt; count(source, name = "rows")</span></span>
-<span id="cb1-2441"><a href="#cb1-2441" aria-hidden="true" tabindex="-1"></a><span class="in">  stop("Q41: ", sum(by_src$rows), " detection limit or qualifier problem(s). By source: ",</span></span>
-<span id="cb1-2442"><a href="#cb1-2442" aria-hidden="true" tabindex="-1"></a><span class="in">       paste0(by_src$source, " = ", by_src$rows, collapse = "; "),</span></span>
-<span id="cb1-2443"><a href="#cb1-2443" aria-hidden="true" tabindex="-1"></a><span class="in">       ". See the table above.", call. = FALSE)</span></span>
-<span id="cb1-2444"><a href="#cb1-2444" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
-<span id="cb1-2445"><a href="#cb1-2445" aria-hidden="true" tabindex="-1"></a><span class="in">if (any(q41$severity == "warning")) {</span></span>
-<span id="cb1-2446"><a href="#cb1-2446" aria-hidden="true" tabindex="-1"></a><span class="in">  warning("Q41: ", sum(q41$severity == "warning"), " warning row(s); see the table above.", call. = FALSE)</span></span>
-<span id="cb1-2447"><a href="#cb1-2447" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
-<span id="cb1-2448"><a href="#cb1-2448" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2449"><a href="#cb1-2449" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2450"><a href="#cb1-2450" aria-hidden="true" tabindex="-1"></a>MANUAL: confirm the limits against the laboratory reports and QAPP Table 5, and record any laboratory file defect (and the lab's response) found above. Not yet written for this year.</span>
+<span id="cb1-2420"><a href="#cb1-2420" aria-hidden="true" tabindex="-1"></a>Limits in use by Characteristic (laboratory rows). A range between the minimum and maximum limit usually reflects diluted samples (see @sec-app-q41-varying).</span>
+<span id="cb1-2421"><a href="#cb1-2421" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2422"><a href="#cb1-2422" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q41-limits}</span></span>
+<span id="cb1-2423"><a href="#cb1-2423" aria-hidden="true" tabindex="-1"></a><span class="in">export_dat |&gt;</span></span>
+<span id="cb1-2424"><a href="#cb1-2424" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(distinct(dat, dat_row, analytical_method), by = "dat_row") |&gt;</span></span>
+<span id="cb1-2425"><a href="#cb1-2425" aria-hidden="true" tabindex="-1"></a><span class="in">  filter(!analytical_method %in% in_situ_methods) |&gt;</span></span>
+<span id="cb1-2426"><a href="#cb1-2426" aria-hidden="true" tabindex="-1"></a><span class="in">  summarise(</span></span>
+<span id="cb1-2427"><a href="#cb1-2427" aria-hidden="true" tabindex="-1"></a><span class="in">    n            = n(),</span></span>
+<span id="cb1-2428"><a href="#cb1-2428" aria-hidden="true" tabindex="-1"></a><span class="in">    non_detects  = sum(result_detection_condition %in% "Not Detected"),</span></span>
+<span id="cb1-2429"><a href="#cb1-2429" aria-hidden="true" tabindex="-1"></a><span class="in">    j_results    = sum(result_qualifier %in% "J"),</span></span>
+<span id="cb1-2430"><a href="#cb1-2430" aria-hidden="true" tabindex="-1"></a><span class="in">    loq_min      = suppressWarnings(min(as.numeric(result_detection_limit_value_1), na.rm = TRUE)),</span></span>
+<span id="cb1-2431"><a href="#cb1-2431" aria-hidden="true" tabindex="-1"></a><span class="in">    loq_max      = suppressWarnings(max(as.numeric(result_detection_limit_value_1), na.rm = TRUE)),</span></span>
+<span id="cb1-2432"><a href="#cb1-2432" aria-hidden="true" tabindex="-1"></a><span class="in">    mdl_min      = suppressWarnings(min(as.numeric(result_detection_limit_value_2), na.rm = TRUE)),</span></span>
+<span id="cb1-2433"><a href="#cb1-2433" aria-hidden="true" tabindex="-1"></a><span class="in">    mdl_max      = suppressWarnings(max(as.numeric(result_detection_limit_value_2), na.rm = TRUE)),</span></span>
+<span id="cb1-2434"><a href="#cb1-2434" aria-hidden="true" tabindex="-1"></a><span class="in">    .by = c(characteristic_name, result_sample_fraction, result_unit)</span></span>
+<span id="cb1-2435"><a href="#cb1-2435" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb1-2436"><a href="#cb1-2436" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(across(c(loq_min, loq_max, mdl_min, mdl_max), \(x) if_else(is.finite(x), x, NA_real_))) |&gt;</span></span>
+<span id="cb1-2437"><a href="#cb1-2437" aria-hidden="true" tabindex="-1"></a><span class="in">  arrange(characteristic_name, result_sample_fraction)</span></span>
+<span id="cb1-2438"><a href="#cb1-2438" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-2439"><a href="#cb1-2439" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2440"><a href="#cb1-2440" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q41-stop}</span></span>
+<span id="cb1-2441"><a href="#cb1-2441" aria-hidden="true" tabindex="-1"></a><span class="in">if (any(q41$severity == "error")) {</span></span>
+<span id="cb1-2442"><a href="#cb1-2442" aria-hidden="true" tabindex="-1"></a><span class="in">  by_src &lt;- q41 |&gt; filter(severity == "error") |&gt; count(source, name = "rows")</span></span>
+<span id="cb1-2443"><a href="#cb1-2443" aria-hidden="true" tabindex="-1"></a><span class="in">  stop("Q41: ", sum(by_src$rows), " detection limit or qualifier problem(s). By source: ",</span></span>
+<span id="cb1-2444"><a href="#cb1-2444" aria-hidden="true" tabindex="-1"></a><span class="in">       paste0(by_src$source, " = ", by_src$rows, collapse = "; "),</span></span>
+<span id="cb1-2445"><a href="#cb1-2445" aria-hidden="true" tabindex="-1"></a><span class="in">       ". See the table above.", call. = FALSE)</span></span>
+<span id="cb1-2446"><a href="#cb1-2446" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
+<span id="cb1-2447"><a href="#cb1-2447" aria-hidden="true" tabindex="-1"></a><span class="in">if (any(q41$severity == "warning")) {</span></span>
+<span id="cb1-2448"><a href="#cb1-2448" aria-hidden="true" tabindex="-1"></a><span class="in">  warning("Q41: ", sum(q41$severity == "warning"), " warning row(s); see the table above.", call. = FALSE)</span></span>
+<span id="cb1-2449"><a href="#cb1-2449" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
+<span id="cb1-2450"><a href="#cb1-2450" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-2451"><a href="#cb1-2451" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2452"><a href="#cb1-2452" aria-hidden="true" tabindex="-1"></a>&lt;br&gt;</span>
+<span id="cb1-2452"><a href="#cb1-2452" aria-hidden="true" tabindex="-1"></a>MANUAL: confirm the limits against the laboratory reports and QAPP Table 5. For any Characteristic with a range of limits, confirm with the lab that dilution explains it (@sec-app-q41-varying). Record any laboratory file defect and the lab's response. Not yet written for this year.</span>
 <span id="cb1-2453"><a href="#cb1-2453" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2454"><a href="#cb1-2454" aria-hidden="true" tabindex="-1"></a>**42.) Are results trip blanks and/or field blanks above detection limits, and is any related data flagged as a result? \[MIXED\]**</span>
+<span id="cb1-2454"><a href="#cb1-2454" aria-hidden="true" tabindex="-1"></a>&lt;br&gt;</span>
 <span id="cb1-2455"><a href="#cb1-2455" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2456"><a href="#cb1-2456" aria-hidden="true" tabindex="-1"></a>A blank result is a **detection** if its detection condition is anything other than <span class="in">`Not Detected`</span>. A J-flagged result (<span class="in">`Present Below Quantification Limit`</span>) counts. Blanks prepared and measured inside the laboratory are covered in Q20.</span>
+<span id="cb1-2456"><a href="#cb1-2456" aria-hidden="true" tabindex="-1"></a>**42.) Are results trip blanks and/or field blanks above detection limits, and is any related data flagged as a result? \[MIXED\]**</span>
 <span id="cb1-2457"><a href="#cb1-2457" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2458"><a href="#cb1-2458" aria-hidden="true" tabindex="-1"></a>**How the check works**</span>
+<span id="cb1-2458"><a href="#cb1-2458" aria-hidden="true" tabindex="-1"></a>A blank result is a **detection** if its detection condition is anything other than <span class="in">`Not Detected`</span>. A J-flagged result (<span class="in">`Present Below Quantification Limit`</span>) counts. Blanks prepared and measured inside the laboratory are covered in Q20.</span>
 <span id="cb1-2459"><a href="#cb1-2459" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2460"><a href="#cb1-2460" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>For each detection, the pipeline lists the primary results (<span class="in">`Field Msr/Obs`</span>) with the same collection date, Characteristic and sample fraction, at any site. A trip blank travels with the whole trip, and a field blank can affect any site sampled that day.</span>
-<span id="cb1-2461"><a href="#cb1-2461" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Nothing is rejected automatically. The render stops before the export until every related primary result that was itself detected has a decision in <span class="in">`year_files/{year}_data_flag_decisions.csv`</span>.</span>
-<span id="cb1-2462"><a href="#cb1-2462" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Primary results that are non-detects are listed but need no decision.</span>
-<span id="cb1-2463"><a href="#cb1-2463" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2464"><a href="#cb1-2464" aria-hidden="true" tabindex="-1"></a>**How to record a decision**</span>
+<span id="cb1-2460"><a href="#cb1-2460" aria-hidden="true" tabindex="-1"></a>**How the check works**</span>
+<span id="cb1-2461"><a href="#cb1-2461" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2462"><a href="#cb1-2462" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>For each detection, the pipeline lists the primary results (<span class="in">`Field Msr/Obs`</span>) with the same collection date, Characteristic and sample fraction, at any site. A trip blank travels with the whole trip, and a field blank can affect any site sampled that day.</span>
+<span id="cb1-2463"><a href="#cb1-2463" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Nothing is rejected automatically. The render stops before the export until every related primary result that was itself detected has a decision in <span class="in">`year_files/{year}_data_flag_decisions.csv`</span>.</span>
+<span id="cb1-2464"><a href="#cb1-2464" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Primary results that are non-detects are listed but need no decision.</span>
 <span id="cb1-2465"><a href="#cb1-2465" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2466"><a href="#cb1-2466" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Set <span class="in">`flag`</span> to <span class="in">`Y`</span> (reject) or <span class="in">`N`</span> (accept), and explain in <span class="in">`notes`</span>.</span>
-<span id="cb1-2467"><a href="#cb1-2467" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A rejected result is still uploaded and stays public. Its Result Status ID is <span class="in">`Rejected`</span>, its Result Qualifier carries <span class="in">`QCF`</span>, and its Result Comment starts with "QC FAIL:" followed by your <span class="in">`notes`</span>.</span>
-<span id="cb1-2468"><a href="#cb1-2468" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Rows can be narrowed to one site (<span class="in">`monitoring_location_id`</span>) or one fraction (<span class="in">`result_sample_fraction`</span>). Left blank, they cover all sites or both fractions. A <span class="in">`Y`</span> row never changes a blank QC sample result.</span>
-<span id="cb1-2469"><a href="#cb1-2469" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2470"><a href="#cb1-2470" aria-hidden="true" tabindex="-1"></a>**How to decide**</span>
+<span id="cb1-2466"><a href="#cb1-2466" aria-hidden="true" tabindex="-1"></a>**How to record a decision**</span>
+<span id="cb1-2467"><a href="#cb1-2467" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2468"><a href="#cb1-2468" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Set <span class="in">`flag`</span> to <span class="in">`Y`</span> (reject) or <span class="in">`N`</span> (accept), and explain in <span class="in">`notes`</span>.</span>
+<span id="cb1-2469"><a href="#cb1-2469" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A rejected result is still uploaded and stays public. Its Result Status ID is <span class="in">`Rejected`</span>, its Result Qualifier carries <span class="in">`QCF`</span>, and its Result Comment starts with "QC FAIL:" followed by your <span class="in">`notes`</span>.</span>
+<span id="cb1-2470"><a href="#cb1-2470" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Rows can be narrowed to one site (<span class="in">`monitoring_location_id`</span>) or one fraction (<span class="in">`result_sample_fraction`</span>). Left blank, they cover all sites or both fractions. A <span class="in">`Y`</span> row never changes a blank QC sample result.</span>
 <span id="cb1-2471"><a href="#cb1-2471" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2472"><a href="#cb1-2472" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`ratio`</span> is the primary result divided by the blank result.</span>
-<span id="cb1-2473"><a href="#cb1-2473" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`below_multiple`</span> is <span class="in">`TRUE`</span> when the primary result is below <span class="in">`r config$qc$blank_multiple`</span> times the blank (<span class="in">`blank_multiple`</span> in <span class="in">`config.yml`</span>; a project convention, not a QAPP rule).</span>
-<span id="cb1-2474"><a href="#cb1-2474" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use these as a guide, not a cutoff. <span class="in">`TRUE`</span> means the result cannot be told apart from contamination, so reject it unless you have a documented reason not to. <span class="in">`FALSE`</span> means accept it unless other evidence points to contamination.</span>
-<span id="cb1-2475"><a href="#cb1-2475" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Weigh how credible the blank detection is (a J-flagged or near-limit blank is weaker evidence). Repeated detections of the same Characteristic and fraction in other blanks suggest a systematic source and favor rejection.</span>
-<span id="cb1-2476"><a href="#cb1-2476" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Record your reasoning and treat similar cases the same way all year.</span>
-<span id="cb1-2477"><a href="#cb1-2477" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2478"><a href="#cb1-2478" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q42-summary}</span></span>
-<span id="cb1-2479"><a href="#cb1-2479" aria-hidden="true" tabindex="-1"></a><span class="in">export_dat |&gt;</span></span>
-<span id="cb1-2480"><a href="#cb1-2480" aria-hidden="true" tabindex="-1"></a><span class="in">  filter(activity_type %in% blank_types) |&gt;</span></span>
-<span id="cb1-2481"><a href="#cb1-2481" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
-<span id="cb1-2482"><a href="#cb1-2482" aria-hidden="true" tabindex="-1"></a><span class="in">    blank_type = names(blank_types)[match(activity_type, blank_types)],</span></span>
-<span id="cb1-2483"><a href="#cb1-2483" aria-hidden="true" tabindex="-1"></a><span class="in">    detected = is.na(result_detection_condition) | result_detection_condition != "Not Detected"</span></span>
-<span id="cb1-2484"><a href="#cb1-2484" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb1-2485"><a href="#cb1-2485" aria-hidden="true" tabindex="-1"></a><span class="in">  group_by(blank_type) |&gt;</span></span>
-<span id="cb1-2486"><a href="#cb1-2486" aria-hidden="true" tabindex="-1"></a><span class="in">  summarise(results = n(), detections = sum(detected), .groups = "drop")</span></span>
-<span id="cb1-2487"><a href="#cb1-2487" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2488"><a href="#cb1-2488" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2489"><a href="#cb1-2489" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q42-detections}</span></span>
-<span id="cb1-2490"><a href="#cb1-2490" aria-hidden="true" tabindex="-1"></a><span class="in">#| empty_what: "blank detections"</span></span>
-<span id="cb1-2491"><a href="#cb1-2491" aria-hidden="true" tabindex="-1"></a><span class="in">blank_pairs |&gt;</span></span>
-<span id="cb1-2492"><a href="#cb1-2492" aria-hidden="true" tabindex="-1"></a><span class="in">  distinct(blank_type, blank_activity_id, blank_location, activity_start_date,</span></span>
-<span id="cb1-2493"><a href="#cb1-2493" aria-hidden="true" tabindex="-1"></a><span class="in">           characteristic_name, result_sample_fraction, blank_value, blank_unit,</span></span>
-<span id="cb1-2494"><a href="#cb1-2494" aria-hidden="true" tabindex="-1"></a><span class="in">           blank_condition, blank_limit)</span></span>
-<span id="cb1-2495"><a href="#cb1-2495" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2496"><a href="#cb1-2496" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2497"><a href="#cb1-2497" aria-hidden="true" tabindex="-1"></a>The table above lists every blank detection. It is empty if there are none.</span>
+<span id="cb1-2472"><a href="#cb1-2472" aria-hidden="true" tabindex="-1"></a>**How to decide**</span>
+<span id="cb1-2473"><a href="#cb1-2473" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2474"><a href="#cb1-2474" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`ratio`</span> is the primary result divided by the blank result.</span>
+<span id="cb1-2475"><a href="#cb1-2475" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`below_multiple`</span> is <span class="in">`TRUE`</span> when the primary result is below <span class="in">`r config$qc$blank_multiple`</span> times the blank (<span class="in">`blank_multiple`</span> in <span class="in">`config.yml`</span>; a project convention, not a QAPP rule).</span>
+<span id="cb1-2476"><a href="#cb1-2476" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use these as a guide, not a cutoff. <span class="in">`TRUE`</span> means the result cannot be told apart from contamination, so reject it unless you have a documented reason not to. <span class="in">`FALSE`</span> means accept it unless other evidence points to contamination.</span>
+<span id="cb1-2477"><a href="#cb1-2477" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Weigh how credible the blank detection is (a J-flagged or near-limit blank is weaker evidence). Repeated detections of the same Characteristic and fraction in other blanks suggest a systematic source and favor rejection.</span>
+<span id="cb1-2478"><a href="#cb1-2478" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Record your reasoning and treat similar cases the same way all year.</span>
+<span id="cb1-2479"><a href="#cb1-2479" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2480"><a href="#cb1-2480" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q42-summary}</span></span>
+<span id="cb1-2481"><a href="#cb1-2481" aria-hidden="true" tabindex="-1"></a><span class="in">export_dat |&gt;</span></span>
+<span id="cb1-2482"><a href="#cb1-2482" aria-hidden="true" tabindex="-1"></a><span class="in">  filter(activity_type %in% blank_types) |&gt;</span></span>
+<span id="cb1-2483"><a href="#cb1-2483" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
+<span id="cb1-2484"><a href="#cb1-2484" aria-hidden="true" tabindex="-1"></a><span class="in">    blank_type = names(blank_types)[match(activity_type, blank_types)],</span></span>
+<span id="cb1-2485"><a href="#cb1-2485" aria-hidden="true" tabindex="-1"></a><span class="in">    detected = is.na(result_detection_condition) | result_detection_condition != "Not Detected"</span></span>
+<span id="cb1-2486"><a href="#cb1-2486" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb1-2487"><a href="#cb1-2487" aria-hidden="true" tabindex="-1"></a><span class="in">  group_by(blank_type) |&gt;</span></span>
+<span id="cb1-2488"><a href="#cb1-2488" aria-hidden="true" tabindex="-1"></a><span class="in">  summarise(results = n(), detections = sum(detected), .groups = "drop")</span></span>
+<span id="cb1-2489"><a href="#cb1-2489" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-2490"><a href="#cb1-2490" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2491"><a href="#cb1-2491" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q42-detections}</span></span>
+<span id="cb1-2492"><a href="#cb1-2492" aria-hidden="true" tabindex="-1"></a><span class="in">#| empty_what: "blank detections"</span></span>
+<span id="cb1-2493"><a href="#cb1-2493" aria-hidden="true" tabindex="-1"></a><span class="in">blank_pairs |&gt;</span></span>
+<span id="cb1-2494"><a href="#cb1-2494" aria-hidden="true" tabindex="-1"></a><span class="in">  distinct(blank_type, blank_activity_id, blank_location, activity_start_date,</span></span>
+<span id="cb1-2495"><a href="#cb1-2495" aria-hidden="true" tabindex="-1"></a><span class="in">           characteristic_name, result_sample_fraction, blank_value, blank_unit,</span></span>
+<span id="cb1-2496"><a href="#cb1-2496" aria-hidden="true" tabindex="-1"></a><span class="in">           blank_condition, blank_limit)</span></span>
+<span id="cb1-2497"><a href="#cb1-2497" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-2498"><a href="#cb1-2498" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2499"><a href="#cb1-2499" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q42-related}</span></span>
-<span id="cb1-2500"><a href="#cb1-2500" aria-hidden="true" tabindex="-1"></a><span class="in">#| empty_what: "related primary results"</span></span>
-<span id="cb1-2501"><a href="#cb1-2501" aria-hidden="true" tabindex="-1"></a><span class="in">blank_decision_status(blank_pairs, manual_flags) |&gt;</span></span>
-<span id="cb1-2502"><a href="#cb1-2502" aria-hidden="true" tabindex="-1"></a><span class="in">  select(blank_type, blank_activity_id, activity_start_date, characteristic_name,</span></span>
-<span id="cb1-2503"><a href="#cb1-2503" aria-hidden="true" tabindex="-1"></a><span class="in">         result_sample_fraction, blank_value, blank_unit, primary_location,</span></span>
-<span id="cb1-2504"><a href="#cb1-2504" aria-hidden="true" tabindex="-1"></a><span class="in">         primary_activity_id, primary_value, primary_unit, ratio, below_multiple, needs_decision, decided)</span></span>
-<span id="cb1-2505"><a href="#cb1-2505" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2506"><a href="#cb1-2506" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2507"><a href="#cb1-2507" aria-hidden="true" tabindex="-1"></a>The table above lists the primary results related to each detection and whether a decision is recorded. It is empty if no detection has related results.</span>
+<span id="cb1-2499"><a href="#cb1-2499" aria-hidden="true" tabindex="-1"></a>The table above lists every blank detection. It is empty if there are none.</span>
+<span id="cb1-2500"><a href="#cb1-2500" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2501"><a href="#cb1-2501" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q42-related}</span></span>
+<span id="cb1-2502"><a href="#cb1-2502" aria-hidden="true" tabindex="-1"></a><span class="in">#| empty_what: "related primary results"</span></span>
+<span id="cb1-2503"><a href="#cb1-2503" aria-hidden="true" tabindex="-1"></a><span class="in">blank_decision_status(blank_pairs, manual_flags) |&gt;</span></span>
+<span id="cb1-2504"><a href="#cb1-2504" aria-hidden="true" tabindex="-1"></a><span class="in">  select(blank_type, blank_activity_id, activity_start_date, characteristic_name,</span></span>
+<span id="cb1-2505"><a href="#cb1-2505" aria-hidden="true" tabindex="-1"></a><span class="in">         result_sample_fraction, blank_value, blank_unit, primary_location,</span></span>
+<span id="cb1-2506"><a href="#cb1-2506" aria-hidden="true" tabindex="-1"></a><span class="in">         primary_activity_id, primary_value, primary_unit, ratio, below_multiple, needs_decision, decided)</span></span>
+<span id="cb1-2507"><a href="#cb1-2507" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-2508"><a href="#cb1-2508" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2509"><a href="#cb1-2509" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q42-stop}</span></span>
-<span id="cb1-2510"><a href="#cb1-2510" aria-hidden="true" tabindex="-1"></a><span class="in">check_blank_decisions(blank_pairs, manual_flags)</span></span>
-<span id="cb1-2511"><a href="#cb1-2511" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2512"><a href="#cb1-2512" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2513"><a href="#cb1-2513" aria-hidden="true" tabindex="-1"></a>MANUAL: discussion of any blank detection and the reasoning behind each flagging decision (not yet written for this year).</span>
+<span id="cb1-2509"><a href="#cb1-2509" aria-hidden="true" tabindex="-1"></a>The table above lists the primary results related to each detection and whether a decision is recorded. It is empty if no detection has related results.</span>
+<span id="cb1-2510"><a href="#cb1-2510" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2511"><a href="#cb1-2511" aria-hidden="true" tabindex="-1"></a><span class="in">```{r q42-stop}</span></span>
+<span id="cb1-2512"><a href="#cb1-2512" aria-hidden="true" tabindex="-1"></a><span class="in">check_blank_decisions(blank_pairs, manual_flags)</span></span>
+<span id="cb1-2513"><a href="#cb1-2513" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-2514"><a href="#cb1-2514" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2515"><a href="#cb1-2515" aria-hidden="true" tabindex="-1"></a>&lt;br&gt;</span>
+<span id="cb1-2515"><a href="#cb1-2515" aria-hidden="true" tabindex="-1"></a>MANUAL: discussion of any blank detection and the reasoning behind each flagging decision (not yet written for this year).</span>
 <span id="cb1-2516"><a href="#cb1-2516" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2517"><a href="#cb1-2517" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb1-2517"><a href="#cb1-2517" aria-hidden="true" tabindex="-1"></a>&lt;br&gt;</span>
 <span id="cb1-2518"><a href="#cb1-2518" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2519"><a href="#cb1-2519" aria-hidden="true" tabindex="-1"></a><span class="fu">## CDX Export</span></span>
+<span id="cb1-2519"><a href="#cb1-2519" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
 <span id="cb1-2520"><a href="#cb1-2520" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2521"><a href="#cb1-2521" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cdx-file-summary, message=FALSE}</span></span>
-<span id="cb1-2522"><a href="#cb1-2522" aria-hidden="true" tabindex="-1"></a><span class="in">cdx_files &lt;- here("output/cdx", c("results_activities.csv", "project.csv", "station.csv"))</span></span>
-<span id="cb1-2523"><a href="#cb1-2523" aria-hidden="true" tabindex="-1"></a><span class="in">tibble(file = basename(cdx_files),</span></span>
-<span id="cb1-2524"><a href="#cb1-2524" aria-hidden="true" tabindex="-1"></a><span class="in">       rows = map_int(cdx_files, \(f) if (file.exists(f)) nrow(read.csv(f)) else NA_integer_))</span></span>
-<span id="cb1-2525"><a href="#cb1-2525" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2526"><a href="#cb1-2526" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2527"><a href="#cb1-2527" aria-hidden="true" tabindex="-1"></a>&lt;br&gt;</span>
+<span id="cb1-2521"><a href="#cb1-2521" aria-hidden="true" tabindex="-1"></a><span class="fu">## CDX Export</span></span>
+<span id="cb1-2522"><a href="#cb1-2522" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2523"><a href="#cb1-2523" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cdx-file-summary, message=FALSE}</span></span>
+<span id="cb1-2524"><a href="#cb1-2524" aria-hidden="true" tabindex="-1"></a><span class="in">cdx_files &lt;- here("output/cdx", c("results_activities.csv", "project.csv", "station.csv"))</span></span>
+<span id="cb1-2525"><a href="#cb1-2525" aria-hidden="true" tabindex="-1"></a><span class="in">tibble(file = basename(cdx_files),</span></span>
+<span id="cb1-2526"><a href="#cb1-2526" aria-hidden="true" tabindex="-1"></a><span class="in">       rows = map_int(cdx_files, \(f) if (file.exists(f)) nrow(read.csv(f)) else NA_integer_))</span></span>
+<span id="cb1-2527"><a href="#cb1-2527" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-2528"><a href="#cb1-2528" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2529"><a href="#cb1-2529" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb1-2529"><a href="#cb1-2529" aria-hidden="true" tabindex="-1"></a>&lt;br&gt;</span>
 <span id="cb1-2530"><a href="#cb1-2530" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2531"><a href="#cb1-2531" aria-hidden="true" tabindex="-1"></a><span class="fu">## Close Out the Year</span></span>
+<span id="cb1-2531"><a href="#cb1-2531" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
 <span id="cb1-2532"><a href="#cb1-2532" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2533"><a href="#cb1-2533" aria-hidden="true" tabindex="-1"></a>Each project year teaches something that can improve the template (a new lab format, a WQX import rule, a QC edge case). Keep one lessons file per year, in this year's repo, at <span class="in">`other/agent_context/lessons_learned/{year}_lessons_learned.md`</span>. This section only checks that the file exists and has been started; it never stops the run.</span>
+<span id="cb1-2533"><a href="#cb1-2533" aria-hidden="true" tabindex="-1"></a><span class="fu">## Close Out the Year</span></span>
 <span id="cb1-2534"><a href="#cb1-2534" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2535"><a href="#cb1-2535" aria-hidden="true" tabindex="-1"></a>How to manage the file:</span>
+<span id="cb1-2535"><a href="#cb1-2535" aria-hidden="true" tabindex="-1"></a>Each project year teaches something that can improve the template (a new lab format, a WQX import rule, a QC edge case). Keep one lessons file per year, in this year's repo, at <span class="in">`other/agent_context/lessons_learned/{year}_lessons_learned.md`</span>. This section only checks that the file exists and has been started; it never stops the run.</span>
 <span id="cb1-2536"><a href="#cb1-2536" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2537"><a href="#cb1-2537" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Start it at the beginning of the year.** Copy <span class="in">`other/agent_context/lessons_learned/_TEMPLATE_lessons_learned.md`</span> to <span class="in">`{year}_lessons_learned.md`</span> in the same folder (same name pattern, with the actual year).</span>
-<span id="cb1-2538"><a href="#cb1-2538" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Add an entry whenever something unexpected happens** while you run the pipeline: a workaround, a decision the template did not anticipate, a lab file format change, a WQX or CDX surprise. Add one <span class="in">`### L{year}-nn`</span> entry per item (the template shows the fields). Write it when it happens, not at the end.</span>
-<span id="cb1-2539"><a href="#cb1-2539" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Do not fix the template from this repo.** This repo is one year's copy; record the problem and the fix you used in the file, and the template maintainer applies it later.</span>
-<span id="cb1-2540"><a href="#cb1-2540" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Finish it after the CDX upload is verified** on the Water Quality Portal: complete the year summary, reference-data changes and open questions, and remove every <span class="in">`{placeholder}`</span>. The check below turns from a warning to a note when the file has entries and no placeholders.</span>
-<span id="cb1-2541"><a href="#cb1-2541" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>**Commit it** with the year's other files, then send it to the template (steps at the end of this section).</span>
-<span id="cb1-2542"><a href="#cb1-2542" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2543"><a href="#cb1-2543" aria-hidden="true" tabindex="-1"></a>If you work with the assistant, it will offer to add an entry when a workaround or surprise comes up.</span>
+<span id="cb1-2537"><a href="#cb1-2537" aria-hidden="true" tabindex="-1"></a>How to manage the file:</span>
+<span id="cb1-2538"><a href="#cb1-2538" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2539"><a href="#cb1-2539" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Start it at the beginning of the year.** Copy <span class="in">`other/agent_context/lessons_learned/_TEMPLATE_lessons_learned.md`</span> to <span class="in">`{year}_lessons_learned.md`</span> in the same folder (same name pattern, with the actual year).</span>
+<span id="cb1-2540"><a href="#cb1-2540" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Add an entry whenever something unexpected happens** while you run the pipeline: a workaround, a decision the template did not anticipate, a lab file format change, a WQX or CDX surprise. Add one <span class="in">`### L{year}-nn`</span> entry per item (the template shows the fields). Write it when it happens, not at the end.</span>
+<span id="cb1-2541"><a href="#cb1-2541" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Do not fix the template from this repo.** This repo is one year's copy; record the problem and the fix you used in the file, and the template maintainer applies it later.</span>
+<span id="cb1-2542"><a href="#cb1-2542" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Finish it after the CDX upload is verified** on the Water Quality Portal: complete the year summary, reference-data changes and open questions, and remove every <span class="in">`{placeholder}`</span>. The check below turns from a warning to a note when the file has entries and no placeholders.</span>
+<span id="cb1-2543"><a href="#cb1-2543" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>**Commit it** with the year's other files, then send it to the template (steps at the end of this section).</span>
 <span id="cb1-2544"><a href="#cb1-2544" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2545"><a href="#cb1-2545" aria-hidden="true" tabindex="-1"></a><span class="in">```{r lessons-learned-check, results='asis'}</span></span>
-<span id="cb1-2546"><a href="#cb1-2546" aria-hidden="true" tabindex="-1"></a><span class="in">lessons_path &lt;- here("other/agent_context/lessons_learned",</span></span>
-<span id="cb1-2547"><a href="#cb1-2547" aria-hidden="true" tabindex="-1"></a><span class="in">                     paste0(cfg$year, "_lessons_learned.md"))</span></span>
-<span id="cb1-2548"><a href="#cb1-2548" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2549"><a href="#cb1-2549" aria-hidden="true" tabindex="-1"></a><span class="in">lessons_msg &lt;- if (!file.exists(lessons_path)) {</span></span>
-<span id="cb1-2550"><a href="#cb1-2550" aria-hidden="true" tabindex="-1"></a><span class="in">  paste0("No lessons file found. Copy `_TEMPLATE_lessons_learned.md` to `",</span></span>
-<span id="cb1-2551"><a href="#cb1-2551" aria-hidden="true" tabindex="-1"></a><span class="in">         "other/agent_context/lessons_learned/", cfg$year, "_lessons_learned.md` ",</span></span>
-<span id="cb1-2552"><a href="#cb1-2552" aria-hidden="true" tabindex="-1"></a><span class="in">         "and record what this year taught.")</span></span>
-<span id="cb1-2553"><a href="#cb1-2553" aria-hidden="true" tabindex="-1"></a><span class="in">} else {</span></span>
-<span id="cb1-2554"><a href="#cb1-2554" aria-hidden="true" tabindex="-1"></a><span class="in">  txt &lt;- readLines(lessons_path, warn = FALSE)</span></span>
-<span id="cb1-2555"><a href="#cb1-2555" aria-hidden="true" tabindex="-1"></a><span class="in">  n_entries &lt;- sum(grepl("^### L[0-9]{4}-[0-9]+", txt))</span></span>
-<span id="cb1-2556"><a href="#cb1-2556" aria-hidden="true" tabindex="-1"></a><span class="in">  n_placeholders &lt;- sum(grepl("\\{[^}]+\\}", txt))</span></span>
-<span id="cb1-2557"><a href="#cb1-2557" aria-hidden="true" tabindex="-1"></a><span class="in">  if (n_entries == 0 || n_placeholders &gt; 0) {</span></span>
-<span id="cb1-2558"><a href="#cb1-2558" aria-hidden="true" tabindex="-1"></a><span class="in">    paste0("The lessons file exists but is not finished (", n_entries,</span></span>
-<span id="cb1-2559"><a href="#cb1-2559" aria-hidden="true" tabindex="-1"></a><span class="in">           " dated entries; ", n_placeholders, " lines still hold `{placeholder}` text). ",</span></span>
-<span id="cb1-2560"><a href="#cb1-2560" aria-hidden="true" tabindex="-1"></a><span class="in">           "Complete the year summary and entries.")</span></span>
-<span id="cb1-2561"><a href="#cb1-2561" aria-hidden="true" tabindex="-1"></a><span class="in">  } else NULL</span></span>
-<span id="cb1-2562"><a href="#cb1-2562" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
-<span id="cb1-2563"><a href="#cb1-2563" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2564"><a href="#cb1-2564" aria-hidden="true" tabindex="-1"></a><span class="in">if (is.null(lessons_msg)) {</span></span>
-<span id="cb1-2565"><a href="#cb1-2565" aria-hidden="true" tabindex="-1"></a><span class="in">  cat("::: {.callout-note}\n## Lessons file present\nThe lessons file for ", cfg$year,</span></span>
-<span id="cb1-2566"><a href="#cb1-2566" aria-hidden="true" tabindex="-1"></a><span class="in">      " has entries and no placeholder text. When the CDX upload is verified, ",</span></span>
-<span id="cb1-2567"><a href="#cb1-2567" aria-hidden="true" tabindex="-1"></a><span class="in">      "follow the steps below.\n:::\n", sep = "")</span></span>
-<span id="cb1-2568"><a href="#cb1-2568" aria-hidden="true" tabindex="-1"></a><span class="in">} else {</span></span>
-<span id="cb1-2569"><a href="#cb1-2569" aria-hidden="true" tabindex="-1"></a><span class="in">  cat("::: {.callout-warning}\n## Lessons learned file needs attention\n", lessons_msg, "\n:::\n", sep = "")</span></span>
-<span id="cb1-2570"><a href="#cb1-2570" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
-<span id="cb1-2571"><a href="#cb1-2571" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-2572"><a href="#cb1-2572" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2573"><a href="#cb1-2573" aria-hidden="true" tabindex="-1"></a>When the CDX upload is verified on the Water Quality Portal and this year is complete:</span>
+<span id="cb1-2545"><a href="#cb1-2545" aria-hidden="true" tabindex="-1"></a>If you work with the assistant, it will offer to add an entry when a workaround or surprise comes up.</span>
+<span id="cb1-2546"><a href="#cb1-2546" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2547"><a href="#cb1-2547" aria-hidden="true" tabindex="-1"></a><span class="in">```{r lessons-learned-check, results='asis'}</span></span>
+<span id="cb1-2548"><a href="#cb1-2548" aria-hidden="true" tabindex="-1"></a><span class="in">lessons_path &lt;- here("other/agent_context/lessons_learned",</span></span>
+<span id="cb1-2549"><a href="#cb1-2549" aria-hidden="true" tabindex="-1"></a><span class="in">                     paste0(cfg$year, "_lessons_learned.md"))</span></span>
+<span id="cb1-2550"><a href="#cb1-2550" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2551"><a href="#cb1-2551" aria-hidden="true" tabindex="-1"></a><span class="in">lessons_msg &lt;- if (!file.exists(lessons_path)) {</span></span>
+<span id="cb1-2552"><a href="#cb1-2552" aria-hidden="true" tabindex="-1"></a><span class="in">  paste0("No lessons file found. Copy `_TEMPLATE_lessons_learned.md` to `",</span></span>
+<span id="cb1-2553"><a href="#cb1-2553" aria-hidden="true" tabindex="-1"></a><span class="in">         "other/agent_context/lessons_learned/", cfg$year, "_lessons_learned.md` ",</span></span>
+<span id="cb1-2554"><a href="#cb1-2554" aria-hidden="true" tabindex="-1"></a><span class="in">         "and record what this year taught.")</span></span>
+<span id="cb1-2555"><a href="#cb1-2555" aria-hidden="true" tabindex="-1"></a><span class="in">} else {</span></span>
+<span id="cb1-2556"><a href="#cb1-2556" aria-hidden="true" tabindex="-1"></a><span class="in">  txt &lt;- readLines(lessons_path, warn = FALSE)</span></span>
+<span id="cb1-2557"><a href="#cb1-2557" aria-hidden="true" tabindex="-1"></a><span class="in">  n_entries &lt;- sum(grepl("^### L[0-9]{4}-[0-9]+", txt))</span></span>
+<span id="cb1-2558"><a href="#cb1-2558" aria-hidden="true" tabindex="-1"></a><span class="in">  n_placeholders &lt;- sum(grepl("\\{[^}]+\\}", txt))</span></span>
+<span id="cb1-2559"><a href="#cb1-2559" aria-hidden="true" tabindex="-1"></a><span class="in">  if (n_entries == 0 || n_placeholders &gt; 0) {</span></span>
+<span id="cb1-2560"><a href="#cb1-2560" aria-hidden="true" tabindex="-1"></a><span class="in">    paste0("The lessons file exists but is not finished (", n_entries,</span></span>
+<span id="cb1-2561"><a href="#cb1-2561" aria-hidden="true" tabindex="-1"></a><span class="in">           " dated entries; ", n_placeholders, " lines still hold `{placeholder}` text). ",</span></span>
+<span id="cb1-2562"><a href="#cb1-2562" aria-hidden="true" tabindex="-1"></a><span class="in">           "Complete the year summary and entries.")</span></span>
+<span id="cb1-2563"><a href="#cb1-2563" aria-hidden="true" tabindex="-1"></a><span class="in">  } else NULL</span></span>
+<span id="cb1-2564"><a href="#cb1-2564" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
+<span id="cb1-2565"><a href="#cb1-2565" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2566"><a href="#cb1-2566" aria-hidden="true" tabindex="-1"></a><span class="in">if (is.null(lessons_msg)) {</span></span>
+<span id="cb1-2567"><a href="#cb1-2567" aria-hidden="true" tabindex="-1"></a><span class="in">  cat("::: {.callout-note}\n## Lessons file present\nThe lessons file for ", cfg$year,</span></span>
+<span id="cb1-2568"><a href="#cb1-2568" aria-hidden="true" tabindex="-1"></a><span class="in">      " has entries and no placeholder text. When the CDX upload is verified, ",</span></span>
+<span id="cb1-2569"><a href="#cb1-2569" aria-hidden="true" tabindex="-1"></a><span class="in">      "follow the steps below.\n:::\n", sep = "")</span></span>
+<span id="cb1-2570"><a href="#cb1-2570" aria-hidden="true" tabindex="-1"></a><span class="in">} else {</span></span>
+<span id="cb1-2571"><a href="#cb1-2571" aria-hidden="true" tabindex="-1"></a><span class="in">  cat("::: {.callout-warning}\n## Lessons learned file needs attention\n", lessons_msg, "\n:::\n", sep = "")</span></span>
+<span id="cb1-2572"><a href="#cb1-2572" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
+<span id="cb1-2573"><a href="#cb1-2573" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-2574"><a href="#cb1-2574" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2575"><a href="#cb1-2575" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Finish <span class="in">`{year}_lessons_learned.md`</span> (year summary, entries, reference-data changes, open questions) and commit it in this repo.</span>
-<span id="cb1-2576"><a href="#cb1-2576" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Open the main template repo, not this one. Copy the file to <span class="in">`other/agent_context/lessons_learned/received/`</span> there.</span>
-<span id="cb1-2577"><a href="#cb1-2577" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>Ask the assistant: "Apply <span class="in">`other/agent_context/lessons_learned/received/{year}_lessons_learned.md`</span> to the template." The workflow is in <span class="in">`other/agent_context/lessons_learned/README.md`</span>.</span>
-<span id="cb1-2578"><a href="#cb1-2578" aria-hidden="true" tabindex="-1"></a>:::</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-2575"><a href="#cb1-2575" aria-hidden="true" tabindex="-1"></a>When the CDX upload is verified on the Water Quality Portal and this year is complete:</span>
+<span id="cb1-2576"><a href="#cb1-2576" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2577"><a href="#cb1-2577" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Finish <span class="in">`{year}_lessons_learned.md`</span> (year summary, entries, reference-data changes, open questions) and commit it in this repo.</span>
+<span id="cb1-2578"><a href="#cb1-2578" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Open the main template repo, not this one. Copy the file to <span class="in">`other/agent_context/lessons_learned/received/`</span> there.</span>
+<span id="cb1-2579"><a href="#cb1-2579" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>Ask the assistant: "Apply <span class="in">`other/agent_context/lessons_learned/received/{year}_lessons_learned.md`</span> to the template." The workflow is in <span class="in">`other/agent_context/lessons_learned/README.md`</span>.</span>
+<span id="cb1-2580"><a href="#cb1-2580" aria-hidden="true" tabindex="-1"></a>:::</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

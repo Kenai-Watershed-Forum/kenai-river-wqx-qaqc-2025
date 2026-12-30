@@ -358,6 +358,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#sec-app-q41-sources" id="toc-sec-app-q41-sources" class="nav-link" data-scroll-target="#sec-app-q41-sources"><span class="header-section-number">A.14.1</span> Source of each problem</a></li>
   <li><a href="#sec-app-q41-limits" id="toc-sec-app-q41-limits" class="nav-link" data-scroll-target="#sec-app-q41-limits"><span class="header-section-number">A.14.2</span> Limit type names</a></li>
+  <li><a href="#sec-app-q41-varying" id="toc-sec-app-q41-varying" class="nav-link" data-scroll-target="#sec-app-q41-varying"><span class="header-section-number">A.14.3</span> Why limits vary within a Characteristic</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -631,6 +632,10 @@ window.Quarto = {
 <section id="sec-app-q41-limits" class="level3" data-number="A.14.2">
 <h3 data-number="A.14.2" class="anchored" data-anchor-id="sec-app-q41-limits"><span class="header-section-number">A.14.2</span> Limit type names</h3>
 <p>Detection conditions, qualifiers and limit types are checked against the WQX lists in <code>reference/wqx_domains/</code>. The limit type names are set in <code>config.yml</code> under <code>wqx:</code>. <code>Limit of Quantitation</code> is not a WQX name, so the LOQ is exported as <code>Practical Quantitation Limit</code>, as in the 2021 upload. A non-detect has a blank value because the detection condition and limits carry the information, also as in the 2021 upload.</p>
+</section>
+<section id="sec-app-q41-varying" class="level3" data-number="A.14.3">
+<h3 data-number="A.14.3" class="anchored" data-anchor-id="sec-app-q41-varying"><span class="header-section-number">A.14.3</span> Why limits vary within a Characteristic</h3>
+<p>A laboratory’s limits are fixed for a method, but they can differ between samples of the same Characteristic. The usual cause is dilution: when a sample is too concentrated or has interference, the lab dilutes it before analysis, and the LOQ and MDL rise by the dilution factor. A diluted sample therefore shows both limits raised by the same multiple, so the MDL-to-LOQ ratio stays the same as in undiluted samples. Dilution factors are not part of the results file, so this reading is an inference. Confirm it with the laboratory report or the lab, and ask the lab to explain any raised limit that a dilution does not account for. A limit that differs by a factor of 1,000 (or a unit conversion) is more likely a unit error, which check 6 is meant to catch.</p>
 
 
 <!-- -->
@@ -1329,7 +1334,11 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a><span class="fu">### Limit type names {#sec-app-q41-limits}</span></span>
 <span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>Detection conditions, qualifiers and limit types are checked against the WQX lists in <span class="in">`reference/wqx_domains/`</span>. The limit type names are set in <span class="in">`config.yml`</span> under <span class="in">`wqx:`</span>. <span class="in">`Limit of Quantitation`</span> is not a WQX name, so the LOQ is exported as <span class="in">`Practical Quantitation Limit`</span>, as in the 2021 upload. A non-detect has a blank value because the detection condition and limits carry the information, also as in the 2021 upload.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>Detection conditions, qualifiers and limit types are checked against the WQX lists in <span class="in">`reference/wqx_domains/`</span>. The limit type names are set in <span class="in">`config.yml`</span> under <span class="in">`wqx:`</span>. <span class="in">`Limit of Quantitation`</span> is not a WQX name, so the LOQ is exported as <span class="in">`Practical Quantitation Limit`</span>, as in the 2021 upload. A non-detect has a blank value because the detection condition and limits carry the information, also as in the 2021 upload.</span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why limits vary within a Characteristic {#sec-app-q41-varying}</span></span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>A laboratory's limits are fixed for a method, but they can differ between samples of the same Characteristic. The usual cause is dilution: when a sample is too concentrated or has interference, the lab dilutes it before analysis, and the LOQ and MDL rise by the dilution factor. A diluted sample therefore shows both limits raised by the same multiple, so the MDL-to-LOQ ratio stays the same as in undiluted samples. Dilution factors are not part of the results file, so this reading is an inference. Confirm it with the laboratory report or the lab, and ask the lab to explain any raised limit that a dilution does not account for. A limit that differs by a factor of 1,000 (or a unit conversion) is more likely a unit error, which check 6 is meant to catch.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

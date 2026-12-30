@@ -1218,15 +1218,15 @@ The table above lists every "Rejected" result with the reason(s); it is empty wh
 
 MANUAL: discussion of the rejected data
 
-**Response. Yes. 42 of 635 grab sample results (6.6 %) were rejected. They stay in the export with a flag and reason; none was deleted. Detail is in the tables above; the reasons are covered in the questions cited.**
+**Response. Yes. 39 of 635 grab sample results (6.1 %) were rejected. They stay in the export with a flag and reason; none was deleted. Detail is in the tables above; the reasons are covered in the questions cited.**
 
 **By reason (a result can have more than one)**
 
 - **Laboratory QC (Q20): 17 results, all SGS total nitrate/nitrite. 16 were rejected by one failed summer calibration blank and 1 by a failed matrix spike on its own sample.**
 
-- **Manual decisions (25 results):**
+- **Manual decisions (22 results):**
 
-  - **Zinc, 23 results (16 dissolved, 7 total), from the field blank review (Q42).**
+  - **Zinc, 20 results (14 dissolved, 6 total), from the field blank review (Q42).**
 
   - **Dissolved lead, 2 results, the field duplicate pair with one detection (Q19).**
 
@@ -2417,7 +2417,7 @@ Values the lab files gave for non-detects (informational only). SGS reports `0`;
 lab_nondetect_values(dat)
 ```
 
-Limits in use by Characteristic (laboratory rows). A range between the minimum and maximum limit usually reflects diluted samples (see @sec-app-q41-varying).
+Limits in use by Characteristic (laboratory rows). A range between the minimum and maximum limit usually reflects lab-diluted samples (see @sec-app-q41-varying).
 
 ```{r q41-limits}
 export_dat |>
@@ -2449,7 +2449,9 @@ if (any(q41$severity == "warning")) {
 }
 ```
 
-MANUAL: confirm the limits against the laboratory reports and QAPP Table 5. For any Characteristic with a range of limits, confirm with the lab that dilution explains it (@sec-app-q41-varying). Record any laboratory file defect and the lab's response. Not yet written for this year.
+MANUAL: confirm the limits against the laboratory reports and QAPP Table 5. For any Characteristic with a range of limits, confirm with the lab that dilution explains it (@sec-app-q41-varying). Record any laboratory file defect and the lab's response.
+
+- **Detection limits and laboratory qualifiers are included for analytical results for year 2025.**
 
 <br>
 
@@ -2459,7 +2461,7 @@ A blank result is a **detection** if its detection condition is anything other t
 
 **How the check works**
 
-- For each detection, the pipeline lists the primary results (`Field Msr/Obs`) with the same collection date, Characteristic and sample fraction, at any site. A trip blank travels with the whole trip, and a field blank can affect any site sampled that day.
+- For each detection, the pipeline lists the primary results (`Field Msr/Obs`) with the same collection date, Characteristic and sample fraction, at any site. A trip blank travels with the whole trip, and a field blank (collected only at two sites in 2025) can affect any site sampled that day.
 - Nothing is rejected automatically. The render stops before the export until every related primary result that was itself detected has a decision in `year_files/{year}_data_flag_decisions.csv`.
 - Primary results that are non-detects are listed but need no decision.
 
@@ -2467,7 +2469,7 @@ A blank result is a **detection** if its detection condition is anything other t
 
 - Set `flag` to `Y` (reject) or `N` (accept), and explain in `notes`.
 - A rejected result is still uploaded and stays public. Its Result Status ID is `Rejected`, its Result Qualifier carries `QCF`, and its Result Comment starts with "QC FAIL:" followed by your `notes`.
-- Rows can be narrowed to one site (`monitoring_location_id`) or one fraction (`result_sample_fraction`). Left blank, they cover all sites or both fractions. A `Y` row never changes a blank QC sample result.
+- Rows can be narrowed to one site (`monitoring_location_id`) or one fraction (`result_sample_fraction`). Left blank, they cover all sites or both fractions. A decision row never rejects a blank itself (the blank is the evidence). It does reject field duplicates of a rejected primary result.
 
 **How to decide**
 
@@ -2512,7 +2514,53 @@ The table above lists the primary results related to each detection and whether 
 check_blank_decisions(blank_pairs, manual_flags)
 ```
 
-MANUAL: discussion of any blank detection and the reasoning behind each flagging decision (not yet written for this year).
+MANUAL: discussion of any blank detection and the reasoning behind each flagging decision.
+
+**Only zinc was detected in blanks, and only in field blanks. The 24 trip blank results had no detections.**
+
+**What was detected**
+
+- **Spring (4/30): dissolved zinc in the field blanks at RM 1.5 (9.2 ug/L) and RM 19 (6.74 ug/L), and total zinc at RM 19 (5.43 ug/L).**
+
+- **Summer (7/23): dissolved zinc at RM 22 (3.61 ug/L).**
+
+- **Every detection is J-flagged (below the 10 ug/L LOQ), so each blank value is an estimate.**
+
+**How results were decided**
+
+- **Rule: reject a primary zinc result below 5 times the blank, as for laboratory blanks in Q20. The 5x multiple is a project convention, not a QAPP rule.**
+
+- **The highest blank for that date and fraction was used for every site, because a field blank can affect any site sampled that day.**
+
+- **The blank evidence is weak (J-flagged), but zinc was detected in more than one spring field blank. That suggests a systematic source and favors rejection.**
+
+**Decisions on primary results (18 rejected, 1 accepted)**
+
+- **Spring dissolved zinc: all 11 related results rejected (all below 5 x 9.2 = 46 ug/L).**
+
+- **Spring total zinc: 6 rejected (below 5 x 5.43 = 27.15 ug/L). One accepted, at RM 1.5 (54.6 ug/L, about 10 times the blank).**
+
+- **Summer dissolved zinc: 1 rejected, at RM 19 (17.1 ug/L against a 5x threshold of 18.05 ug/L). This was a close call and is recorded as a judgment call in `notes`.**
+
+**Other zinc results marked Rejected (2 more, 20 in total in Q21)**
+
+- **Two field duplicates (RM 18 and RM 22, spring dissolved), because their primary results were rejected.**
+
+- **The field blank results themselves stay Accepted. They are the evidence for the decisions, not results under review.**
+
+**Related findings**
+
+- **Rejected results are uploaded with Result Status `Rejected`, qualifier `QCF` and a "QC FAIL:" comment (Q21).**
+
+- **Dissolved zinc above total zinc at five spring sites (Q18) fits possible contamination, though it does not prove it.**
+
+- **The rejections cause both zinc fractions to miss Completeness Measure A and dissolved zinc to miss Measure B (Q25, Q26).**
+
+**Limits of this review**
+
+- **Blank detections were below the LOQ, so contamination is estimated, not confirmed. Some rejected results may be real.**
+
+- **The source of the contamination is unknown (sample collection, filtering or bottle handling, as noted in Q18).**
 
 <br>
 

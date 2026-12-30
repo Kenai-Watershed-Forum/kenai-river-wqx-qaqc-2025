@@ -139,3 +139,21 @@ test_that("a failing pair with rejects FALSE stays Accepted", {
   rp$rejects <- TRUE
   expect_equal(finalize_qc_status(mk_export(), rp)$qc_status[1:2], c("Rejected", "Rejected"))
 })
+
+test_that("a manual row rejects primary results and duplicates but never blank QC samples", {
+  e <- mk_export()[c(1, 2, 1, 1), ]
+  e$dat_row <- 1:4
+  e$activity_type <- c(orig, rep_type, "Quality Control Sample-Field Blank",
+                       "Quality Control Sample-Trip Blank")
+  e$qc_status <- "Accepted"; e$qc_fail_reason <- NA
+  # Site-specific row: same site as the blanks
+  mf <- data.frame(monitoring_location_id = "1", activity_start_date = as.Date("2025-04-30"),
+                   characteristic_name = "Zinc", result_sample_fraction = "", flag = "Y",
+                   notes = "below 5x blank", stringsAsFactors = FALSE)
+  out <- finalize_qc_status(e, manual_flags = mf)
+  expect_equal(out$qc_status, c("Rejected", "Rejected", "Accepted", "Accepted"))
+  # Blank site row: every site, still no blanks
+  mf$monitoring_location_id <- ""
+  out2 <- finalize_qc_status(e, manual_flags = mf)
+  expect_equal(out2$qc_status, c("Rejected", "Rejected", "Accepted", "Accepted"))
+})

@@ -780,3 +780,37 @@ Sensitivity of blank-rule rejections (all from nitrate/nitrite, TSS, zinc): 3x 4
 **Evidence:** `_quarto.yml`, `reference/toc_titles.css`.
 
 **Status in template:** open
+
+## L2025-34: Manual flag decisions rejected blank QC samples at the same site; blanks now exempt (2026-12-30)
+
+| Field | Value |
+|----|----|
+| Stage | Q42, Q21, Q26 (manual flag decisions) |
+| Type | Bug (surprise in `finalize_qc_status()`; documentation did not match behavior) |
+| Scope | general (any year with a site-specific "Y" decision at a site that also has a blank QC sample for that Characteristic) |
+| Severity | minor (blank results were uploaded with Result Status `Rejected`; no change to any pass/fail outcome) |
+| Files affected | `functions/finalize_qc_status.R`, `tests/test_finalize_qc_status.R`, `chapters/qaqc.qmd` (Q42 text and MANUAL answer; Q21 MANUAL counts) |
+
+**What happened:** the Q42 text said a `Y` row never changes a blank QC sample result, but only a row with a blank `monitoring_location_id` skipped blank QC samples. A row naming a site matched every activity there, so the field blank at that site (and field duplicates) were also marked Rejected. In the 2025 example run this accounted for the gap between 18 primary rejections and the 23 zinc results in Q21: 18 primaries, 2 field duplicates and 3 field blank results.
+
+**Fix (done in the 2025 repo):** `finalize_qc_status()` now exempts field and trip blank samples from every manual row (site-specific or not); a blank is the evidence for the decision, and a rejected blank would mislabel the diagnostic as a failed result. Field duplicates are still rejected with their primary result. New test: "a manual row rejects primary results and duplicates but never blank QC samples" (13 tests in the file pass). The Q42 text now says a decision row never rejects a blank itself but does reject duplicates of a rejected primary.
+
+**Expected effect on the 2025 example (before re-render; verify after):** Q21 zinc 23 to 20 (14 dissolved, 6 total) and manual decisions 25 to 22; the rejected total 42 to 39 of 635 (6.6% to 6.1%); Q26 Field Blank 41 of 44 to 44 of 44, All planned 816 to 819 of 908, dissolved zinc 16 to 18 of 34 (52.9%, still below goal), unfiltered zinc 25 to 26 of 34; Q25 unchanged (primary results only); the three blank rows upload as `Accepted`. The Q21 and Q42 MANUAL answers were edited to these numbers in advance.
+
+**Requested template change:** copy the `finalize_qc_status.R` change and its test, the Q42 sentence, and the header comment. Re-run Q21, Q26 and Q42 in the template example and update any MANUAL counts that interpolate the old figures. A decision row that only matches a blank now gives the "matched no result" warning; use the blank detection tables, not a decision row, to record a view on a blank.
+
+**Evidence:** `functions/finalize_qc_status.R` (`is_blank_qc` handling); `output/qaqc/assessed_results.csv` before the change (`qc_status`, `activity_type`, `qc_fail_reason` for Zinc).
+
+**Status in template:** open
+
+## Template port checklist for L2025-31 to L2025-34 (2026-12-30)
+
+Apply in this order; each item is year-agnostic. Tests to run afterwards: `tests/test_finalize_qc_status.R`, `tests/test_unit_scale.R`, `tests/test_check_detection_limits.R`, `tests/test_check_blanks.R`.
+
+1. `functions/finalize_qc_status.R` and its new test (L2025-34); then the Q42 sentence about decision rows.
+2. Rename `unit_scale_gap_decades` to `unit_scale_gap_orders` (and `gap_decades` to `gap_orders`) in `config.yml`, the template `example_2025/config.yml`, `functions/check_detection_limits.R`, `qaqc.qmd` and `appendix.qmd` (L2025-32). Consider a `check_config()` error for the old key.
+3. Q39 to Q42 prose in `qaqc.qmd` and the new appendix sections `sec-app-q40`, `sec-app-q40-method`, `sec-app-q41`, `sec-app-q41-sources`, `sec-app-q41-limits`, `sec-app-q41-varying` (L2025-31); add them to `topics/appendix_conventions.md` (done in this repo; copy the row).
+4. `_quarto.yml` (`toc-title`, `css`) and `reference/toc_titles.css`, after checking the render (L2025-33).
+5. QAPP interpolations changed: one row in `topics/qapp_revision_notes.md` (Field and trip blanks, Q42: a blank result is never rejected by a decision row). Copy that row.
+
+Not for the template (year-specific, stay here): the Q39 to Q42 MANUAL answers, the Q21 counts, the zinc decisions in `year_files/2025_data_flag_decisions.csv`.
