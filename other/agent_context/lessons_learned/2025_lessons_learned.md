@@ -700,3 +700,83 @@ Sensitivity of blank-rule rejections (all from nitrate/nitrite, TSS, zinc): 3x 4
 **Evidence:** `year_files/planned_samples.xlsx` (`analyte_rules`, rows Iron, Copper and Zinc Unfiltered); Q23 and Q38 tables (`output/qaqc/tables/q38.3-differences.csv`).
 
 **Status in template:** open
+
+## L2025-30: Dissolved metals plan extent changed from RM 30 to RM 31 (2026-12-30)
+
+| Field | Value |
+|----|----|
+| Stage | Q4, Q23, Q38 (plan) |
+| Type | Plan default did not match the sampling design |
+| Scope | general (the template default and `example_2025/` carried `rm_max = 30`) |
+| Severity | minor (no change to results; RM 31 showed as an unplanned site in Q23 and Q38) |
+| Files affected | `year_files/planned_samples.xlsx`, `example_2025/year_files/planned_samples.xlsx` (`analyte_rules` rows for dissolved metals and total Cu and Zn; `qc_samples` notes), `functions/build_planned_samples_template.R`, Q4 and Q23 MANUAL answers |
+
+**What happened:** the default plan sampled dissolved metals at RM 30 and downstream, so the RM 31 (Morgan's Landing) samples collected in both events counted as unplanned. The project plan is RM 31 and downstream. The QAPP is inconsistent (RM 30 in most passages, Morgan's Landing in one; see `topics/qapp_revision_notes.md`).
+
+**Workaround used this year:** set `rm_max` to 31 for the six dissolved metals and total Cu and Zn, updated the notes and the field blank note ("RM 31 or downstream"), re-rendered. Q23 and Q38 now show no unplanned results; the metals are short by the two spring sites not visited (RM 6.5, RM 10.1). The Q4 total metals sentence and the Q23 RM 31 bullet were rewritten.
+
+**Requested template change:** the builder (`build_planned_samples_template.R`) is already changed to 31; apply the same to the template `year_files/` workbook. Iron in `example_2025/` is still `range` with `rm_max = 30` (see L2025-29); decide that separately.
+
+**Status in template:** open
+
+## L2025-31: Plain-language rewrite of Q39 to Q42; Q40 and Q41 detail moved to the appendix (2026-12-30)
+
+| Field | Value |
+|----|----|
+| Stage | Report text (Q39, Q40, Q41, Q42), appendix |
+| Type | Documentation; readability |
+| Scope | general (all text is year-agnostic) |
+| Severity | cosmetic (no change to results or code behavior) |
+| Files affected | `chapters/qaqc.qmd` (Q39 to Q42 prose only; chunks unchanged except the config key in L2025-32), `chapters/appendix.qmd` (new sections `sec-app-q40`, `sec-app-q40-method`, `sec-app-q41`, `sec-app-q41-sources`, `sec-app-q41-limits`) |
+
+**What happened:** the Q39 to Q42 prose was dense. Each was rewritten with short lists and bold lead-ins. Q39: summary table versus range check, bulleted range rules, bulleted table notes. Q40: three numbered checks and a "if the render stops" list. Q41: six checks with a nested list for value rules and a one-line source summary. Q42: "How the check works", "How to record a decision", "How to decide"; the typo "user edita" was fixed. Method detail moved out of Q40 (unit-list spelling differences, log10 gap method) and Q41 (definitions of the four problem sources, why the LOQ is exported as `Practical Quantitation Limit`, blank non-detect values). In the question text, the sentence "A jump of N orders of magnitude or more" and the threshold print from `config$qc$unit_scale_gap_orders` through inline R.
+
+**Workaround used this year:** none; this was a direct edit.
+
+**Addendum:** Q41 table note and MANUAL placeholder now point to a new appendix section `sec-app-q41-varying` (limits that vary within a Characteristic usually reflect sample dilution; confirm with the lab). Copy it with the rest.
+
+**Requested template change:** copy the Q39 to Q42 prose and the new appendix sections. Q42 appendix has no section. The `@sec-app-q40-method` and `@sec-app-q41-sources` links resolve only in the HTML book (the docx profile has no appendix). Add the new sections to the table in `topics/appendix_conventions.md`. No QAPP interpolation; no `qapp_revision_notes.md` row needed.
+
+**Evidence:** `git diff chapters/qaqc.qmd chapters/appendix.qmd`.
+
+**Status in template:** open
+
+## L2025-32: Config key `unit_scale_gap_decades` renamed `unit_scale_gap_orders` (2026-12-30)
+
+| Field | Value |
+|----|----|
+| Stage | Q40, Q41 (unit scale check) |
+| Type | Naming; "decades" is jargon for orders of magnitude |
+| Scope | general |
+| Severity | minor (a stale config key silently gives an empty threshold) |
+| Files affected | `config.yml`, `example_2025/config.yml` (key and comment), `chapters/qaqc.qmd` (Q40 and Q41 chunks and prose), `chapters/appendix.qmd`, `functions/check_detection_limits.R` (argument `gap_decades` to `gap_orders`, message text), `tests/test_unit_scale.R` (test name), `topics/qaqc_question_notes.md` |
+
+**What happened:** the project owner found "decades" unclear. The key `qc: unit_scale_gap_decades` became `qc: unit_scale_gap_orders` (value unchanged, 2 = a 100-fold jump) and the `gap_decades` argument of `assess_detection_limits()` became `gap_orders`. The `gap` column and `unit_scale_*` function names are unchanged. `tests/test_unit_scale.R` and `tests/test_check_detection_limits.R` pass.
+
+**Workaround used this year:** none.
+
+**Requested template change:** apply the rename everywhere (search `decade`). Year repos that copy an older `config.yml` must rename the key by hand; consider a `check_config()` error that names the old key and says to rename it (not done here). Update README or config comments if they mention the old key.
+
+**Evidence:** `grep -rn "gap_orders" --include=*.R --include=*.qmd --include=*.yml .`
+
+**Status in template:** open
+
+## L2025-33: Table-of-contents titles in the HTML book (2026-12-30)
+
+| Field | Value |
+|----|----|
+| Stage | Book layout (HTML) |
+| Type | Presentation |
+| Scope | general |
+| Severity | cosmetic |
+| Files affected | `_quarto.yml` (`format: html: toc-title`, `css`), new `reference/toc_titles.css` |
+
+**What happened:** the right-margin list is titled "Chapter Table of Contents" with `toc-title` in `_quarto.yml`. Quarto books cannot retitle the left chapter list, so `reference/toc_titles.css` adds a "Book Table of Contents" label above it with a `::before` rule on `#quarto-sidebar .sidebar-menu-container`. Not yet checked in a render; the CSS selector may need adjusting.
+
+**Workaround used this year:** CSS label (see above).
+
+**Requested template change:** copy the two `_quarto.yml` lines and the CSS file after confirming the render looks right. If the label does not show, adjust the selector, or drop the left title.
+
+**Evidence:** `_quarto.yml`, `reference/toc_titles.css`.
+
+**Status in template:** open

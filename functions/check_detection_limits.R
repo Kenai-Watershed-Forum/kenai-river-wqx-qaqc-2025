@@ -10,7 +10,7 @@
 #   "Pipeline"                      produced by this repository's formatting code
 #
 # assess_detection_limits(export, dat, in_situ_methods, project_limit_labs, loq_type, mdl_type,
-#                         uom_codes, reviewed, gap_decades)
+#                         uom_codes, reviewed, gap_orders)
 #   export             formatted results (snake_case, with dat_row)
 #   dat                `dat` table (lab_name, analytical_method, dat_row)
 #   in_situ_methods    method codes of field-meter results (exempt from limit checks)
@@ -28,7 +28,7 @@ if (!exists("unit_scale_gaps", mode = "function")) source(here::here("functions/
 assess_detection_limits <- function(export, dat, in_situ_methods, project_limit_labs,
                                     loq_type, mdl_type, uom_codes,
                                     reviewed = read_unit_scale_reviewed(tempfile()),
-                                    gap_decades = 2) {
+                                    gap_orders = 2) {
   d <- dplyr::left_join(export, dplyr::distinct(dat, dat_row, lab_name, analytical_method),
                         by = "dat_row")
   d$in_situ <- d$analytical_method %in% in_situ_methods
@@ -114,15 +114,15 @@ assess_detection_limits <- function(export, dat, in_situ_methods, project_limit_
     loq_df$result_value <- loq_df$loq
     loq_df$result_detection_condition <- NA_character_
     loq_df$result_unit <- loq_df$loq_unit
-    g <- flag_unit_scale(unit_scale_gaps(loq_df), gap_decades, reviewed) |> dplyr::filter(flagged)
+    g <- flag_unit_scale(unit_scale_gaps(loq_df), gap_orders, reviewed) |> dplyr::filter(flagged)
     if (nrow(g)) {
       hit <- paste(loq_df$characteristic_name, loq_df$loq_unit, as.Date(loq_df$activity_start_date)) %in%
         paste(g$characteristic_name, g$result_unit, g$event)
       keep <- which(d$activity_id %in% loq_df$activity_id[hit] & d$characteristic_name %in% g$characteristic_name)
       idx <- rep(FALSE, nrow(d)); idx[keep] <- TRUE
       add(idx, "LOQ values on one scale", "error", d$src_limit,
-          paste0("LOQ ", d$loq, " ", d$loq_unit, " is in a group with a >= ", gap_decades,
-                 "-decade gap between LOQs"))
+          paste0("LOQ ", d$loq, " ", d$loq_unit, " is in a group with a >= ", gap_orders,
+                 "-order-of-magnitude gap between LOQs"))
     }
   }
 

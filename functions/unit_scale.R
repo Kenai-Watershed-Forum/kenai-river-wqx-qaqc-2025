@@ -17,6 +17,7 @@
 # `reviewed` has columns characteristic_name, collect_date, reason (year_files/unit_scale_reviewed.csv).
 
 .unit_scale_detected <- function(df) {
+  if (!"result_sample_fraction" %in% names(df)) df$result_sample_fraction <- NA_character_
   df |>
     dplyr::mutate(event = as.Date(activity_start_date),
                   result_unit = dplyr::coalesce(result_unit, "(missing)")) |>
@@ -36,7 +37,7 @@ unit_scale_gaps <- function(df) {
                        lo  = if (is.na(i)) NA_real_ else 10^o[i],
                        hi  = if (is.na(i)) NA_real_ else 10^o[i + 1])
       },
-      .by = c(characteristic_name, result_unit, event)
+      .by = c(characteristic_name, result_sample_fraction, result_unit, event)
     ) |>
     dplyr::arrange(dplyr::desc(gap))
 }
@@ -68,11 +69,11 @@ flag_unit_scale <- function(gaps, threshold, reviewed = read_unit_scale_reviewed
 }
 
 unit_scale_values <- function(df, gaps) {
-  groups <- gaps |> dplyr::select(characteristic_name, result_unit, event, lo, hi)
+  groups <- gaps |> dplyr::select(characteristic_name, result_sample_fraction, result_unit, event, lo, hi)
   .unit_scale_detected(df) |>
-    dplyr::inner_join(groups, by = c("characteristic_name", "result_unit", "event")) |>
+    dplyr::inner_join(groups, by = c("characteristic_name", "result_sample_fraction", "result_unit", "event")) |>
     dplyr::mutate(side = dplyr::if_else(result_value < sqrt(lo * hi), "below gap", "above gap")) |>
-    dplyr::select(characteristic_name, result_unit, event, side, monitoring_location_id,
+    dplyr::select(characteristic_name, result_sample_fraction, result_unit, event, side, monitoring_location_id,
                   activity_id, result_value) |>
     dplyr::arrange(characteristic_name, event, result_value)
 }

@@ -92,9 +92,9 @@ qc:
   # sampling event. Informational; a shortfall is explained in Q3, never stops the run.
   duplicate_min_fraction: 0.10
   # Q40 stops when the detected values of one Characteristic and sampling event have a gap this
-  # wide (log10 units, so 2 = a 100-fold jump between neighbours), a sign of mixed units.
+  # wide (orders of magnitude, so 2 = a 100-fold jump between neighbours), a sign of mixed units.
   # A project convention; genuine gaps are acknowledged in year_files/unit_scale_reviewed.csv.
-  unit_scale_gap_decades: 2
+  unit_scale_gap_orders: 2
   # Labs whose reporting limits the project enters itself (config.yml tss:, fecal coliform code in
   # ingest_fc.R) rather than receiving them in the lab's file. Q41 attributes limit problems on
   # these labs' rows to the project instead of the lab.

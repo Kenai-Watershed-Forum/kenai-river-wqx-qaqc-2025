@@ -1,8 +1,14 @@
 characteristic_name,sample_fraction,sample_type,planned,in_export,export_vs_plan
+Arsenic,Dissolved,Primary,26,24,-2
+Cadmium,Dissolved,Primary,26,24,-2
 Calcium,Unfiltered,Primary,44,41,-3
+Chromium,Dissolved,Primary,26,24,-2
+Copper,Dissolved,Primary,26,24,-2
+Copper,Unfiltered,Primary,26,24,-2
 Dissolved oxygen (DO),NA,Primary,44,38,-6
 Fecal Coliform,NA,Primary,44,42,-2
 Iron,Unfiltered,Primary,44,41,-3
+Lead,Dissolved,Primary,26,24,-2
 Magnesium,Unfiltered,Primary,44,41,-3
 Nitrate + Nitrite,NA,Primary,44,42,-2
 Phosphorus,NA,Primary,44,42,-2
@@ -10,4 +16,6 @@ Specific conductance,NA,Primary,44,41,-3
 "Temperature, water",NA,Primary,44,41,-3
 Total suspended solids,NA,Primary,44,42,-2
 Turbidity,NA,Primary,44,42,-2
+Zinc,Dissolved,Primary,26,24,-2
+Zinc,Unfiltered,Primary,26,24,-2
 pH,NA,Primary,44,41,-3

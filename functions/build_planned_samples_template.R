@@ -95,9 +95,9 @@ build_planned_samples_template <- function(
 
   is_grp <- function(g) rules$analyte_group == g
   rules$site_rule[is_grp("Dissolved metals")] <- "range"
-  rules$rm_max[is_grp("Dissolved metals")]    <- 30
+  rules$rm_max[is_grp("Dissolved metals")]    <- 31
   rules$notes[is_grp("Dissolved metals")] <-
-    "QAPP v3: dissolved metals at RM 30 and downstream (smaller river miles)."
+    "QAPP v3: dissolved metals at RM 31 (Morgan's Landing) and downstream (smaller river miles)."
 
   extra_total <- is_grp("Total metals") & rules$analyte %in% c("Iron", "Copper", "Zinc")
   rules$spring[extra_total] <- NA_character_
@@ -120,12 +120,12 @@ build_planned_samples_template <- function(
     ~season,  ~sample_type,       ~river_mile, ~analyte_group,                    ~confirm, ~notes,
     "spring", "Field Duplicate",  NA,          "All analytes",                    NA,       "Enter the river mile.",
     "spring", "Field Duplicate",  NA,          "All analytes",                    NA,       "Enter the river mile.",
-    "spring", "Field Blank",      NA,          "Dissolved metals; Total metals",  NA,       "Enter the river mile (RM 30 or downstream).",
-    "spring", "Field Blank",      NA,          "Dissolved metals; Total metals",  NA,       "Enter the river mile (RM 30 or downstream).",
+    "spring", "Field Blank",      NA,          "Dissolved metals; Total metals",  NA,       "Enter the river mile (RM 31 or downstream).",
+    "spring", "Field Blank",      NA,          "Dissolved metals; Total metals",  NA,       "Enter the river mile (RM 31 or downstream).",
     "summer", "Field Duplicate",  NA,          "All analytes",                    NA,       "Enter the river mile.",
     "summer", "Field Duplicate",  NA,          "All analytes",                    NA,       "Enter the river mile.",
-    "summer", "Field Blank",      NA,          "Dissolved metals; Total metals",  NA,       "Enter the river mile (RM 30 or downstream).",
-    "summer", "Field Blank",      NA,          "Dissolved metals; Total metals",  NA,       "Enter the river mile (RM 30 or downstream).",
+    "summer", "Field Blank",      NA,          "Dissolved metals; Total metals",  NA,       "Enter the river mile (RM 31 or downstream).",
+    "summer", "Field Blank",      NA,          "Dissolved metals; Total metals",  NA,       "Enter the river mile (RM 31 or downstream).",
     "summer", "Trip Blank",       NA,          "Hydrocarbons (BTEX)",             NA,       "One per cooler. Enter the river miles the cooler covers, separated by semicolons.",
     "summer", "Trip Blank",       NA,          "Hydrocarbons (BTEX)",             NA,       "One per cooler. Add or delete rows to match the number of coolers."
   )

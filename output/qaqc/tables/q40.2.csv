@@ -1,25 +1,27 @@
-characteristic_name,result_unit,n,in_wqx_list,exact_spelling
-Arsenic,ug/L,32,TRUE,FALSE
-Benzene,ug/L,8,TRUE,FALSE
-Cadmium,ug/L,32,TRUE,FALSE
-Calcium,ug/L,49,TRUE,FALSE
-Chromium,ug/L,32,TRUE,FALSE
-Copper,ug/L,64,TRUE,FALSE
-Dissolved oxygen (DO),mg/L,42,TRUE,FALSE
-Ethylbenzene,ug/L,8,TRUE,FALSE
-Fecal Coliform,cfu/100ml,46,TRUE,TRUE
-Iron,ug/L,49,TRUE,FALSE
-Lead,ug/L,32,TRUE,FALSE
-Magnesium,ug/L,49,TRUE,FALSE
-Nitrate + Nitrite,mg/L,46,TRUE,FALSE
-Phosphorus,mg/L,46,TRUE,FALSE
-Specific conductance,uS/cm,45,TRUE,TRUE
-"Temperature, water",deg C,45,TRUE,TRUE
-Toluene,ug/L,8,TRUE,FALSE
-Total suspended solids,mg/L,46,TRUE,FALSE
-Total xylenes,ug/L,8,TRUE,FALSE
-Turbidity,NTU,46,TRUE,TRUE
-Zinc,ug/L,64,TRUE,FALSE
-"m,p-Xylene",ug/L,8,TRUE,FALSE
-o-Xylene,ug/L,8,TRUE,FALSE
-pH,None,45,TRUE,TRUE
+characteristic_name,result_sample_fraction,result_unit,n,in_wqx_list,exact_spelling
+Arsenic,Dissolved,ug/L,32,TRUE,FALSE
+Benzene,Volatile,ug/L,8,TRUE,FALSE
+Cadmium,Dissolved,ug/L,32,TRUE,FALSE
+Calcium,Unfiltered,ug/L,49,TRUE,FALSE
+Chromium,Dissolved,ug/L,32,TRUE,FALSE
+Copper,Dissolved,ug/L,32,TRUE,FALSE
+Copper,Unfiltered,ug/L,32,TRUE,FALSE
+Dissolved oxygen (DO),Total,mg/L,42,TRUE,FALSE
+Ethylbenzene,Volatile,ug/L,8,TRUE,FALSE
+Fecal Coliform,None,cfu/100ml,46,TRUE,TRUE
+Iron,Unfiltered,ug/L,49,TRUE,FALSE
+Lead,Dissolved,ug/L,32,TRUE,FALSE
+Magnesium,Unfiltered,ug/L,49,TRUE,FALSE
+Nitrate + Nitrite,Total,mg/L,46,TRUE,FALSE
+Phosphorus,Total,mg/L,46,TRUE,FALSE
+Specific conductance,Total,uS/cm,45,TRUE,TRUE
+"Temperature, water",Total,deg C,45,TRUE,TRUE
+Toluene,Volatile,ug/L,8,TRUE,FALSE
+Total suspended solids,Suspended,mg/L,46,TRUE,FALSE
+Total xylenes,Volatile,ug/L,8,TRUE,FALSE
+Turbidity,Total,NTU,46,TRUE,TRUE
+Zinc,Dissolved,ug/L,32,TRUE,FALSE
+Zinc,Unfiltered,ug/L,32,TRUE,FALSE
+"m,p-Xylene",Volatile,ug/L,8,TRUE,FALSE
+o-Xylene,Volatile,ug/L,8,TRUE,FALSE
+pH,Total,None,45,TRUE,TRUE

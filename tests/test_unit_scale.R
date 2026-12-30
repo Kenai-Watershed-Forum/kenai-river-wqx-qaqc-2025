@@ -10,7 +10,7 @@ mk <- function(vals, name = "Specific conductance", date = "2000-01-01", cond = 
                  activity_id = paste0("a", seq_along(vals)))
 }
 
-test_that("mixed-scale values give a gap of about three decades", {
+test_that("mixed-scale values give a gap of about three orders of magnitude", {
   g <- unit_scale_gaps(mk(c(0.05, 0.08, 0.1, 80, 90, 150)))
   expect_equal(g$gap, log10(80 / 0.1))
   expect_equal(c(g$lo, g$hi), c(0.1, 80))

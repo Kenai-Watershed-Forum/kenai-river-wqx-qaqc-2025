@@ -1,0 +1,7 @@
+/* Quarto books cannot retitle the left chapter list, so a label is added above it with CSS */
+#quarto-sidebar .sidebar-menu-container::before {
+  content: "Book Table of Contents";
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}

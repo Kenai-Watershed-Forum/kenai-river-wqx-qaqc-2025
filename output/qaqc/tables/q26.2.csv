@@ -1,16 +1,16 @@
 analyte,sample_fraction,accepted_planned,planned,measure_b_pct,meets_goal
-Arsenic,Dissolved,30,32,93.8,TRUE
+Arsenic,Dissolved,32,34,94.1,TRUE
 Benzene,NA,8,8,100,TRUE
-Cadmium,Dissolved,30,32,93.8,TRUE
+Cadmium,Dissolved,32,34,94.1,TRUE
 Calcium,Unfiltered,49,52,94.2,TRUE
-Chromium,Dissolved,30,32,93.8,TRUE
-Copper,Dissolved,30,32,93.8,TRUE
-Copper,Unfiltered,30,32,93.8,TRUE
+Chromium,Dissolved,32,34,94.1,TRUE
+Copper,Dissolved,32,34,94.1,TRUE
+Copper,Unfiltered,32,34,94.1,TRUE
 Dissolved Oxygen,NA,42,48,87.5,TRUE
 Ethylbenzene,NA,8,8,100,TRUE
 Fecal Coliform,NA,46,48,95.8,TRUE
 Iron,Unfiltered,49,52,94.2,TRUE
-Lead,Dissolved,28,32,87.5,TRUE
+Lead,Dissolved,30,34,88.2,TRUE
 Magnesium,Unfiltered,49,52,94.2,TRUE
 P & M -Xylene,NA,8,8,100,TRUE
 Specific Conductance,NA,45,48,93.8,TRUE
@@ -21,7 +21,7 @@ Total suspended solids,NA,46,48,95.8,TRUE
 Turbidity,NA,46,48,95.8,TRUE
 Water Temperature,NA,45,48,93.8,TRUE
 Xylenes (total),NA,8,8,100,TRUE
-Zinc,Dissolved,15,32,46.9,FALSE
-Zinc,Unfiltered,24,32,75,TRUE
+Zinc,Dissolved,16,34,47.1,FALSE
+Zinc,Unfiltered,25,34,73.5,TRUE
 o-Xylene,NA,8,8,100,TRUE
 pH,NA,45,48,93.8,TRUE

@@ -338,9 +338,8 @@ MANUAL: yes or no, do the laboratory reports provide results for all sites and p
   - **Nutrients - two samples, two parameters each (N and P), missing**
   - **Total metals**
     - **Total Ca and Mg were received for 19 of the 22 planned sites, and for 19 of 20 sites actually visited.**
-    - **Total Cu and Zn were planned at the 12 sites at and downstream of RM 30, and Cu and Zn were received for 11 of them.**
+    - **Total Cu and Zn were planned at the 13 sites at and downstream of RM 31 in each event, and were received at 11 of them in spring (RM 6.5 and RM 10.1 not accessed) and all 13 in summer.**
     - **RM 82 was not sampled for total metals because the bottle order placed with SGS was one bottle short.**
-    - **Total Fe, Cu and Zn were also received at one site outside the planned range (RM 30), where Cu and Zn were reported although the plan stops at RM 30. Total Fe was reported at 19 sites against the 12 planned.**
 
 <br>
 
@@ -862,7 +861,7 @@ Each field duplicate pair is assessed under two rules side by side (`assess_rpd(
 A non-detect counts as 0. These rules cover laboratory results; in-situ field duplicates have no RPD rule and are assessed in Q16.
 
 |   | QAPP v3 | ADEC 2026 |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | Evaluated | The higher result is at least 2x the LOQ. | Both results are at or above the LOQ (RPD), or one is below the LOQ and the other is at least 2x the LOQ (automatic fail). |
 | Not evaluable | All other pairs. | All other pairs, including one result below the LOQ and the other under 2x the LOQ. |
 
@@ -1368,8 +1367,6 @@ MANUAL: reasons for each shortfall (for example, sites the crews could not reach
 - **Rationale for the missing sample results include:**
 
   - **Two site visits in spring 2025 did not occur due to inaccessible field conditions**
-
-  - **A dissolved metals grab sample was collected and analyzed at one additional site upstream beyond what was planned (RM31)**
 
   - **A total metals grab sample collection bottle was missing from the RM82 spring kit**
 
@@ -2096,14 +2093,26 @@ MANUAL: confirm that every sample was collected at the depth reported, and note 
 
 **38.) Is the number of results for each Characteristic correct? \[MIXED\]**
 
-Q23 already compares the plan with `dat` by site and analyte. Q38 compares the plan with the file that will be uploaded, by WQX Characteristic Name, Result Sample Fraction and sample type (Primary, Field Duplicate, Field Blank, Trip Blank), in three counts: `planned` (the Q23 plan), `in_dat` (rows in the combined lab and field data) and `in_export` (rows in the upload file). Rejected results are uploaded, so `in_export` includes them; `accepted` and `rejected` split that count by final Result Status. Fraction is used only for characteristics that the plan lists with a fraction (the metals), so a Characteristic with one fraction appears on one line.
+Q38 asks whether the upload file holds the number of results the sampling plan called for, one line per WQX Characteristic Name. Q23 makes the same comparison by site and analyte using the lab and field data; Q38 repeats it on the file that will actually be uploaded, so it also catches rows lost or changed while the file was built. Why it matters: a missing result is either explained (a visit not made, a lost bottle, a rejected reading) or a sign of a processing error, and the two must be told apart before upload.
 
-Two checks are enforced and the render stops if either fails:
+Each line of the table is one Characteristic, split by:
 
-- every row of `dat` appears exactly once in the export, and `in_dat` equals `in_export` for every line (catches rows lost, duplicated or merged by formatting or the Characteristic Name mapping);
+- **Sample type**: Primary, Field Duplicate, Field Blank or Trip Blank.
+- **Result Sample Fraction** (for example Dissolved or Unfiltered), shown only for Characteristics that the plan lists with a fraction, such as the metals. Other Characteristics have one line per sample type.
+
+Each line gives these counts:
+
+- `planned`: results expected from the Q23 plan.
+- `in_dat`: results in the combined lab and field data.
+- `in_export`: results in the upload file. Rejected results are uploaded too, so they are included; `accepted` and `rejected` split this count by final Result Status.
+- `export_vs_plan`: `in_export` minus `planned`. Negative is a shortfall, positive is a result collected but not planned.
+
+Two checks stop the render if they fail:
+
+- every row of `dat` appears exactly once in the export, and `in_dat` equals `in_export` on every line (catches rows lost, duplicated or merged while formatting or mapping Characteristic Names);
 - every analyte in `dat` has a WQX Characteristic Name in `analytes_list_manual_edit.csv`.
 
-The difference between `in_export` and `planned` is informational: a shortfall or a surplus is reported, and its reasons belong in Q23.
+A difference between `in_export` and `planned` does not stop the render, because sampling rarely matches the plan exactly (missed visits, missing bottles or instruments, readings removed in QA/QC). The differences are listed below, and their reasons are given in Q23.
 
 ```{r q38}
 wqx_map <- read_csv(here("reference/wqx_templates/analytes_list_manual_edit.csv"), show_col_types = FALSE) |>
@@ -2170,11 +2179,38 @@ if (any(!q38_checks$passed)) {
 
 MANUAL: confirm that each Characteristic with a shortfall or surplus has an explanation in Q23, and that no Characteristic expected in the QAPP is missing from the plan (not yet written for this year).
 
+- **Yes. Every result received is in the upload file exactly once, and every analyte maps to a WQX Characteristic Name. The only differences from the plan are shortfalls in Primary samples; there is no surplus. Field duplicates, field blanks and trip blanks match the plan.**
+
+- **Why each Characteristic is short (reasons from Q23 and Q4):**
+
+  - **2 short (dissolved metals, total Cu and Zn, fecal coliform, nitrate + nitrite, phosphorus, TSS, turbidity): the two spring site visits (RM 6.5 and RM 10.1) that did not occur because of inaccessible field conditions.**
+
+  - **3 short (calcium, iron, magnesium): the same two visits, plus the total metals bottle missing from the RM 82 spring kit.**
+
+  - **3 short (specific conductance, water temperature, pH): the same two visits, plus no YSI ProQuatro at RM 50 in spring.**
+
+  - **6 short (dissolved oxygen): the three above, plus RM 70, RM 74 and RM 79.5 in spring, where the recorded values were implausible and were excluded (see Q4).**
+
+- **Rejected results (for example, nitrate + nitrite and zinc) are counted because they are uploaded with a Rejected status; they do not cause shortfalls.**
+
+- **The plan follows the QAPP: dissolved metals, and total Cu and Zn, at RM 31 (Morgan's Landing) and downstream. No Characteristic named in the QAPP is missing from the plan.**
+
 <br>
 
 **39.) Do the range of result values make sense? \[MIXED\]**
 
-Two parts. First, for every Characteristic and unit, the table gives the number of results, the number of non-detects, and the minimum, median and maximum of the detected results (non-detects are excluded from the statistics because they are reported at zero or blank). Second, each result is compared with the plausible range in `reference/plausible_ranges.csv` (columns `min_plausible`, `max_plausible`, blank for no bound, and `basis`), using `functions/plausible_ranges.R`. A Characteristic with its own row uses it (`range_source` = specific). Otherwise the row for `*` in the same unit applies (default; for example, no concentration in ug/L can be negative), so a new analyte is checked against a physical limit without editing the file. Units match regardless of capitalization. Rows marked "physical" are limits that cannot be exceeded; rows marked "project judgment" are starting values that the project team should edit. A result outside its range is listed for review. It is not removed or flagged automatically; a result is flagged only through the flag decisions in Q18.
+This question has two parts.
+
+1.  **Summary table.** For each Characteristic and unit, the table below shows how many results there are, how many are non-detects, and the minimum, median and maximum of the detected results. Non-detects are left out of the minimum, median and maximum because they are reported as zero or blank.
+
+2.  **Range check.** Each result is compared with an expected range listed in `reference/plausible_ranges.csv` (checked by `functions/plausible_ranges.R`). The file has the columns `min_plausible`, `max_plausible` (leave blank for no limit) and `basis`.
+
+    - If a Characteristic has its own row, that row is used (`range_source` = specific).
+    - If not, the general row (`*`) for the same unit is used (`range_source` = default). For example, no concentration in ug/L can be negative. This means a new analyte is still checked against a physical limit without editing the file.
+    - Capitalization of units does not matter.
+    - A `basis` of "physical" marks a limit that cannot be exceeded. A `basis` of "project judgment" marks a starting value that the project team should adjust.
+
+    Results outside their range are listed for review. They are not removed or flagged automatically; a result is flagged only through the flag decisions in Q18.
 
 ```{r q39}
 source(here("functions/plausible_ranges.R"))
@@ -2207,7 +2243,11 @@ q39 |>
   arrange(characteristic_name, result_sample_fraction, result_unit)
 ```
 
-`n_no_value` counts results with no numeric value (for example non-detects reported blank); how non-detects are reported is checked in Q41. A result with no unit takes the unit of the other results of the same Characteristic when there is only one; a unit of `(missing)` remains only when that is not possible (Q40). Range rows that name a Characteristic are tied to its unit, so if a year reports a Characteristic in a different unit (for example mg/L instead of ug/L), only the default row for that unit applies until a specific row is added.
+Notes on the table:
+
+- `n_no_value` counts results with no numeric value, such as non-detects reported as blank. Q41 checks how non-detects are reported.
+- A result with no unit is given the unit used by the other results for that Characteristic, if they all share one. A unit of `(missing)` appears only when that is not possible (see Q40).
+- Each Characteristic-specific range applies to one unit. If a year reports a Characteristic in a different unit (for example mg/L instead of ug/L), only the general row for that unit applies until a specific row is added.
 
 ```{r q39-outside}
 #| empty_what: "detected results outside their plausible range"
@@ -2217,7 +2257,7 @@ q39 |>
   arrange(characteristic_name, result_value)
 ```
 
-The table above is empty when every detected result is inside its plausible range.
+If the table above is empty, every detected result is inside its range.
 
 ```{r q39-no-range}
 no_range <- q39 |>
@@ -2233,21 +2273,28 @@ if (any(q39$outside)) {
 no_range
 ```
 
-Characteristics listed above have neither their own row nor a `*` row for their unit in the ranges file; add one to `reference/plausible_ranges.csv`.
+Any Characteristic listed above has no range of its own and no general (`*`) range for its unit. Add a row for it to `reference/plausible_ranges.csv`.
 
-MANUAL: compare these ranges with earlier years and with the regulatory limits used in the report, and explain any result outside its range (for example a tidal site with high conductance, or a unit recorded incorrectly). Not yet written for this year. Do not interpret trends in this text.
+MANUAL: compare these ranges with earlier years and with the regulatory limits used in the report, and explain any result outside its range (for example a tidal site with high conductance, or a unit recorded incorrectly).
+
+- **For 2025, after applying all standards described in the previous questions above, no results are outside of plausible range.**
 
 <br>
 
 **40.) Are units correct and consistent for each parameter? \[MIXED\]**
 
-Three checks, each of which stops the render on failure:
+Three checks. If any fails, the render stops.
 
-\(1\) Every unit is in the WQX unit list (`reference/wqx_templates/wqx_uom_codes.csv`), ignoring capitalization. The list spells some units differently from the pipeline (`mg/l`, `ug/l` and `cfu/100ml` against `mg/L` and `ug/L`); `exact_spelling` shows where. Capitalization is not treated as an error because WQP displays these units capitalized (for example `cfu/100mL` and `mg/L`); confirm in the trial WQX import (see Q41 MANUAL note).
+1.  **Valid unit.** Every unit is in the WQX unit list (capitalization is ignored).
+2.  **One unit per Characteristic.** No Characteristic is reported in two units.
+3.  **Consistent scale.** A unit label can hide a mix-up, such as mS/cm and uS/cm results both labeled `uS/cm`. The check looks for a large jump between the values of one Characteristic in one sampling event. A jump of `r config$qc$unit_scale_gap_orders` orders of magnitude or more (a factor of 10\^`r config$qc$unit_scale_gap_orders`\^; for 2, a 100-fold difference; set by `qc: unit_scale_gap_orders` in `config.yml`) stops the render and lists the results on each side.
 
-\(2\) Each Characteristic has exactly one unit.
+**If the render stops on a scale gap:**
 
-\(3\) Unit scale: the unit label cannot show results recorded in inconsistent units (for example mS/cm and uS/cm under one `uS/cm` label), so magnitude is used. For each Characteristic and sampling event, the detected values are sorted on a log10 scale and the largest gap between neighbouring values is found (`functions/unit_scale.R`). A gap of at least `qc: unit_scale_gap_decades` in `config.yml` (a project convention; 2 means a 100-fold jump) stops the render and lists the results on each side. This check can also stop on a genuine gap, such as a tidal site, so it prompts a review and does not decide anything. To resolve a stop: for field-meter data, enter the corrected number in the source spreadsheet's `Corrected Value` column and explain it in QC Notes; for a genuine gap, add a row to `year_files/unit_scale_reviewed.csv` (`characteristic_name`, `collect_date`, `reason`).
+- *Field-meter data:* enter the corrected number in the source spreadsheet's `Corrected Value` column and explain it in QC Notes.
+- *A real gap (for example a tidal site):* add a row to `year_files/unit_scale_reviewed.csv` with `characteristic_name`, `collect_date` and `reason`.
+
+The scale check prompts a review. It does not decide anything. Method and unit-spelling details are in @sec-app-q40-method.
 
 ```{r q40}
 source(here("functions/unit_scale.R"))
@@ -2255,21 +2302,21 @@ uom <- read.csv(here("reference/wqx_templates/wqx_uom_codes.csv"), colClasses = 
 
 q40_units <- export_dat |>
   mutate(result_unit = coalesce(result_unit, "(missing)")) |>
-  summarise(n = n(), .by = c(characteristic_name, result_unit)) |>
+  summarise(n = n(), .by = c(characteristic_name, result_sample_fraction, result_unit)) |>
   mutate(in_wqx_list = tolower(result_unit) %in% tolower(uom$code),
          exact_spelling = result_unit %in% uom$code) |>
-  arrange(characteristic_name, result_unit)
+  arrange(characteristic_name, result_sample_fraction, result_unit)
 
 q40_gaps <- export_dat |>
   unit_scale_gaps() |>
-  flag_unit_scale(config$qc$unit_scale_gap_decades, read_unit_scale_reviewed(here("year_files/unit_scale_reviewed.csv")))
+  flag_unit_scale(config$qc$unit_scale_gap_orders, read_unit_scale_reviewed(here("year_files/unit_scale_reviewed.csv")))
 
 q40_checks <- tibble(
   check = c("Every unit is in the WQX unit list",
             "Each Characteristic has one unit",
             "No unreviewed unit scale gap"),
   passed = c(all(q40_units$in_wqx_list),
-             !anyDuplicated(q40_units$characteristic_name),
+             n_distinct(q40_units$characteristic_name) == n_distinct(q40_units$characteristic_name, q40_units$result_unit),
              !any(q40_gaps$flagged))
 )
 q40_checks
@@ -2277,12 +2324,12 @@ q40_checks
 q40_units
 ```
 
-Largest gap per Characteristic and event (in decades; the stop threshold is `qc: unit_scale_gap_decades`). `reviewed_reason` shows acknowledged gaps.
+Largest gap per Characteristic and event, in orders of magnitude (first 10 rows). `reviewed_reason` shows gaps already acknowledged.
 
 ```{r q40-gaps}
 q40_gaps |>
   slice_head(n = 10) |>
-  select(characteristic_name, result_unit, event, n, gap, lo, hi, flagged, reviewed_reason)
+  select(characteristic_name, result_sample_fraction, result_unit, event, n, gap, lo, hi, flagged, reviewed_reason)
 ```
 
 Results on each side of any unreviewed gap:
@@ -2300,7 +2347,7 @@ unit_scale_values(export_dat, filter(q40_gaps, flagged)) |>
   left_join(q40_origin, by = "activity_id")
 ```
 
-The table above is empty when no gap needs review. `origin` shows whether the results come from an external laboratory file (an error there is the lab's to correct or explain) or from field-meter data generated by project participants (the source spreadsheet can be edited directly).
+If the table above is empty, no gap needs review. `origin` shows who can fix a problem: an external laboratory (it corrects or explains its file) or project field data (edit the source spreadsheet).
 
 ```{r q40-stop}
 if (any(!q40_checks$passed)) {
@@ -2312,20 +2359,29 @@ if (any(!q40_checks$passed)) {
 }
 ```
 
-MANUAL: for any unit error found, record what was changed in the source file (the `Corrected Value` entries and their QC Notes) and what the crew reported (not yet written for this year).
+MANUAL: for any unit error found, record what was changed in the source file (the `Corrected Value` entries and their QC Notes) and what the crew reported.
+
+- **No additional unit corrections or conversions are needed at this stage.**
 
 <br>
 
 **41.) Are detection limits and laboratory qualifiers included for analytical results? \[MIXED\]**
 
-Every check below stops the render on failure (a missing MDL is a warning). Field-meter results (identified by `in_situ_methods.csv`) have no detection limits and are exempt. Each problem is attributed to a source so that a defect in a laboratory's electronic file can be told apart from a project-side error: **External lab** (the value or limit as the lab delivered it), **Project (limits entered in config.yml or ingest code)** (labs listed under `qc: project_entered_limit_labs`, whose reporting limits the project supplies), **Project field data** (meter data generated by project participants) and **Pipeline** (this repository's formatting code). The attribution is a first guide for where to look, not a finding of fault.
+Laboratory results need a limit of quantitation (LOQ), a method detection limit (MDL) and a correct qualifier. A failed check stops the render; a missing MDL is only a warning. Field-meter results have no detection limits and are skipped.
 
-1.  Detection conditions, qualifiers and limit types are in the WQX lists (`reference/wqx_domains/`). The limit type names are set in `config.yml` `wqx:`; `Limit of Quantitation` is not a WQX name, so the LOQ is exported as `Practical Quantitation Limit`, as in the 2021 upload.
-2.  Every lab row has an LOQ with a value and unit; an MDL is expected.
-3.  Limit units are in the WQX unit list and equal the result unit.
-4.  Qualifier `U` goes with `Not Detected` and `J` with `Present Below Quantification Limit`, and the reverse.
-5.  A `=` result is at or above its LOQ; a `J` result is below the LOQ and at or above the MDL; a non-detect has a blank value (the detection condition and limits carry the information, as in the 2021 upload).
-6.  LOQs of one Characteristic and sampling event do not span a gap of `qc: unit_scale_gap_decades` or more (the Q40 method), which would suggest a limit reported in a different unit. Acknowledgments in `year_files/unit_scale_reviewed.csv` apply here too.
+**Checks on each laboratory result:**
+
+1.  Detection condition, qualifier and limit type are in the WQX lists.
+2.  An LOQ is present, with a value and unit. An MDL is expected.
+3.  Limit units are in the WQX unit list and match the result unit.
+4.  Qualifier `U` goes with `Not Detected`, and `J` with `Present Below Quantification Limit`.
+5.  Values are consistent with the limits:
+    - a `=` result is at or above the LOQ;
+    - a `J` result is below the LOQ and at or above the MDL;
+    - a non-detect has a blank value.
+6.  LOQs for one Characteristic and sampling event do not jump by `r config$qc$unit_scale_gap_orders` orders of magnitude or more (the Q40 method), which would suggest a limit in the wrong unit.
+
+**Source of each problem.** Every problem is labeled with where it likely started: External lab, Project (limits entered by the project), Project field data, or Pipeline. This is a guide for where to look, not a finding of fault. Definitions, and why the LOQ is exported as `Practical Quantitation Limit`, are in @sec-app-q41-sources.
 
 ```{r q41}
 #| empty_what: "failed checks"
@@ -2339,7 +2395,7 @@ q41 <- assess_detection_limits(
   loq_type = cfg$loq_limit_type, mdl_type = cfg$mdl_limit_type,
   uom_codes = uom_codes,
   reviewed = read_unit_scale_reviewed(here("year_files/unit_scale_reviewed.csv")),
-  gap_decades = config$qc$unit_scale_gap_decades
+  gap_orders = config$qc$unit_scale_gap_orders
 )
 
 q41 |>
@@ -2347,7 +2403,7 @@ q41 |>
   arrange(severity, check, source)
 ```
 
-The table above is empty when every check passes. Individual rows:
+If the table above is empty, every check passed. Individual rows:
 
 ```{r q41-rows}
 q41 |>
@@ -2355,13 +2411,13 @@ q41 |>
   select(severity, source, check, characteristic_name, activity_id, detail)
 ```
 
-Values the lab files delivered for non-detects (informational). SGS reports `0` for a non-detect; `format_wqx.R` writes the value blank in the upload, so a non-blank value here is a lab formatting convention, not an error.
+Values the lab files gave for non-detects (informational only). SGS reports `0`; the upload writes the value blank, so a non-blank value here is a lab formatting convention, not an error.
 
 ```{r q41-lab-nondetects}
 lab_nondetect_values(dat)
 ```
 
-Limits in use by Characteristic (laboratory rows):
+Limits in use by Characteristic (laboratory rows). A range between the minimum and maximum limit usually reflects diluted samples (see @sec-app-q41-varying).
 
 ```{r q41-limits}
 export_dat |>
@@ -2393,24 +2449,33 @@ if (any(q41$severity == "warning")) {
 }
 ```
 
-MANUAL: confirm the limits against the laboratory reports and QAPP Table 5, and record any laboratory file defect (and the lab's response) found above. Not yet written for this year.
+MANUAL: confirm the limits against the laboratory reports and QAPP Table 5. For any Characteristic with a range of limits, confirm with the lab that dilution explains it (@sec-app-q41-varying). Record any laboratory file defect and the lab's response. Not yet written for this year.
 
 <br>
 
 **42.) Are results trip blanks and/or field blanks above detection limits, and is any related data flagged as a result? \[MIXED\]**
 
-A trip blank or field blank result is a detection when its detection condition is anything other than `Not Detected`; a J-flagged result (`Present Below Quantification Limit`) counts. Blanks prepared and measured inside the laboratory are covered separately in Q20.
+A blank result is a **detection** if its detection condition is anything other than `Not Detected`. A J-flagged result (`Present Below Quantification Limit`) counts. Blanks prepared and measured inside the laboratory are covered in Q20.
 
-Nothing is rejected automatically, user edita are required at `year_files/{year}_data_flag_decisions.csv`. For every detection, the pipeline lists the primary results (`Field Msr/Obs`) with the same collection date, Characteristic and sample fraction at any site, because a trip blank travels with the whole trip and a field blank can affect any site sampled that day.
+**How the check works**
 
-The pipeline stops before the export until each related primary result that is itself detected has a decision in `year_files/{year}_data_flag_decisions.csv` (`flag` Y rejects, N accepts, with `notes`). Non-detect primary results are listed but need no decision. A blank `monitoring_location_id` covers every site, a blank `result_sample_fraction` covers both fractions, and a Y row never changes a blank QC sample result. A rejected result is still uploaded and stays public: its Result Status ID is `Rejected`, its Result Qualifier carries `QCF`, and its Result Comment starts with "QC FAIL:" followed by your `notes`.
+- For each detection, the pipeline lists the primary results (`Field Msr/Obs`) with the same collection date, Characteristic and sample fraction, at any site. A trip blank travels with the whole trip, and a field blank can affect any site sampled that day.
+- Nothing is rejected automatically. The render stops before the export until every related primary result that was itself detected has a decision in `year_files/{year}_data_flag_decisions.csv`.
+- Primary results that are non-detects are listed but need no decision.
 
-**Deciding.** `ratio` is the primary result divided by the blank result. `below_multiple` is `TRUE` when the primary result is below `r config$qc$blank_multiple` times the blank (the current `blank_multiple` setting in `config.yml`, which Q20 also uses for laboratory blanks; a project convention, not a QAPP rule, see `topics/qapp_revision_notes.md`). Use them as a guide, not a cutoff:
+**How to record a decision**
 
-- `TRUE`: the primary result cannot be distinguished from contamination. Reject it unless you have a documented reason not to.
-- `FALSE`: accept it unless other evidence points to contamination.
+- Set `flag` to `Y` (reject) or `N` (accept), and explain in `notes`.
+- A rejected result is still uploaded and stays public. Its Result Status ID is `Rejected`, its Result Qualifier carries `QCF`, and its Result Comment starts with "QC FAIL:" followed by your `notes`.
+- Rows can be narrowed to one site (`monitoring_location_id`) or one fraction (`result_sample_fraction`). Left blank, they cover all sites or both fractions. A `Y` row never changes a blank QC sample result.
 
-Also weigh how credible the blank detection is (a J-flagged or near-limit blank is weaker evidence) and whether other trip and field blanks detect the same Characteristic and fraction (repeated detections suggest a systematic source and favor rejection). If the evidence is local, narrow the decision row to one site or fraction. Record the reasoning in `notes` and treat similar cases the same way throughout the year.
+**How to decide**
+
+- `ratio` is the primary result divided by the blank result.
+- `below_multiple` is `TRUE` when the primary result is below `r config$qc$blank_multiple` times the blank (`blank_multiple` in `config.yml`; a project convention, not a QAPP rule).
+- Use these as a guide, not a cutoff. `TRUE` means the result cannot be told apart from contamination, so reject it unless you have a documented reason not to. `FALSE` means accept it unless other evidence points to contamination.
+- Weigh how credible the blank detection is (a J-flagged or near-limit blank is weaker evidence). Repeated detections of the same Characteristic and fraction in other blanks suggest a systematic source and favor rejection.
+- Record your reasoning and treat similar cases the same way all year.
 
 ```{r q42-summary}
 export_dat |>
@@ -2431,7 +2496,7 @@ blank_pairs |>
            blank_condition, blank_limit)
 ```
 
-The table above lists every blank result with a detection; it is empty when there are none.
+The table above lists every blank detection. It is empty if there are none.
 
 ```{r q42-related}
 #| empty_what: "related primary results"
@@ -2441,7 +2506,7 @@ blank_decision_status(blank_pairs, manual_flags) |>
          primary_activity_id, primary_value, primary_unit, ratio, below_multiple, needs_decision, decided)
 ```
 
-The table above lists the primary results related to each detection and whether a decision is recorded; it is empty when no blank has a detection with related results.
+The table above lists the primary results related to each detection and whether a decision is recorded. It is empty if no detection has related results.
 
 ```{r q42-stop}
 check_blank_decisions(blank_pairs, manual_flags)

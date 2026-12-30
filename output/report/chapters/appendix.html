@@ -151,6 +151,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../reference/toc_titles.css">
 </head>
 
 <body class="nav-sidebar floating">
@@ -292,7 +293,7 @@ window.Quarto = {
 <p><img src="other/documents/images/KWF_logo_resized.png" class="img-fluid"></p>
 </div></div>
         <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
+    <h2 id="toc-title">Chapter Table of Contents</h2>
    
   <ul>
   <li><a href="#original-lab-files" id="toc-original-lab-files" class="nav-link active" data-scroll-target="#original-lab-files"><span class="header-section-number">A.1</span> Original Lab Files</a></li>
@@ -348,6 +349,15 @@ window.Quarto = {
   <li><a href="#sec-app-q33" id="toc-sec-app-q33" class="nav-link" data-scroll-target="#sec-app-q33"><span class="header-section-number">A.12</span> Q33: Media types and characteristics</a>
   <ul class="collapse">
   <li><a href="#sec-app-q33-lists" id="toc-sec-app-q33-lists" class="nav-link" data-scroll-target="#sec-app-q33-lists"><span class="header-section-number">A.12.1</span> WQX domain lists</a></li>
+  </ul></li>
+  <li><a href="#sec-app-q40" id="toc-sec-app-q40" class="nav-link" data-scroll-target="#sec-app-q40"><span class="header-section-number">A.13</span> Q40: Units</a>
+  <ul class="collapse">
+  <li><a href="#sec-app-q40-method" id="toc-sec-app-q40-method" class="nav-link" data-scroll-target="#sec-app-q40-method"><span class="header-section-number">A.13.1</span> Unit list and scale check method</a></li>
+  </ul></li>
+  <li><a href="#sec-app-q41" id="toc-sec-app-q41" class="nav-link" data-scroll-target="#sec-app-q41"><span class="header-section-number">A.14</span> Q41: Detection limits and qualifiers</a>
+  <ul class="collapse">
+  <li><a href="#sec-app-q41-sources" id="toc-sec-app-q41-sources" class="nav-link" data-scroll-target="#sec-app-q41-sources"><span class="header-section-number">A.14.1</span> Source of each problem</a></li>
+  <li><a href="#sec-app-q41-limits" id="toc-sec-app-q41-limits" class="nav-link" data-scroll-target="#sec-app-q41-limits"><span class="header-section-number">A.14.2</span> Limit type names</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -595,6 +605,32 @@ window.Quarto = {
 <section id="sec-app-q33-lists" class="level3" data-number="A.12.1">
 <h3 data-number="A.12.1" class="anchored" data-anchor-id="sec-app-q33-lists"><span class="header-section-number">A.12.1</span> WQX domain lists</h3>
 <p>The Activity Media Name written to every upload row is set in <code>config.yml</code> (<code>wqx: activity_media_name</code>). Each Characteristic Name is checked against EPA’s WQX Characteristic domain list, accepting listed names only. The Activity Media and Characteristic lists are copies of EPA’s downloads in <code>reference/wqx_domains/</code> (downloaded 2026-11-25; see the README there). The same folder holds the lists used by other checks, so refresh them together; a stale copy can reject a name EPA has since added.</p>
+</section>
+</section>
+<section id="sec-app-q40" class="level2" data-number="A.13">
+<h2 data-number="A.13" class="anchored" data-anchor-id="sec-app-q40"><span class="header-section-number">A.13</span> Q40: Units</h2>
+<section id="sec-app-q40-method" class="level3" data-number="A.13.1">
+<h3 data-number="A.13.1" class="anchored" data-anchor-id="sec-app-q40-method"><span class="header-section-number">A.13.1</span> Unit list and scale check method</h3>
+<p>Units are compared with the WQX unit list (<code>reference/wqx_templates/wqx_uom_codes.csv</code>) ignoring capitalization. The list spells some units differently from the pipeline (<code>mg/l</code>, <code>ug/l</code> and <code>cfu/100ml</code> against <code>mg/L</code>, <code>ug/L</code> and <code>cfu/100mL</code>); the <code>exact_spelling</code> column in Q40 shows where. Capitalization is not treated as an error because WQP displays these units capitalized. Confirm in the trial WQX import.</p>
+<p>The unit label cannot show results recorded in inconsistent units (for example mS/cm and uS/cm under one <code>uS/cm</code> label), so magnitude is used. For each Characteristic and sampling event, the detected values are sorted on a log10 scale and the largest gap between neighboring values is found (<code>functions/unit_scale.R</code>). A gap of at least <code>qc: unit_scale_gap_orders</code> in <code>config.yml</code> (currently 2 orders of magnitude; a project convention, where 2 means a 100-fold jump) stops the render. The check can also stop on a genuine gap, such as a tidal site, so it prompts a review and does not decide anything.</p>
+</section>
+</section>
+<section id="sec-app-q41" class="level2" data-number="A.14">
+<h2 data-number="A.14" class="anchored" data-anchor-id="sec-app-q41"><span class="header-section-number">A.14</span> Q41: Detection limits and qualifiers</h2>
+<section id="sec-app-q41-sources" class="level3" data-number="A.14.1">
+<h3 data-number="A.14.1" class="anchored" data-anchor-id="sec-app-q41-sources"><span class="header-section-number">A.14.1</span> Source of each problem</h3>
+<p>Each problem is attributed to a source so that a defect in a laboratory’s electronic file can be told apart from a project-side error:</p>
+<ul>
+<li><strong>External lab:</strong> the value or limit as the lab delivered it.</li>
+<li><strong>Project (limits entered in config.yml or ingest code):</strong> labs listed under <code>qc: project_entered_limit_labs</code>, whose reporting limits the project supplies.</li>
+<li><strong>Project field data:</strong> meter data generated by project participants (identified by <code>reference/wqx_templates/in_situ_methods.csv</code>).</li>
+<li><strong>Pipeline:</strong> this repository’s formatting code.</li>
+</ul>
+<p>The attribution is a first guide for where to look, not a finding of fault.</p>
+</section>
+<section id="sec-app-q41-limits" class="level3" data-number="A.14.2">
+<h3 data-number="A.14.2" class="anchored" data-anchor-id="sec-app-q41-limits"><span class="header-section-number">A.14.2</span> Limit type names</h3>
+<p>Detection conditions, qualifiers and limit types are checked against the WQX lists in <code>reference/wqx_domains/</code>. The limit type names are set in <code>config.yml</code> under <code>wqx:</code>. <code>Limit of Quantitation</code> is not a WQX name, so the LOQ is exported as <code>Practical Quantitation Limit</code>, as in the 2021 upload. A non-detect has a blank value because the detection condition and limits carry the information, also as in the 2021 upload.</p>
 
 
 <!-- -->
@@ -1268,7 +1304,32 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a><span class="fu">### WQX domain lists {#sec-app-q33-lists}</span></span>
 <span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>The Activity Media Name written to every upload row is set in <span class="in">`config.yml`</span> (<span class="in">`wqx: activity_media_name`</span>). Each Characteristic Name is checked against EPA's WQX Characteristic domain list, accepting listed names only. The Activity Media and Characteristic lists are copies of EPA's downloads in <span class="in">`reference/wqx_domains/`</span> (downloaded <span class="in">`r config$wqx$domain_download_date`</span>; see the README there). The same folder holds the lists used by other checks, so refresh them together; a stale copy can reject a name EPA has since added.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>The Activity Media Name written to every upload row is set in <span class="in">`config.yml`</span> (<span class="in">`wqx: activity_media_name`</span>). Each Characteristic Name is checked against EPA's WQX Characteristic domain list, accepting listed names only. The Activity Media and Characteristic lists are copies of EPA's downloads in <span class="in">`reference/wqx_domains/`</span> (downloaded <span class="in">`r config$wqx$domain_download_date`</span>; see the README there). The same folder holds the lists used by other checks, so refresh them together; a stale copy can reject a name EPA has since added.</span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q40: Units {#sec-app-q40}</span></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a><span class="fu">### Unit list and scale check method {#sec-app-q40-method}</span></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>Units are compared with the WQX unit list (<span class="in">`reference/wqx_templates/wqx_uom_codes.csv`</span>) ignoring capitalization. The list spells some units differently from the pipeline (<span class="in">`mg/l`</span>, <span class="in">`ug/l`</span> and <span class="in">`cfu/100ml`</span> against <span class="in">`mg/L`</span>, <span class="in">`ug/L`</span> and <span class="in">`cfu/100mL`</span>); the <span class="in">`exact_spelling`</span> column in Q40 shows where. Capitalization is not treated as an error because WQP displays these units capitalized. Confirm in the trial WQX import.</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>The unit label cannot show results recorded in inconsistent units (for example mS/cm and uS/cm under one <span class="in">`uS/cm`</span> label), so magnitude is used. For each Characteristic and sampling event, the detected values are sorted on a log10 scale and the largest gap between neighboring values is found (<span class="in">`functions/unit_scale.R`</span>). A gap of at least <span class="in">`qc: unit_scale_gap_orders`</span> in <span class="in">`config.yml`</span> (currently <span class="in">`r config$qc$unit_scale_gap_orders`</span> orders of magnitude; a project convention, where 2 means a 100-fold jump) stops the render. The check can also stop on a genuine gap, such as a tidal site, so it prompts a review and does not decide anything.</span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q41: Detection limits and qualifiers {#sec-app-q41}</span></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a><span class="fu">### Source of each problem {#sec-app-q41-sources}</span></span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>Each problem is attributed to a source so that a defect in a laboratory's electronic file can be told apart from a project-side error:</span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**External lab:** the value or limit as the lab delivered it.</span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Project (limits entered in config.yml or ingest code):** labs listed under <span class="in">`qc: project_entered_limit_labs`</span>, whose reporting limits the project supplies.</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Project field data:** meter data generated by project participants (identified by <span class="in">`reference/wqx_templates/in_situ_methods.csv`</span>).</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pipeline:** this repository's formatting code.</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>The attribution is a first guide for where to look, not a finding of fault.</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a><span class="fu">### Limit type names {#sec-app-q41-limits}</span></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>Detection conditions, qualifiers and limit types are checked against the WQX lists in <span class="in">`reference/wqx_domains/`</span>. The limit type names are set in <span class="in">`config.yml`</span> under <span class="in">`wqx:`</span>. <span class="in">`Limit of Quantitation`</span> is not a WQX name, so the LOQ is exported as <span class="in">`Practical Quantitation Limit`</span>, as in the 2021 upload. A non-detect has a blank value because the detection condition and limits carry the information, also as in the 2021 upload.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
